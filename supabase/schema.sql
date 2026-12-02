@@ -397,6 +397,24 @@ grant execute on function check_download_pin(uuid, text) to authenticated;
 grant execute on function has_download_pin(uuid) to authenticated;
 
 -- ----------------------------------------------------------------------------
+-- Kontak (undangan anak) & kontak darurat
+-- ----------------------------------------------------------------------------
+alter table members add column if not exists phone text;
+alter table members add column if not exists email text;
+
+create table if not exists emergency_contacts (
+  id           uuid primary key default gen_random_uuid(),
+  household_id uuid not null references households (id) on delete cascade,
+  label        text not null,
+  phone        text,
+  created_at   timestamptz default now()
+);
+alter table emergency_contacts enable row level security;
+drop policy if exists ec_all on emergency_contacts;
+create policy ec_all on emergency_contacts for all using (app_is_member(household_id)) with check (app_is_member(household_id));
+grant select, insert, update, delete on emergency_contacts to anon, authenticated;
+
+-- ----------------------------------------------------------------------------
 -- Realtime: aktifkan untuk chat & check-in agar update langsung masuk.
 -- ----------------------------------------------------------------------------
 do $$
