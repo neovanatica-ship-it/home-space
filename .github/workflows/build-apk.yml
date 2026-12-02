@@ -40,11 +40,11 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
-       - name: Configure Android permissions
+      - name: Configure Android permissions
         env:
           DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: node scripts/configure-android.mjs
-        
+
       - name: Generate app icon (rumah)
         run: npx @capacitor/assets generate --android --iconBackgroundColor '#2563eb' --iconBackgroundColorDark '#2563eb'
 
@@ -54,9 +54,8 @@ jobs:
         run: |
           if [ -n "$GSJSON" ]; then
             echo "$GSJSON" | base64 -d > android/app/google-services.json
-            echo "google-services.json ditambahkan."
           else
-            echo "GOOGLE_SERVICES_JSON kosong — lewati (push FCM belum aktif)."
+            echo "GOOGLE_SERVICES_JSON kosong — lewati."
           fi
 
       - name: Sync Capacitor
