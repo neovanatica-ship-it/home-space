@@ -809,7 +809,10 @@ async function initNative(){
   if(!isNative)return;
   try{
     if(P.LocalNotifications)await P.LocalNotifications.requestPermissions();
-    if(P.PushNotifications){
+    // Push FCM dinonaktifkan sampai Firebase (google-services.json) dipasang.
+    // Memanggil register() tanpa Firebase akan meng-crash app. Aktifkan nanti
+    // dengan set CFG.ENABLE_PUSH = true di config.js + google-services.json (lihat README).
+    if(CFG.ENABLE_PUSH && P.PushNotifications){
       const perm=await P.PushNotifications.requestPermissions();
       if(perm.receive==='granted'){
         await P.PushNotifications.register();

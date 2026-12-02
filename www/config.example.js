@@ -11,5 +11,9 @@ window.HOMESPACE_CONFIG = {
 
   // Folder induk di Google Drive untuk menyimpan berkas keluarga (boleh dikosongkan
   // -> otomatis dibuat folder "Home-space" di root Drive pengguna).
-  DRIVE_ROOT_FOLDER_ID: ""
+  DRIVE_ROOT_FOLDER_ID: "",
+
+  // Push FCM latar belakang. BIARKAN false sampai google-services.json dipasang
+  // (lihat README). Jika true tanpa Firebase, app akan crash saat dibuka.
+  ENABLE_PUSH: false
 };
