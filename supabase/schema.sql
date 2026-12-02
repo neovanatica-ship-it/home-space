@@ -415,6 +415,13 @@ create policy ec_all on emergency_contacts for all using (app_is_member(househol
 grant select, insert, update, delete on emergency_contacts to anon, authenticated;
 
 -- ----------------------------------------------------------------------------
+-- v0.7 — Laporan keuangan: subkategori & pos anggaran 50/30/20
+-- ----------------------------------------------------------------------------
+alter table transactions add column if not exists sub_category text;
+alter table transactions add column if not exists bucket text;  -- Kebutuhan | Keinginan | Investasi
+create index if not exists transactions_hh_date on transactions (household_id, occurred_at desc);
+
+-- ----------------------------------------------------------------------------
 -- Realtime: aktifkan untuk chat & check-in agar update langsung masuk.
 -- ----------------------------------------------------------------------------
 do $$
@@ -423,7 +430,15 @@ begin
     create publication supabase_realtime;
   end if;
 end $$;
-alter publication supabase_realtime add table chat_messages;
-alter publication supabase_realtime add table checkin_requests;
+do $$
+declare t text;
+begin
+  foreach t in array array['chat_messages','checkin_requests'] loop
+    if not exists (select 1 from pg_publication_tables
+                   where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t) then
+      execute format('alter publication supabase_realtime add table public.%I', t);
+    end if;
+  end loop;
+end $$;
 
 -- Selesai.
