@@ -42,6 +42,9 @@ jobs:
 
       - name: Configure Android permissions
         run: node scripts/configure-android.mjs
+        
+      - name: Generate app icon (rumah)
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#2563eb' --iconBackgroundColorDark '#2563eb'
 
       - name: Add google-services.json (opsional, untuk Push FCM)
         env:
