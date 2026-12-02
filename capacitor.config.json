@@ -1,0 +1,17 @@
+{
+  "appId": "id.homespace.app",
+  "appName": "Home-space",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon",
+      "iconColor": "#2563eb"
+    }
+  }
+}
