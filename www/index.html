@@ -162,6 +162,25 @@
   .pinbox{display:flex;gap:10px;justify-content:center;margin:8px 0 4px}
   .pinbox input{width:46px;height:54px;text-align:center;font-size:22px;font-weight:700;border-radius:12px;
     border:1px solid var(--line2);background:var(--surface2);color:var(--text)}
+
+  /* Segmented control (ganti select bawaan) */
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{flex:1 1 30%;min-width:84px;padding:11px 10px;border-radius:12px;border:1px solid var(--line2);
+    background:var(--surface2);color:var(--muted);font-weight:600;font-size:13px;transition:.12s}
+  .seg button.on{background:var(--brandsoft);border-color:var(--brand);color:var(--brand)}
+  .seg button:active{transform:scale(.97)}
+
+  /* Komposer chat (di atas nav, tidak menutupi) */
+  .composer{position:fixed;left:0;right:0;max-width:520px;margin:0 auto;z-index:38;display:flex;gap:9px;align-items:center;
+    bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));padding:10px 12px;background:var(--surface);border-top:1px solid var(--line)}
+  .composer input{flex:1;padding:12px 15px;border-radius:999px;border:1px solid var(--line2);background:var(--surface2);color:var(--text);outline:none}
+  .composer .iconbtn{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--line2);color:var(--muted)}
+  .composer .iconbtn.on{background:var(--amber);border-color:var(--amber);color:#1a1300}
+  .composer .send{width:44px;height:44px;border-radius:50%;flex-shrink:0;background:var(--brand);color:#fff;border:0;display:flex;align-items:center;justify-content:center}
+  .avatar-wrap{position:relative;flex-shrink:0}
+  .avatar-cam{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:var(--brand);
+    display:flex;align-items:center;justify-content:center;border:2px solid var(--surface)}
+  .avatar-cam svg{width:10px;height:10px;color:#fff}
 </style>
 </head>
 <body>
@@ -187,7 +206,7 @@ const ICONS={
   food:'<path d="M7 3v8M5 3v4.5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-1.6 0-2.6 2-2.6 5 0 2.6 1 4 2.6 4m0-9v18"/>',
   asset:'<path d="M3 16.5 9 10l3.5 3.5L21 6"/><path d="M15.5 6H21v5.5"/>',
   folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h3.3a2 2 0 0 1 1.4.6l.9.9a2 2 0 0 0 1.4.6h4.9a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2Z"/>',
-  camera:'<path d="M3.5 8.8a2 2 0 0 1 2-2h1.2l1-1.6a1 1 0 0 1 .9-.5h4.8a1 1 0 0 1 .9.5l1 1.6h1.2a2 2 0 0 1 2 2v7.7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.6" r="3.1"/>',
+  camera:'<path d="M14.7 4.8H9.3L8 7H4.6A1.6 1.6 0 0 0 3 8.6v8.8A1.6 1.6 0 0 0 4.6 19h14.8a1.6 1.6 0 0 0 1.6-1.6V8.6A1.6 1.6 0 0 0 19.4 7H16Z"/><circle cx="12" cy="12.8" r="3.1"/>',
   eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/>',
   settings:'<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/>',
   plus:'<path d="M12 5.5v13M5.5 12h13"/>',
@@ -213,6 +232,25 @@ const ICONS={
 };
 function svg(name,o){o=o||{};const s=o.size||24;return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="'+(o.sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[name]||'')+'</svg>';}
 const GOOGLE_SVG='<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.4 29.3 35 24 35c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 5.1 29.6 3 24 3 12.9 3 4 11.9 4 23s8.9 20 20 20c11 0 19.5-8 19.5-20 0-1.3-.1-2.3-.4-2.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 5.1 29.6 3 24 3 16.3 3 9.7 7.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 43c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 34.3 26.7 35 24 35c-5.3 0-9.7-2.6-11.3-7l-6.6 5.1C9.6 40.6 16.2 43 24 43z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.1-2.2 3.9-4.1 5.2l6.2 5.2C40.9 35.9 44 30.6 44 23c0-1.3-.1-2.3-.4-2.5z"/></svg>';
+
+/* Label bahasa Indonesia */
+const ROLE_LABEL={parent:'Orang tua',child:'Anak',guest:'Tamu'};
+const STATUS_LABEL={pending:'Menunggu',approved:'Disetujui',rejected:'Ditolak',bought:'Dibeli'};
+const CI_STATUS={pending:'Menunggu',approved:'Disetujui',declined:'Ditolak',done:'Selesai',expired:'Kedaluwarsa'};
+const SLOT_LABEL={sarapan:'Sarapan',makan_siang:'Makan siang',makan_malam:'Makan malam'};
+
+/* Segmented control — pengganti <select> bawaan agar modern & berbahasa Indonesia */
+function seg(name,opts,val){return '<div class="seg" data-seg="'+name+'" data-val="'+val+'">'+opts.map(([v,l])=>'<button type="button" data-v="'+v+'" class="'+(v===val?'on':'')+'">'+l+'</button>').join('')+'</div>';}
+function segInit(bg){bg.querySelectorAll('.seg').forEach(s=>{s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');s.dataset.val=b.dataset.v;});});}
+function segVal(bg,name){const s=bg.querySelector('.seg[data-seg="'+name+'"]');return s?s.dataset.val:'';}
+
+/* Avatar anggota (foto atau inisial) */
+function avatarHTML(m,size){const s=size||42;
+  if(m&&m.avatar_url)return '<img src="'+esc(m.avatar_url)+'" style="width:'+s+'px;height:'+s+'px;border-radius:50%;object-fit:cover;border:1px solid var(--line2)">';
+  const nm=(m&&m.display_name||'?').trim(),ini=nm.slice(0,1).toUpperCase();
+  const cols=['#3b82f6','#a78bfa','#34d399','#fbbf24','#f87171','#38bdf8'],c=cols[nm.length%cols.length];
+  return '<div style="width:'+s+'px;height:'+s+'px;border-radius:50%;background:'+c+'22;color:'+c+';display:flex;align-items:center;justify-content:center;font-weight:700;font-size:'+Math.round(s*0.4)+'px;border:1px solid '+c+'55">'+esc(ini)+'</div>';
+}
 
 /* ===================== Core ===================== */
 const CFG=window.HOMESPACE_CONFIG||{};
@@ -358,10 +396,11 @@ const icbox=(name,cls='')=>`<div class="ic ${cls}">${svg(name)}</div>`;
 /* ===================== Beranda ===================== */
 async function viewBeranda(){
   shell('Beranda','<div class="empty">Memuat…</div>');
-  const {data:wallets=[]}=await db.list('wallets');
+  const [{data:wallets=[]},{data:tx=[]},{data:ev=[]}]=await Promise.all([
+    db.list('wallets'),
+    db.list('transactions').order('created_at',{ascending:false}).limit(5),
+    db.list('calendar_events').gte('starts_at',new Date().toISOString()).order('starts_at').limit(3)]);
   const total=(wallets||[]).reduce((a,w)=>a+(w.balance||0),0);
-  const {data:tx=[]}=await db.list('transactions').order('created_at',{ascending:false}).limit(5);
-  const {data:ev=[]}=await db.list('calendar_events').gte('starts_at',new Date().toISOString()).order('starts_at').limit(3);
   el('view').innerHTML=`
     <div class="card hero"><div class="muted">Total saldo keluarga</div><div class="big" style="margin:4px 0">${rp(total)}</div>
       <div class="faint">${(wallets||[]).length} dompet aktif</div></div>
@@ -398,47 +437,42 @@ window.formDompet=formDompet;
 async function formTransaksi(){
   const {data:wallets=[]}=await db.list('wallets');
   sheet('Transaksi baru',`
-    <div class="field"><label>Jenis</label><select id="t-kind"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></div>
+    <div class="field"><label>Jenis</label>${seg('kind',[['expense','Pengeluaran'],['income','Pemasukan']],'expense')}</div>
     <div class="field"><label>Nominal</label><input id="t-amt" type="number" inputmode="numeric" placeholder="0"></div>
     <div class="field"><label>Kategori</label><input id="t-cat" placeholder="Makan, Transport, Gaji…"></div>
     <div class="field"><label>Dompet</label><select id="t-wal">${(wallets||[]).map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></div>
     <div class="field"><label>Catatan</label><input id="t-note"></div>
     <button class="btn" id="t-save">Simpan</button>`,
-  bg=>$('#t-save',bg).onclick=async()=>{try{
-    const kind=$('#t-kind',bg).value,amt=+$('#t-amt',bg).value||0,wid=$('#t-wal',bg).value;if(!amt)return toast('Isi nominal');
+  bg=>{segInit(bg);$('#t-save',bg).onclick=async()=>{try{
+    const kind=segVal(bg,'kind')||'expense',amt=+$('#t-amt',bg).value||0,wid=$('#t-wal',bg).value;if(!amt)return toast('Isi nominal');
     await db.add('transactions',{kind,amount:amt,category:$('#t-cat',bg).value.trim(),note:$('#t-note',bg).value.trim(),wallet_id:wid||null,member_id:S.member.id});
     if(wid){const w=(wallets||[]).find(x=>x.id===wid);if(w)await db.upd('wallets',wid,{balance:(w.balance||0)+(kind==='income'?amt:-amt)});}
-    bg.remove();viewKeuangan();}catch(e){err(e);}});
+    bg.remove();viewKeuangan();}catch(e){err(e);}};});
 }
 
 /* ===================== Chat (layout diperbaiki) ===================== */
 let chatSub=null,alertMode=false;
 async function viewChat(){
-  alertMode=false;
-  el('root').outerHTML=`<div id="root"><div class="chat-wrap">
-    <div class="chat-head"><button class="pill" onclick="go('beranda')" style="padding:7px">${svg('home',{size:16})}</button><h1>Chat keluarga</h1><span class="pill">${esc(S.household.name)}</span></div>
-    <div class="chat-msgs" id="msgs"></div>
-    <div class="chat-bar">
-      <button class="iconbtn" id="c-alert" title="Pengumuman penting">${svg('bell',{size:20})}</button>
-      <input id="c-in" placeholder="Tulis pesan…">
-      <button class="send" id="c-send">${svg('send',{size:20})}</button>
-    </div></div>
-    <div class="nav">${NAV.map(([k,ic,lb])=>`<button data-nav="${k}" class="${k==='chat'?'active':''}">${svg(ic)}${lb}</button>`).join('')}</div>
-  </div>`;
-  document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));
-  el('c-alert').onclick=()=>{alertMode=!alertMode;el('c-alert').classList.toggle('on',alertMode);toast(alertMode?'Mode pengumuman: ON':'Mode pengumuman: OFF');};
+  alertMode=false;window._fab=null;
+  shell('Chat keluarga','<div id="msgs" style="display:flex;flex-direction:column;min-height:calc(100% - 10px)"></div>');
+  el('view').style.paddingBottom='150px';
+  const bar=document.createElement('div');bar.className='composer';
+  bar.innerHTML=`<button class="iconbtn" id="c-alert" title="Pengumuman penting">${svg('bell',{size:20})}</button><input id="c-in" placeholder="Tulis pesan…"><button class="send" id="c-send">${svg('send',{size:20})}</button>`;
+  el('root').appendChild(bar);
+  el('c-alert').onclick=()=>{alertMode=!alertMode;el('c-alert').classList.toggle('on',alertMode);toast(alertMode?'Mode pengumuman aktif':'Mode pengumuman nonaktif');};
   const send=async()=>{const body=el('c-in').value.trim();if(!body)return;try{await db.add('chat_messages',{body,member_id:S.member.id,is_alert:alertMode});el('c-in').value='';alertMode=false;el('c-alert').classList.remove('on');}catch(e){err(e);}};
   el('c-send').onclick=send;el('c-in').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
   const {data=[]}=await db.list('chat_messages').order('created_at').limit(100);
-  el('msgs').innerHTML='';(data||[]).forEach(appendMsg);
+  el('msgs').innerHTML='';(data||[]).forEach(appendMsg);scrollChat();
   if(chatSub)sb.removeChannel(chatSub);
   chatSub=sb.channel('chat-'+S.household.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages',filter:'household_id=eq.'+S.household.id},
-    p=>{appendMsg(p.new);if(p.new.is_alert&&p.new.member_id!==S.member.id)notifyAlert(p.new);}).subscribe();
+    p=>{appendMsg(p.new);scrollChat();if(p.new.is_alert&&p.new.member_id!==S.member.id)notifyAlert(p.new);}).subscribe();
 }
+function scrollChat(){const v=el('view');if(v)v.scrollTop=v.scrollHeight;}
 function appendMsg(m){const box=el('msgs');if(!box)return;const mine=m.member_id===S.member.id;const who=S.members.find(x=>x.id===m.member_id);
   const d=document.createElement('div');d.className='msg'+(mine?' me':'')+(m.is_alert?' alert':'');
   d.innerHTML=`${mine||m.is_alert?'':`<div class="who">${esc(who?.display_name||'?')}</div>`}${m.is_alert?svg('bell',{size:13})+' <b>Pengumuman</b><br>':''}${esc(m.body)}<div class="tm">${ftime(m.created_at)}</div>`;
-  box.appendChild(d);box.scrollTop=box.scrollHeight;}
+  box.appendChild(d);}
 async function notifyAlert(m){const who=S.members.find(x=>x.id===m.member_id);
   try{if(P.LocalNotifications)await P.LocalNotifications.schedule({notifications:[{id:Date.now()%100000,title:'🔔 Pengumuman keluarga',body:(who?.display_name||'')+': '+m.body}]});
   else if('Notification'in window&&Notification.permission==='granted')new Notification('🔔 Pengumuman keluarga',{body:m.body});}catch(e){}
@@ -446,20 +480,33 @@ async function notifyAlert(m){const who=S.members.find(x=>x.id===m.member_id);
 
 /* ===================== Anak ===================== */
 async function viewAnak(){
-  window._fab=isParent()?formAllowance:null;shell('Ruang Anak','<div class="empty">Memuat…</div>',{fab:isParent()});
-  const {data:accs=[]}=await db.list('allowance_accounts');let html='';
-  for(const a of (accs||[])){const mem=S.members.find(m=>m.id===a.member_id);
-    const {data:wishes=[]}=await sb.from('wish_items').select('*').eq('account_id',a.id).order('created_at',{ascending:false});
-    html+=`<div class="card"><div class="between"><div class="row">${icbox('child','violet')}<div><b>${esc(mem?.display_name||'Anak')}</b><div class="faint">${a.mode}</div></div></div><div class="big" style="font-size:20px">${rp(a.balance)}</div></div>
-      <div class="row" style="margin-top:12px">${isParent()?`<button class="btn sm sec" onclick="allowanceTopup('${a.id}')">${svg('plus',{size:15})} Uang saku</button>`:''}<button class="btn sm ghost" onclick="wishAdd('${a.id}')">${svg('gift',{size:15})} Ajukan barang</button></div>
-      ${(wishes||[]).map(w=>`<div class="item">${icbox('gift','amber')}<div class="grow"><b>${esc(w.title)}</b><span class="faint">${w.price?rp(w.price):''} · ${w.status}</span></div>${isParent()&&w.status==='pending'?`<button class="btn sm" onclick="wishSet('${w.id}','approved')">${svg('check',{size:15})}</button> <button class="btn sm danger" onclick="wishSet('${w.id}','rejected')">${svg('x',{size:15})}</button>`:''}</div>`).join('')}</div>`;}
-  el('view').innerHTML=html||'<div class="card"><div class="empty">Belum ada akun anak.'+(isParent()?' Tekan + untuk menambah.':'')+'</div></div>';
+  window._fab=isParent()?formTambahAnak:null;shell('Ruang Anak','<div class="empty">Memuat…</div>',{fab:isParent()});
+  const kids=S.members.filter(m=>m.role==='child'||m.role==='guest');
+  const {data:accs=[]}=await db.list('allowance_accounts');
+  const accMap={};(accs||[]).forEach(a=>accMap[a.member_id]=a);
+  const accIds=(accs||[]).map(a=>a.id);
+  let wishes=[];
+  if(accIds.length){const {data}=await sb.from('wish_items').select('*').in('account_id',accIds).order('created_at',{ascending:false});wishes=data||[];}
+  let html='';
+  for(const mem of kids){const a=accMap[mem.id];const mw=a?wishes.filter(w=>w.account_id===a.id):[];
+    html+=`<div class="card"><div class="between"><div class="row">${avatarHTML(mem,44)}<div><b>${esc(mem.display_name)}</b><div class="faint">${a?a.mode:'belum ada uang saku'}</div></div></div>${a?`<div class="big" style="font-size:20px">${rp(a.balance)}</div>`:''}</div>
+      ${a?`<div class="row" style="margin-top:12px">${isParent()?`<button class="btn sm sec" onclick="allowanceTopup('${a.id}')">${svg('plus',{size:15})} Uang saku</button>`:''}<button class="btn sm ghost" onclick="wishAdd('${a.id}')">${svg('gift',{size:15})} Ajukan barang</button></div>`:(isParent()?`<button class="btn sm sec" style="margin-top:12px" onclick="activateAllowance('${mem.id}')">${svg('plus',{size:15})} Aktifkan uang saku</button>`:'')}
+      ${mw.map(w=>`<div class="item">${icbox('gift','amber')}<div class="grow"><b>${esc(w.title)}</b><span class="faint">${w.price?rp(w.price):''} · ${STATUS_LABEL[w.status]||w.status}</span></div>${isParent()&&w.status==='pending'?`<button class="btn sm" onclick="wishSet('${w.id}','approved')">${svg('check',{size:15})}</button> <button class="btn sm danger" onclick="wishSet('${w.id}','rejected')">${svg('x',{size:15})}</button>`:''}</div>`).join('')}</div>`;}
+  el('view').innerHTML=html||'<div class="card"><div class="empty">Belum ada anak.'+(isParent()?' Tekan + untuk menambah.':'')+'</div></div>';
 }
-function formAllowance(){const kids=S.members.filter(m=>m.role==='child');
-  sheet('Akun uang saku',`<div class="field"><label>Anak</label><select id="a-mem">${kids.map(k=>`<option value="${k.id}">${esc(k.display_name)}</option>`).join('')}</select></div>
-    <div class="field"><label>Mode</label><select id="a-mode"><option value="celengan">Celengan</option><option value="bimbingan">Bimbingan</option><option value="mandiri">Mandiri</option></select></div>
-    <button class="btn" id="a-save">Buat</button>`,
-  bg=>$('#a-save',bg).onclick=async()=>{try{await sb.from('allowance_accounts').insert({household_id:S.household.id,member_id:$('#a-mem',bg).value,mode:$('#a-mode',bg).value});bg.remove();viewAnak();}catch(e){err(e);}});}
+function formTambahAnak(){
+  sheet('Tambah anak',`
+    <div class="field"><label>Nama anak</label><input id="ta-n" placeholder="Nama"></div>
+    <div class="field"><label>Mode uang saku</label>${seg('mode',[['celengan','Celengan'],['bimbingan','Bimbingan'],['mandiri','Mandiri']],'bimbingan')}</div>
+    <div class="faint" style="margin:0 0 14px">Profil anak dibuat tanpa akun. Jika anak punya HP sendiri, nanti ia bisa gabung pakai kode undangan.</div>
+    <button class="btn" id="ta-s">Buat anak</button>`,
+  bg=>{segInit(bg);$('#ta-s',bg).onclick=async()=>{try{
+    const name=$('#ta-n',bg).value.trim();if(!name)return toast('Isi nama anak');
+    const {data:mem,error}=await sb.from('members').insert({household_id:S.household.id,display_name:name,role:'child'}).select().single();if(error)throw error;
+    await sb.from('allowance_accounts').insert({household_id:S.household.id,member_id:mem.id,mode:segVal(bg,'mode')||'bimbingan'});
+    await loadHousehold();bg.remove();viewAnak();toast('Anak ditambahkan');}catch(e){err(e);}};});
+}
+window.activateAllowance=async memId=>{try{await sb.from('allowance_accounts').insert({household_id:S.household.id,member_id:memId,mode:'bimbingan'});viewAnak();}catch(e){err(e);}};
 window.allowanceTopup=accId=>sheet('Tambah uang saku',`<div class="field"><label>Nominal</label><input id="tp" type="number" inputmode="numeric"></div><button class="btn" id="tp-s">Simpan</button>`,
   bg=>$('#tp-s',bg).onclick=async()=>{try{const amt=+$('#tp',bg).value||0;const {data:a}=await sb.from('allowance_accounts').select('*').eq('id',accId).single();await sb.from('allowance_entries').insert({account_id:accId,amount:amt,note:'Top-up'});await sb.from('allowance_accounts').update({balance:(a.balance||0)+amt}).eq('id',accId);bg.remove();viewAnak();}catch(e){err(e);}});
 window.wishAdd=accId=>sheet('Ajukan barang',`<div class="field"><label>Barang</label><input id="wi-t"></div><div class="field"><label>Perkiraan harga</label><input id="wi-p" type="number" inputmode="numeric"></div><button class="btn" id="wi-s">Ajukan</button>`,
@@ -485,7 +532,7 @@ async function viewCheckin(){
   const mine=(reqs||[]).find(r=>r.target_member_id===S.member.id&&r.status==='pending');if(mine)promptCheckin(mine);
 }
 function ciRow(r){const tgt=S.members.find(m=>m.id===r.target_member_id);
-  return `<div class="item">${icbox('camera')}<div class="grow"><b>${esc(tgt?.display_name||'?')}</b><span class="faint">${esc(r.reason||'')} · ${r.status}</span></div>${r.media_url?`<a href="${esc(r.media_url)}" target="_blank"><img class="thumb" src="${esc(r.media_url)}"></a>`:''}</div>`;}
+  return `<div class="item">${icbox('camera')}<div class="grow"><b>${esc(tgt?.display_name||'?')}</b><span class="faint">${esc(r.reason||'')} · ${CI_STATUS[r.status]||r.status}</span></div>${r.media_url?`<a href="${esc(r.media_url)}" target="_blank"><img class="thumb" src="${esc(r.media_url)}"></a>`:''}</div>`;}
 function promptCheckin(r){if(document.querySelector('.sheet-bg[data-ci="'+r.id+'"]'))return;
   sheet('Permintaan check-in',`<div class="banner">${svg('camera')}<div>Orang tua meminta foto check-in${r.reason?`: <b>${esc(r.reason)}</b>`:''}. Kamera akan terbuka dan kamu yang mengambilnya.</div></div>
     <button class="btn" id="ci-ok">${svg('camera',{size:18})} Izinkan & ambil foto</button>
@@ -575,10 +622,10 @@ window.shareLocation=async()=>{try{let pos;if(P.Geolocation)pos=await P.Geolocat
   await db.add('location_pings',{member_id:S.member.id,lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy});toast('Lokasi dibagikan');viewPengawasan();}catch(e){err(e);}};
 window.formRule=()=>{const kids=S.members.filter(m=>m.role==='child');
   sheet('Jadwal',`<div class="field"><label>Anak</label><select id="r-mem">${kids.map(k=>`<option value="${k.id}">${esc(k.display_name)}</option>`).join('')}</select></div>
-    <div class="field"><label>Jenis</label><select id="r-kind"><option value="belajar">Belajar</option><option value="tidur">Tidur</option></select></div>
+    <div class="field"><label>Jenis</label>${seg('kind',[['belajar','Belajar'],['tidur','Tidur']],'belajar')}</div>
     <div class="grid2"><div class="field"><label>Mulai</label><input id="r-s" type="time" value="19:00"></div><div class="field"><label>Selesai</label><input id="r-e" type="time" value="21:00"></div></div>
     <button class="btn" id="r-save">Simpan</button>`,
-  bg=>$('#r-save',bg).onclick=async()=>{try{await db.add('supervision_rules',{member_id:$('#r-mem',bg).value,kind:$('#r-kind',bg).value,start_time:$('#r-s',bg).value,end_time:$('#r-e',bg).value});bg.remove();viewPengawasan();}catch(e){err(e);}});};
+  bg=>{segInit(bg);$('#r-save',bg).onclick=async()=>{try{await db.add('supervision_rules',{member_id:$('#r-mem',bg).value,kind:segVal(bg,'kind')||'belajar',start_time:$('#r-s',bg).value,end_time:$('#r-e',bg).value});bg.remove();viewPengawasan();}catch(e){err(e);}};});};
 
 /* ===================== Kalender / Goals / Makan / Aset ===================== */
 async function viewKalender(){window._fab=formEvent;shell('Kalender','<div class="empty">Memuat…</div>',{fab:true});
@@ -601,11 +648,11 @@ window.goalAdd=id=>sheet('Tabung',`<div class="field"><label>Nominal</label><inp
   bg=>$('#ga-s',bg).onclick=async()=>{try{const amt=+$('#ga',bg).value||0;const {data:g}=await sb.from('goals').select('*').eq('id',id).single();await db.upd('goals',id,{saved_amount:(g.saved_amount||0)+amt});bg.remove();viewGoals();}catch(e){err(e);}});
 async function viewMakan(){window._fab=formMeal;shell('Makan & Belanja','<div class="empty">Memuat…</div>',{fab:true});
   const {data:meals=[]}=await db.list('meals').order('meal_date');const {data:shop=[]}=await db.list('shopping_items').order('created_at',{ascending:false});
-  el('view').innerHTML=`<div class="card"><h3>${svg('food',{size:13})} RENCANA MENU</h3>${(meals||[]).map(m=>`<div class="item">${icbox('food')}<div class="grow"><b>${esc(m.menu)}</b><span class="faint">${fdate(m.meal_date)} · ${m.slot}</span></div></div>`).join('')||'<div class="empty">Belum ada</div>'}</div>
+  el('view').innerHTML=`<div class="card"><h3>${svg('food',{size:13})} RENCANA MENU</h3>${(meals||[]).map(m=>`<div class="item">${icbox('food')}<div class="grow"><b>${esc(m.menu)}</b><span class="faint">${fdate(m.meal_date)} · ${SLOT_LABEL[m.slot]||m.slot}</span></div></div>`).join('')||'<div class="empty">Belum ada</div>'}</div>
     <div class="card"><div class="between"><h3 style="margin:0">${svg('cart',{size:13})} DAFTAR BELANJA</h3><button class="btn sm sec" onclick="shopAdd()">${svg('plus',{size:15})} Item</button></div><div style="height:10px"></div>
       ${(shop||[]).map(s=>`<div class="item"><div class="ic ${s.bought?'green':''}" style="cursor:pointer" onclick="shopToggle('${s.id}',${!s.bought})">${svg(s.bought?'check':'cart')}</div><div class="grow"><b style="${s.bought?'text-decoration:line-through;opacity:.5':''}">${esc(s.title)}</b><span class="faint">${esc(s.qty||'')}</span></div></div>`).join('')||'<div class="empty">Kosong</div>'}</div>`;}
-function formMeal(){sheet('Menu',`<div class="field"><label>Tanggal</label><input id="m-d" type="date"></div><div class="field"><label>Waktu</label><select id="m-s"><option value="sarapan">Sarapan</option><option value="makan_siang">Makan siang</option><option value="makan_malam" selected>Makan malam</option></select></div><div class="field"><label>Menu</label><input id="m-m"></div><button class="btn" id="m-save">Simpan</button>`,
-  bg=>$('#m-save',bg).onclick=async()=>{try{await db.add('meals',{meal_date:$('#m-d',bg).value||new Date().toISOString().slice(0,10),slot:$('#m-s',bg).value,menu:$('#m-m',bg).value.trim()});bg.remove();viewMakan();}catch(e){err(e);}});}
+function formMeal(){sheet('Menu',`<div class="field"><label>Tanggal</label><input id="m-d" type="date"></div><div class="field"><label>Waktu</label>${seg('slot',[['sarapan','Sarapan'],['makan_siang','Makan siang'],['makan_malam','Makan malam']],'makan_malam')}</div><div class="field"><label>Menu</label><input id="m-m"></div><button class="btn" id="m-save">Simpan</button>`,
+  bg=>{segInit(bg);$('#m-save',bg).onclick=async()=>{try{await db.add('meals',{meal_date:$('#m-d',bg).value||new Date().toISOString().slice(0,10),slot:segVal(bg,'slot')||'makan_malam',menu:$('#m-m',bg).value.trim()});bg.remove();viewMakan();}catch(e){err(e);}};});}
 window.formMeal=formMeal;
 window.shopAdd=()=>sheet('Item belanja',`<div class="field"><label>Nama</label><input id="s-t"></div><div class="field"><label>Jumlah</label><input id="s-q" placeholder="2 kg"></div><button class="btn" id="s-s">Tambah</button>`,
   bg=>$('#s-s',bg).onclick=async()=>{try{await db.add('shopping_items',{title:$('#s-t',bg).value.trim(),qty:$('#s-q',bg).value.trim()});bg.remove();viewMakan();}catch(e){err(e);}});
@@ -614,8 +661,8 @@ async function viewAset(){window._fab=formAset;shell('Aset & Investasi','<div cl
   const {data=[]}=await db.list('assets').order('created_at',{ascending:false});const total=(data||[]).reduce((a,x)=>a+(x.last_price*x.quantity||0),0);
   el('view').innerHTML=`<div class="card hero"><div class="muted">Estimasi total aset</div><div class="big" style="margin-top:4px">${rp(total)}</div></div>`+
     ((data||[]).map(a=>`<div class="card"><div class="between"><div class="row">${icbox('asset','green')}<div><b>${esc(a.name)}</b><div class="faint">${esc(a.type)} · ${a.quantity}</div></div></div><b>${rp(a.last_price*a.quantity)}</b></div></div>`).join('')||'<div class="card"><div class="empty">Belum ada aset</div></div>');}
-function formAset(){sheet('Aset baru',`<div class="field"><label>Jenis</label><select id="as-t"><option>emas</option><option>saham</option><option>reksadana</option><option>deposito</option><option>kripto</option><option>lainnya</option></select></div><div class="field"><label>Nama</label><input id="as-n"></div><div class="grid2"><div class="field"><label>Jumlah</label><input id="as-q" type="number" inputmode="numeric" value="1"></div><div class="field"><label>Harga/unit</label><input id="as-p" type="number" inputmode="numeric"></div></div><button class="btn" id="as-s">Simpan</button>`,
-  bg=>$('#as-s',bg).onclick=async()=>{try{const p=+$('#as-p',bg).value||0;await db.add('assets',{type:$('#as-t',bg).value,name:$('#as-n',bg).value.trim(),quantity:+$('#as-q',bg).value||0,buy_price:p,last_price:p});bg.remove();viewAset();}catch(e){err(e);}});}
+function formAset(){sheet('Aset baru',`<div class="field"><label>Jenis</label>${seg('type',[['emas','Emas'],['saham','Saham'],['reksadana','Reksadana'],['deposito','Deposito'],['kripto','Kripto'],['lainnya','Lainnya']],'emas')}</div><div class="field"><label>Nama</label><input id="as-n"></div><div class="grid2"><div class="field"><label>Jumlah</label><input id="as-q" type="number" inputmode="numeric" value="1"></div><div class="field"><label>Harga/unit</label><input id="as-p" type="number" inputmode="numeric"></div></div><button class="btn" id="as-s">Simpan</button>`,
+  bg=>{segInit(bg);$('#as-s',bg).onclick=async()=>{try{const p=+$('#as-p',bg).value||0;await db.add('assets',{type:segVal(bg,'type')||'emas',name:$('#as-n',bg).value.trim(),quantity:+$('#as-q',bg).value||0,buy_price:p,last_price:p});bg.remove();viewAset();}catch(e){err(e);}};});}
 window.formAset=formAset;
 
 /* ===================== Lainnya / Pengaturan ===================== */
@@ -632,7 +679,7 @@ async function viewPengaturan(){
     <div class="card"><h3>RUMAH TANGGA</h3><div class="between"><span class="muted">Kode undangan</span><span class="chip">${esc(S.household.invite_code)}</span></div><div class="faint" style="margin-top:8px">Bagikan kode ini agar anggota bisa gabung.</div></div>
     ${isParent()?`<div class="card"><h3>${svg('key',{size:13})} PIN UNDUH BERSAMA</h3><div class="faint" style="margin-bottom:12px">Akun anak wajib memasukkan PIN ini untuk membuka/mengunduh berkas & brankas.</div>
       <button class="btn sm ${hasPin?'sec':''}" onclick="setPin()">${svg('key',{size:15})} ${hasPin?'Ubah PIN':'Atur PIN'}</button>${hasPin?' <span class="chip green">PIN aktif</span>':''}</div>`:''}
-    <div class="card"><h3>ANGGOTA (${S.members.length})</h3>${S.members.map(m=>`<div class="item">${icbox(m.role==='parent'?'user':'child',m.role==='parent'?'':'violet')}<div class="grow"><b>${esc(m.display_name)}</b><span class="faint">${m.role}${m.user_id?'':' · tanpa akun'}</span></div>${isParent()&&m.id!==S.member.id?`<button class="btn sm ghost" onclick="toggleRole('${m.id}','${m.role}')">${m.role==='parent'?'→ anak':'→ ortu'}</button>`:''}</div>`).join('')}${isParent()?'<button class="btn sm sec" style="margin-top:12px" onclick="addMember()">'+svg('plus',{size:15})+' Profil tanpa akun</button>':''}</div>
+    <div class="card"><h3>ANGGOTA (${S.members.length})</h3><div class="faint" style="margin:-6px 0 12px">Ketuk foto untuk mengganti.</div>${S.members.map(m=>{const canEdit=isParent()||m.user_id===S.user.id;return `<div class="item"><div class="avatar-wrap" ${canEdit?`onclick="changeAvatar('${m.id}')" style="cursor:pointer"`:''}>${avatarHTML(m,46)}${canEdit?`<span class="avatar-cam">${svg('camera',{size:10})}</span>`:''}</div><div class="grow"><b>${esc(m.display_name)}</b><span class="faint">${ROLE_LABEL[m.role]||m.role}${m.user_id?'':' · tanpa akun'}</span></div>${isParent()&&m.id!==S.member.id?`<button class="btn sm ghost" onclick="toggleRole('${m.id}','${m.role}')">${m.role==='parent'?'→ Anak':'→ Ortu'}</button>`:''}</div>`;}).join('')}${isParent()?'<button class="btn sm sec" style="margin-top:12px" onclick="addMember()">'+svg('plus',{size:15})+' Profil tanpa akun</button>':''}</div>
     <div class="card"><h3>AKUN</h3><div class="muted">${esc(S.user.email||'')}</div><button class="btn danger" style="margin-top:12px" onclick="logout()">${svg('logout',{size:18})} Keluar</button></div>
     <p class="faint" style="text-align:center">Home-space v0.4</p>`;
 }
@@ -640,8 +687,16 @@ window.setPin=()=>sheet('Atur PIN unduh',`<div class="faint" style="margin-botto
   bg=>{const ins=[0,1,2,3].map(i=>$('#sp'+i,bg));ins[0].focus();ins.forEach((inp,i)=>inp.addEventListener('input',()=>{if(inp.value&&i<3)ins[i+1].focus();}));
     $('#sp-ok',bg).onclick=async()=>{const pin=ins.map(x=>x.value).join('');if(pin.length<4)return toast('PIN 4 digit');try{const {error}=await sb.rpc('set_download_pin',{hh:S.household.id,pin});if(error)throw error;toast('PIN tersimpan ✓');bg.remove();viewPengaturan();}catch(e){err(e);}};});
 window.toggleRole=async(id,role)=>{try{await sb.from('members').update({role:role==='parent'?'child':'parent'}).eq('id',id);await loadHousehold();viewPengaturan();}catch(e){err(e);}};
-window.addMember=()=>sheet('Profil tanpa akun',`<div class="field"><label>Nama</label><input id="nm-n" placeholder="Kakek"></div><div class="field"><label>Peran</label><select id="nm-r"><option value="guest">guest</option><option value="child">child</option></select></div><button class="btn" id="nm-s">Tambah</button>`,
-  bg=>$('#nm-s',bg).onclick=async()=>{try{await sb.from('members').insert({household_id:S.household.id,display_name:$('#nm-n',bg).value.trim(),role:$('#nm-r',bg).value});await loadHousehold();bg.remove();viewPengaturan();}catch(e){err(e);}});
+window.addMember=()=>sheet('Profil tanpa akun',`<div class="field"><label>Nama</label><input id="nm-n" placeholder="Kakek"></div><div class="field"><label>Peran</label>${seg('role',[['guest','Tamu'],['child','Anak']],'guest')}</div><button class="btn" id="nm-s">Tambah</button>`,
+  bg=>{segInit(bg);$('#nm-s',bg).onclick=async()=>{try{const nm=$('#nm-n',bg).value.trim();if(!nm)return toast('Isi nama');await sb.from('members').insert({household_id:S.household.id,display_name:nm,role:segVal(bg,'role')||'guest'});await loadHousehold();bg.remove();viewPengaturan();}catch(e){err(e);}};});
+window.changeAvatar=memId=>{const i=document.createElement('input');i.type='file';i.accept='image/*';
+  i.onchange=async()=>{const f=i.files[0];if(!f)return;toast('Mengunggah foto…');try{
+    const path='avatars/'+S.household.id+'/'+memId+'.jpg';
+    const {error:up}=await sb.storage.from('media').upload(path,f,{upsert:true,contentType:f.type||'image/jpeg'});if(up)throw up;
+    const {data:pub}=sb.storage.from('media').getPublicUrl(path);
+    await sb.from('members').update({avatar_url:pub.publicUrl+'?t='+Date.now()}).eq('id',memId);
+    await loadHousehold();toast('Foto diperbarui ✓');viewPengaturan();}catch(e){err(e);}};
+  i.click();};
 
 /* ===================== Native init ===================== */
 async function initNative(){
