@@ -342,6 +342,61 @@ drop policy if exists ci_update on checkin_requests;
 create policy ci_update on checkin_requests for update using (app_is_member(household_id)) with check (app_is_member(household_id));
 
 -- ----------------------------------------------------------------------------
+-- Hak akses tabel untuk peran auth (RLS tetap membatasi baris per rumah tangga).
+-- ----------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+alter default privileges in schema public
+  grant select, insert, update, delete on tables to anon, authenticated;
+alter default privileges in schema public
+  grant usage, select on sequences to anon, authenticated;
+
+-- ----------------------------------------------------------------------------
+-- PIN unduh bersama: akun anak wajib memasukkan PIN keluarga saat mengunduh
+-- berkas/brankas. Hash disimpan terpisah; anak tak bisa membacanya (RLS),
+-- verifikasi dilakukan di server lewat RPC.
+-- ----------------------------------------------------------------------------
+create table if not exists family_secrets (
+  household_id     uuid primary key references households (id) on delete cascade,
+  download_pin_hash text,
+  updated_at       timestamptz default now()
+);
+alter table family_secrets enable row level security;
+drop policy if exists fs_parent on family_secrets;
+create policy fs_parent on family_secrets for all
+  using (app_is_parent(household_id)) with check (app_is_parent(household_id));
+
+create or replace function set_download_pin(hh uuid, pin text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not app_is_parent(hh) then raise exception 'Hanya orang tua yang boleh mengatur PIN'; end if;
+  insert into family_secrets (household_id, download_pin_hash, updated_at)
+  values (hh, crypt(pin, gen_salt('bf')), now())
+  on conflict (household_id) do update
+    set download_pin_hash = excluded.download_pin_hash, updated_at = now();
+end; $$;
+
+create or replace function check_download_pin(hh uuid, pin text)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare ok boolean;
+begin
+  if not app_is_member(hh) then return false; end if;
+  select (download_pin_hash is not null and download_pin_hash = crypt(pin, download_pin_hash))
+    into ok from family_secrets where household_id = hh;
+  return coalesce(ok, false);
+end; $$;
+
+create or replace function has_download_pin(hh uuid)
+returns boolean language sql security definer set search_path = public stable as $$
+  select exists (select 1 from family_secrets where household_id = hh and download_pin_hash is not null);
+$$;
+
+grant execute on function set_download_pin(uuid, text) to authenticated;
+grant execute on function check_download_pin(uuid, text) to authenticated;
+grant execute on function has_download_pin(uuid) to authenticated;
+
+-- ----------------------------------------------------------------------------
 -- Realtime: aktifkan untuk chat & check-in agar update langsung masuk.
 -- ----------------------------------------------------------------------------
 do $$
