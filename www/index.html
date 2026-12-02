@@ -105,9 +105,9 @@
 </div>
 <div id="toast" class="toast"></div>
 
-<!-- Supabase JS -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<!-- Google Identity Services (untuk akses Google Drive) -->
+<!-- Supabase JS (dibundel lokal agar app tidak blank saat offline/CDN lambat) -->
+<script src="vendor-supabase.js"></script>
+<!-- Google Identity Services (untuk akses Google Drive; opsional, dimuat async) -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <!-- Konfigurasi (buat dari config.example.js) -->
 <script src="config.js"></script>
@@ -118,6 +118,18 @@
 /* ========================================================================
    Home-space — aplikasi utama (file tunggal)
    ===================================================================== */
+
+// Penampil error di layar — supaya tidak pernah "blank diam".
+function showFatal(msg){
+  document.getElementById('root').innerHTML =
+    '<div style="padding:24px"><div style="font-size:40px;text-align:center">⚠️</div>'+
+    '<h2 style="text-align:center">Ada kendala saat memuat</h2>'+
+    '<pre style="white-space:pre-wrap;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:12px;font-size:12px;color:#fca5a5">'+
+    String(msg).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</pre>'+
+    '<p style="color:#94a3b8;font-size:13px;text-align:center">Screenshot pesan ini untuk perbaikan.</p></div>';
+}
+window.addEventListener('error',(e)=>showFatal((e.error&&e.error.stack)||e.message));
+window.addEventListener('unhandledrejection',(e)=>showFatal('Promise: '+((e.reason&&e.reason.message)||e.reason)));
 
 const CFG = window.HOMESPACE_CONFIG || {};
 const Cap = window.Capacitor;
@@ -155,6 +167,9 @@ async function boot(){
       <h1>Home-space</h1><p class="sub">Konfigurasi belum diisi.</p>
       <div class="banner">Salin <b>www/config.example.js</b> menjadi <b>www/config.js</b> lalu isi SUPABASE_URL &amp; SUPABASE_ANON_KEY. Lihat README.</div></div>`;
     return;
+  }
+  if(typeof supabase==='undefined' || !supabase.createClient){
+    showFatal('Library Supabase tidak termuat (vendor-supabase.js).'); return;
   }
   sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
 

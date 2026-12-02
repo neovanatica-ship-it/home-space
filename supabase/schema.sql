@@ -297,7 +297,7 @@ declare t text;
 begin
   foreach t in array array[
     'transactions','budgets','assets','calendar_events','goals',
-    'allowance_accounts','wish_items','meals','shopping_items',
+    'allowance_accounts','meals','shopping_items',
     'chat_messages','supervision_rules','location_pings','drive_files'
   ] loop
     execute format('drop policy if exists %1$s_all on %1$s', t);
@@ -318,9 +318,16 @@ create policy wl_select on wallets for select using (
 drop policy if exists wl_cud on wallets;
 create policy wl_cud on wallets for all using (app_is_member(household_id)) with check (app_is_member(household_id));
 
--- allowance_entries: lewat akun -> rumah tangga anggota.
+-- allowance_entries & wish_items: di-scope lewat account_id -> allowance_accounts.household_id.
 drop policy if exists ae_all on allowance_entries;
 create policy ae_all on allowance_entries for all using (
+  exists (select 1 from allowance_accounts a where a.id = account_id and app_is_member(a.household_id))
+) with check (
+  exists (select 1 from allowance_accounts a where a.id = account_id and app_is_member(a.household_id))
+);
+
+drop policy if exists wi_all on wish_items;
+create policy wi_all on wish_items for all using (
   exists (select 1 from allowance_accounts a where a.id = account_id and app_is_member(a.household_id))
 ) with check (
   exists (select 1 from allowance_accounts a where a.id = account_id and app_is_member(a.household_id))
