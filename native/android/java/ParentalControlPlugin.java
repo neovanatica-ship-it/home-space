@@ -22,6 +22,18 @@ import org.json.JSONObject;
 public class ParentalControlPlugin extends Plugin {
 
     @PluginMethod
+    public void sosAlarm(PluginCall call) {
+        SosAlarm.start(getContext(), call.getString("title", "🆘 SOS keluarga"), call.getString("body", ""));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void sosStop(PluginCall call) {
+        SosAlarm.stop(getContext());
+        call.resolve();
+    }
+
+    @PluginMethod
     public void status(PluginCall call) {
         Context c = getContext();
         SharedPreferences sp = GuardCore.prefs(c);

@@ -15,9 +15,9 @@
         <intent android:action="android.intent.action.VIEW" android:targetPackage="id.homespace.app"
             android:targetClass="id.homespace.app.MainActivity" android:data="id.homespace.app://shortcut/agenda" />
     </shortcut>
-    <shortcut android:shortcutId="journal" android:enabled="true" android:icon="@drawable/hs_sc_journal"
-        android:shortcutShortLabel="@string/hs_sc_journal" android:shortcutLongLabel="@string/hs_sc_journal">
+    <shortcut android:shortcutId="sos" android:enabled="true" android:icon="@drawable/hs_sc_sos"
+        android:shortcutShortLabel="@string/hs_sc_sos" android:shortcutLongLabel="@string/hs_sc_sos">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="id.homespace.app"
-            android:targetClass="id.homespace.app.MainActivity" android:data="id.homespace.app://shortcut/jurnal" />
+            android:targetClass="id.homespace.app.MainActivity" android:data="id.homespace.app://shortcut/sos" />
     </shortcut>
 </shortcuts>

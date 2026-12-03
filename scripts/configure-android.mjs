@@ -59,7 +59,19 @@ if (!xml.includes('.GuardService')) {
         </service>
     </application>`);
 }
-// Pintasan saat ikon app ditekan lama: Chat, Transaksi Baru, Agenda Baru, Jurnal Keluarga
+// Alarm SOS: layanan push sendiri (meneruskan ke plugin + alarm SOS saat app tertutup) & tombol "Matikan alarm"
+if (!xml.includes('.HsMessagingService')) {
+  xml = xml.replace('</application>', `
+        <service android:name="com.capacitorjs.plugins.pushnotifications.MessagingService" tools:node="remove" />
+        <service android:name=".HsMessagingService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <receiver android:name=".SosStopReceiver" android:exported="false" />
+    </application>`);
+}
+// Pintasan saat ikon app ditekan lama: Chat, Transaksi Baru, Agenda Baru, SOS Darurat
 if (!xml.includes('android.app.shortcuts')) xml = xml.replace('</activity>', '    <meta-data android:name="android.app.shortcuts" android:resource="@xml/hs_shortcuts" />\n        </activity>');
 // Keyboard: layar mengecil saat mengetik (kolom chat tidak tertutup keyboard)
 if (!xml.includes('windowSoftInputMode')) xml = xml.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:windowSoftInputMode="adjustResize"');
@@ -72,6 +84,10 @@ mkdirSync('android/app/src/main/res/xml', { recursive: true });
 for (const f of readdirSync('native/android/res/xml')) copyFileSync(`native/android/res/xml/${f}`, `android/app/src/main/res/xml/${f}`);
 mkdirSync('android/app/src/main/res/drawable', { recursive: true });
 for (const f of readdirSync('native/android/res/drawable')) copyFileSync(`native/android/res/drawable/${f}`, `android/app/src/main/res/drawable/${f}`);
+if (existsSync('native/android/res/raw')) {
+  mkdirSync('android/app/src/main/res/raw', { recursive: true });
+  for (const f of readdirSync('native/android/res/raw')) copyFileSync(`native/android/res/raw/${f}`, `android/app/src/main/res/raw/${f}`);
+}
 const stringsPath = 'android/app/src/main/res/values/strings.xml';
 if (existsSync(stringsPath)) {
   let st = readFileSync(stringsPath, 'utf8');
@@ -81,8 +97,17 @@ if (existsSync(stringsPath)) {
   }
   st = readFileSync(stringsPath, 'utf8');
   if (!st.includes('hs_sc_chat')) {
-    st = st.replace('</resources>', '    <string name="hs_sc_chat">Chat</string>\n    <string name="hs_sc_tx">Transaksi Baru</string>\n    <string name="hs_sc_event">Agenda Baru</string>\n    <string name="hs_sc_journal">Jurnal Keluarga</string>\n</resources>');
+    st = st.replace('</resources>', '    <string name="hs_sc_chat">Chat</string>\n    <string name="hs_sc_tx">Transaksi Baru</string>\n    <string name="hs_sc_event">Agenda Baru</string>\n    <string name="hs_sc_sos">SOS Darurat</string>\n</resources>');
     writeFileSync(stringsPath, st);
+  }
+}
+// HsMessagingService butuh kelas Firebase Messaging saat kompilasi
+const appGradle = 'android/app/build.gradle';
+if (existsSync(appGradle)) {
+  let g0 = readFileSync(appGradle, 'utf8');
+  if (!g0.includes('firebase-messaging')) {
+    g0 = g0.replace(/dependencies\s*\{/, (m) => m + '\n    implementation "com.google.firebase:firebase-messaging:23.3.1"');
+    writeFileSync(appGradle, g0);
   }
 }
 console.log('Kontrol Orang Tua native terpasang.');
