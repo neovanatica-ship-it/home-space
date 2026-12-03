@@ -59,6 +59,8 @@ if (!xml.includes('.GuardService')) {
         </service>
     </application>`);
 }
+// Keyboard: layar mengecil saat mengetik (kolom chat tidak tertutup keyboard)
+if (!xml.includes('windowSoftInputMode')) xml = xml.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:windowSoftInputMode="adjustResize"');
 writeFileSync(manifestPath, xml);
 
 const javaDir = 'android/app/src/main/java/id/homespace/app';
