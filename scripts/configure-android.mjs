@@ -3,7 +3,7 @@
 // 2) Jika secret DEBUG_KEYSTORE_B64 tersedia: menandatangani APK dengan keystore tetap,
 //    supaya SHA-1 tidak berubah tiap build (wajib untuk Login Google / Google Drive),
 //    dan APK baru bisa dipasang menimpa versi lama tanpa uninstall.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 
 const manifestPath = 'android/app/src/main/AndroidManifest.xml';
 if (!existsSync(manifestPath)) {
@@ -21,16 +21,60 @@ const permissions = [
   'android.permission.VIBRATE',
   'android.permission.READ_CALENDAR',
   'android.permission.WRITE_CALENDAR',
+  'android.permission.ACCESS_BACKGROUND_LOCATION',
+  'android.permission.PACKAGE_USAGE_STATS',
 ];
 const lines = permissions
   .filter((p) => !xml.includes(`android:name="${p}"`))
-  .map((p) => `    <uses-permission android:name="${p}" />`)
+  .map((p) => p.endsWith('PACKAGE_USAGE_STATS')
+    ? `    <uses-permission android:name="${p}" tools:ignore="ProtectedPermissions" />`
+    : `    <uses-permission android:name="${p}" />`)
   .join('\n');
 if (lines) {
   xml = xml.replace(/(\s*)<application/, `\n${lines}\n$1<application`);
-  writeFileSync(manifestPath, xml);
   console.log('Izin ditambahkan:\n' + lines);
 }
+
+// --- Kontrol Orang Tua (layanan aksesibilitas + plugin native) ---
+if (!xml.includes('xmlns:tools=')) xml = xml.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ');
+if (!xml.includes('<queries>')) {
+  xml = xml.replace(/(\s*)<application/, `
+    <queries>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.HOME" /></intent>
+    </queries>
+$1<application`);
+}
+if (!xml.includes('.GuardService')) {
+  xml = xml.replace('</application>', `
+        <service
+            android:name=".GuardService"
+            android:exported="false"
+            android:label="Kontrol Orang Tua Home-space"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/hs_guard_service" />
+        </service>
+    </application>`);
+}
+writeFileSync(manifestPath, xml);
+
+const javaDir = 'android/app/src/main/java/id/homespace/app';
+mkdirSync(javaDir, { recursive: true });
+for (const f of readdirSync('native/android/java')) copyFileSync(`native/android/java/${f}`, `${javaDir}/${f}`);
+mkdirSync('android/app/src/main/res/xml', { recursive: true });
+copyFileSync('native/android/res/xml/hs_guard_service.xml', 'android/app/src/main/res/xml/hs_guard_service.xml');
+const stringsPath = 'android/app/src/main/res/values/strings.xml';
+if (existsSync(stringsPath)) {
+  let st = readFileSync(stringsPath, 'utf8');
+  if (!st.includes('hs_guard_desc')) {
+    st = st.replace('</resources>', '    <string name="hs_guard_desc">Kontrol Orang Tua Home-space: membaca NAMA aplikasi yang sedang dibuka (bukan isi layar) untuk menerapkan batas waktu layar, jam istirahat/sekolah, blokir aplikasi dan kunci HP yang diatur orang tua. Selalu tampil notifikasi saat aktif.</string>\n</resources>');
+    writeFileSync(stringsPath, st);
+  }
+}
+console.log('Kontrol Orang Tua native terpasang.');
 
 // --- Keystore tetap ---
 const ks = (process.env.DEBUG_KEYSTORE_B64 || '').replace(/\s+/g, '');
