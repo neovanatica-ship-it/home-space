@@ -8,7 +8,7 @@ Aplikasi PWA manajemen rumah tangga keluarga (gabungan konsep **ADARI** + **Goog
 
 ## Modul
 
-Keuangan · Aset & Investasi · Kalender keluarga · Ruang Anak & Uang Saku · Goals & Liburan · Rencana Makan & Belanja · Chat keluarga (+ pengumuman/alert) · Berkas & Brankas (ke Google Drive) · Check-in kamera (terlihat) · Pengawasan (jadwal belajar/tidur + lokasi) · Pengaturan & anggota.
+Keuangan (kategori bisa ditambah sendiri) · Aset & Investasi · Kalender keluarga · Goals & Liburan · Chat keluarga (+ pengumuman, notifikasi push) · Berkas & Brankas (ke Google Drive) · Check-in kamera (terlihat) · Kontrol orang tua transparan (batas waktu, batas per aplikasi + peringatan, jadwal, lokasi) · Darurat SOS · Jurnal · Pengaturan & anggota.
 
 > Dikecualikan sesuai permintaan: **Tugas & Papan Prestasi** dan **Ahli Waris**.
 
@@ -88,17 +88,9 @@ home-space/
 
 ---
 
-## Mengaktifkan Push FCM (pengumuman latar belakang) — menyusul
-
-Notifikasi **saat app terbuka** sudah jalan (notifikasi lokal + realtime Supabase). Agar pengumuman penting masuk **walau app tertutup**:
-
-1. [Firebase Console](https://console.firebase.google.com) → Add project → tambahkan app Android dengan package name **`id.homespace.app`**.
-2. Unduh **`google-services.json`**.
-3. Ubah ke base64: `base64 -w0 google-services.json` (Linux) → salin hasilnya.
-4. Simpan sebagai GitHub secret **`GOOGLE_SERVICES_JSON`**.
-5. Kirim notifikasi lewat **Edge Function** Supabase yang trigger saat ada `chat_messages` dengan `is_alert = true` → panggil FCM. (Ini langkah backend terpisah; beri tahu saya kalau mau dibuatkan.)
-
----
+## Push notification (v0.12)
+Langkah lengkapnya ada di **PANDUAN-PUSH.md**: siapkan Firebase, isi secret `GOOGLE_SERVICES_JSON_B64`, deploy Edge Function `send-push`, lalu isi `push_config`.
+Tanpa langkah itu, notifikasi chat & pemberitahuan tetap muncul selama app terbuka atau berjalan di latar.
 
 ## Batasan penting (jujur di depan)
 
