@@ -59,6 +59,8 @@ if (!xml.includes('.GuardService')) {
         </service>
     </application>`);
 }
+// Pintasan saat ikon app ditekan lama: Chat, Transaksi Baru, Agenda Baru, Jurnal Keluarga
+if (!xml.includes('android.app.shortcuts')) xml = xml.replace('</activity>', '    <meta-data android:name="android.app.shortcuts" android:resource="@xml/hs_shortcuts" />\n        </activity>');
 // Keyboard: layar mengecil saat mengetik (kolom chat tidak tertutup keyboard)
 if (!xml.includes('windowSoftInputMode')) xml = xml.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:windowSoftInputMode="adjustResize"');
 writeFileSync(manifestPath, xml);
@@ -67,12 +69,19 @@ const javaDir = 'android/app/src/main/java/id/homespace/app';
 mkdirSync(javaDir, { recursive: true });
 for (const f of readdirSync('native/android/java')) copyFileSync(`native/android/java/${f}`, `${javaDir}/${f}`);
 mkdirSync('android/app/src/main/res/xml', { recursive: true });
-copyFileSync('native/android/res/xml/hs_guard_service.xml', 'android/app/src/main/res/xml/hs_guard_service.xml');
+for (const f of readdirSync('native/android/res/xml')) copyFileSync(`native/android/res/xml/${f}`, `android/app/src/main/res/xml/${f}`);
+mkdirSync('android/app/src/main/res/drawable', { recursive: true });
+for (const f of readdirSync('native/android/res/drawable')) copyFileSync(`native/android/res/drawable/${f}`, `android/app/src/main/res/drawable/${f}`);
 const stringsPath = 'android/app/src/main/res/values/strings.xml';
 if (existsSync(stringsPath)) {
   let st = readFileSync(stringsPath, 'utf8');
   if (!st.includes('hs_guard_desc')) {
     st = st.replace('</resources>', '    <string name="hs_guard_desc">Kontrol Orang Tua Home-space: membaca NAMA aplikasi yang sedang dibuka (bukan isi layar) untuk menerapkan batas waktu layar, jam istirahat/sekolah, blokir aplikasi dan kunci HP yang diatur orang tua. Selalu tampil notifikasi saat aktif.</string>\n</resources>');
+    writeFileSync(stringsPath, st);
+  }
+  st = readFileSync(stringsPath, 'utf8');
+  if (!st.includes('hs_sc_chat')) {
+    st = st.replace('</resources>', '    <string name="hs_sc_chat">Chat</string>\n    <string name="hs_sc_tx">Transaksi Baru</string>\n    <string name="hs_sc_event">Agenda Baru</string>\n    <string name="hs_sc_journal">Jurnal Keluarga</string>\n</resources>');
     writeFileSync(stringsPath, st);
   }
 }

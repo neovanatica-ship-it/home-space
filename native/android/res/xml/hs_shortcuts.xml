@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="chat" android:enabled="true" android:icon="@drawable/hs_sc_chat"
+        android:shortcutShortLabel="@string/hs_sc_chat" android:shortcutLongLabel="@string/hs_sc_chat">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="id.homespace.app"
+            android:targetClass="id.homespace.app.MainActivity" android:data="id.homespace.app://shortcut/chat" />
+    </shortcut>
+    <shortcut android:shortcutId="tx" android:enabled="true" android:icon="@drawable/hs_sc_tx"
+        android:shortcutShortLabel="@string/hs_sc_tx" android:shortcutLongLabel="@string/hs_sc_tx">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="id.homespace.app"
+            android:targetClass="id.homespace.app.MainActivity" android:data="id.homespace.app://shortcut/transaksi" />
+    </shortcut>
+    <shortcut android:shortcutId="event" android:enabled="true" android:icon="@drawable/hs_sc_event"
+        android:shortcutShortLabel="@string/hs_sc_event" android:shortcutLongLabel="@string/hs_sc_event">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="id.homespace.app"
+            android:targetClass="id.homespace.app.MainActivity" android:data="id.homespace.app://shortcut/agenda" />
+    </shortcut>
+    <shortcut android:shortcutId="journal" android:enabled="true" android:icon="@drawable/hs_sc_journal"
+        android:shortcutShortLabel="@string/hs_sc_journal" android:shortcutLongLabel="@string/hs_sc_journal">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="id.homespace.app"
+            android:targetClass="id.homespace.app.MainActivity" android:data="id.homespace.app://shortcut/jurnal" />
+    </shortcut>
+</shortcuts>

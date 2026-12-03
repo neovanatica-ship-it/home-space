@@ -121,7 +121,10 @@ public class GuardService extends AccessibilityService {
 
     private void check(String pkg) {
         String[] block = GuardCore.evaluate(this, pkg, today());
-        if (block == null) return;
+        if (block == null) {
+            GuardCore.warnIfNeeded(this, pkg, today());
+            return;
+        }
         long now = System.currentTimeMillis();
         if (pkg.equals(lastBlockPkg) && now - lastBlockAt < 1500) return;
         lastBlockPkg = pkg;

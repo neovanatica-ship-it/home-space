@@ -323,8 +323,11 @@ public class GuardCore {
         }
         if ("limit".equals(mode)) {
             Long u = today.get(pkg);
-            if (u != null && u >= r.optInt("minutes", 60) * 60000L)
-                return new String[]{"applimit", "Batas aplikasi tercapai", "Waktu untuk aplikasi ini hari ini sudah habis."};
+            if (u != null && u >= r.optInt("minutes", 60) * 60000L) {
+                String msg = r.optString("warn_msg", "");
+                if (msg.equals("null")) msg = "";
+                return new String[]{"applimit", "Batas aplikasi tercapai", msg.isEmpty() ? "Waktu untuk aplikasi ini hari ini sudah habis." : msg};
+            }
         }
         return null;
     }
@@ -375,6 +378,42 @@ public class GuardCore {
                     .setPriority(NotificationCompat.PRIORITY_LOW);
             if (pi != null) b.setContentIntent(pi);
             nm.notify(NOTIF_ID, b.build());
+        } catch (Exception ignored) {}
+    }
+
+    /** Peringatan custom orang tua sebelum batas aplikasi habis (sekali per aplikasi per hari). */
+    static void warnIfNeeded(Context c, String pkg, Map<String, Long> today) {
+        try {
+            if (pkg == null || isExempt(c, pkg)) return;
+            JSONObject r = ruleFor(config(c), pkg);
+            if (r == null || !"limit".equals(r.optString("mode"))) return;
+            int warn = r.optInt("warn_min", 0);
+            if (warn <= 0) return;
+            Long u = today.get(pkg);
+            long used = u == null ? 0 : u, lim = r.optInt("minutes", 60) * 60000L;
+            if (used < lim - warn * 60000L || used >= lim) return;
+            String key = "warned_" + dayKey(System.currentTimeMillis()) + "_" + pkg;
+            SharedPreferences sp = prefs(c);
+            if (sp.getBoolean(key, false)) return;
+            sp.edit().putBoolean(key, true).apply();
+            long left = Math.max(1, (lim - used + 59_999L) / 60000L);
+            String msg = r.optString("warn_msg", "");
+            if (msg.equals("null") || msg.isEmpty()) msg = "Waktu untuk aplikasi ini hampir habis. Simpan dulu ya!";
+            NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel("hs_warn") == null) {
+                NotificationChannel ch = new NotificationChannel("hs_warn", "Peringatan batas aplikasi", NotificationManager.IMPORTANCE_HIGH);
+                ch.setDescription("Pesan dari orang tua sebelum waktu aplikasi habis");
+                nm.createNotificationChannel(ch);
+            }
+            NotificationCompat.Builder b = new NotificationCompat.Builder(c, "hs_warn")
+                    .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+                    .setContentTitle("⏳ Sisa " + left + " menit · " + label(c, pkg))
+                    .setContentText(msg)
+                    .setStyle(new NotificationCompat.BigTextStyle().bigText(msg))
+                    .setAutoCancel(true)
+                    .setPriority(NotificationCompat.PRIORITY_HIGH);
+            nm.notify(7400 + (pkg.hashCode() & 0xff), b.build());
         } catch (Exception ignored) {}
     }
 
