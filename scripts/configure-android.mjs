@@ -71,6 +71,14 @@ if (!xml.includes('.HsMessagingService')) {
         <receiver android:name=".SosStopReceiver" android:exported="false" />
     </application>`);
 }
+// Ikon kecil & warna untuk notifikasi push (tanpa ini Android menampilkan kotak putih)
+if (!xml.includes('default_notification_icon')) {
+  xml = xml.replace('</application>', `
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_icon" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/hs_notif" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="hs_push2" />
+    </application>`);
+}
 // Pintasan saat ikon app ditekan lama: Chat, Transaksi Baru, Agenda Baru, SOS Darurat
 if (!xml.includes('android.app.shortcuts')) xml = xml.replace('</activity>', '    <meta-data android:name="android.app.shortcuts" android:resource="@xml/hs_shortcuts" />\n        </activity>');
 // Keyboard: layar mengecil saat mengetik (kolom chat tidak tertutup keyboard)
@@ -88,6 +96,9 @@ if (existsSync('native/android/res/raw')) {
   mkdirSync('android/app/src/main/res/raw', { recursive: true });
   for (const f of readdirSync('native/android/res/raw')) copyFileSync(`native/android/res/raw/${f}`, `android/app/src/main/res/raw/${f}`);
 }
+const colorsPath = 'android/app/src/main/res/values/hs_colors.xml';
+mkdirSync('android/app/src/main/res/values', { recursive: true });
+writeFileSync(colorsPath, '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="hs_notif">#B8872A</color>\n</resources>\n');
 const stringsPath = 'android/app/src/main/res/values/strings.xml';
 if (existsSync(stringsPath)) {
   let st = readFileSync(stringsPath, 'utf8');
@@ -100,6 +111,14 @@ if (existsSync(stringsPath)) {
     st = st.replace('</resources>', '    <string name="hs_sc_chat">Chat</string>\n    <string name="hs_sc_tx">Transaksi Baru</string>\n    <string name="hs_sc_event">Agenda Baru</string>\n    <string name="hs_sc_sos">SOS Darurat</string>\n</resources>');
     writeFileSync(stringsPath, st);
   }
+}
+// Nomor versi APK: versionCode naik tiap build (dari nomor run GitHub), versionName = versi app
+if (existsSync('android/app/build.gradle')) {
+  let gv = readFileSync('android/app/build.gradle', 'utf8');
+  const vc = parseInt(process.env.APP_VERSION_CODE || '', 10), vn = process.env.APP_VERSION_NAME;
+  if (vc > 0) gv = gv.replace(/versionCode\s+\d+/, `versionCode ${vc}`);
+  if (vn) gv = gv.replace(/versionName\s+"[^"]*"/, `versionName "${vn}"`);
+  writeFileSync('android/app/build.gradle', gv);
 }
 // HsMessagingService butuh kelas Firebase Messaging saat kompilasi
 const appGradle = 'android/app/build.gradle';
