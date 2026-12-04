@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
-  workflow_dispatch:
+  workflow_dispatch:   # bisa dijalankan manual dari tab Actions
 
 jobs:
   build:
@@ -26,6 +26,7 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # Buat www/config.js dari GitHub Secrets (tidak ikut ter-commit).
       - name: Create config.js
         run: |
           cat > www/config.js <<EOF
@@ -33,30 +34,31 @@ jobs:
             SUPABASE_URL: "${{ secrets.SUPABASE_URL }}",
             SUPABASE_ANON_KEY: "${{ secrets.SUPABASE_ANON_KEY }}",
             GOOGLE_CLIENT_ID: "${{ secrets.GOOGLE_CLIENT_ID }}",
-            DRIVE_ROOT_FOLDER_ID: "${{ secrets.DRIVE_ROOT_FOLDER_ID }}"
+            DRIVE_ROOT_FOLDER_ID: "${{ secrets.DRIVE_ROOT_FOLDER_ID }}",
+            ENABLE_PUSH: ${{ (secrets.GOOGLE_SERVICES_JSON_B64 || secrets.GOOGLE_SERVICES_JSON) != '' }}
           };
           EOF
 
       - name: Add Android platform
         run: npx cap add android
 
+      # Opsional: push notification. Isi secret GOOGLE_SERVICES_JSON_B64 (google-services.json di-base64).
+      - name: Firebase google-services.json
+        env:
+          GSJ: ${{ secrets.GOOGLE_SERVICES_JSON_B64 || secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GSJ" ]; then echo "$GSJ" | base64 -d > android/app/google-services.json && echo "Firebase aktif"; else echo "Tanpa Firebase: push notification nonaktif"; fi
+
       - name: Configure Android permissions
         env:
           DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+          APP_VERSION_NAME: '0.16'
+          APP_VERSION_CODE: ${{ github.run_number }}
         run: node scripts/configure-android.mjs
 
-      - name: Generate app icon (rumah)
-        run: npx @capacitor/assets generate --android --iconBackgroundColor '#2563eb' --iconBackgroundColorDark '#2563eb'
-
-      - name: Add google-services.json (opsional, untuk Push FCM)
-        env:
-          GSJSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          if [ -n "$GSJSON" ]; then
-            echo "$GSJSON" | base64 -d > android/app/google-services.json
-          else
-            echo "GOOGLE_SERVICES_JSON kosong — lewati."
-          fi
+      # Ikon penuh: assets/icon-foreground.png (logo besar) + icon-background.png (putih)
+      - name: Generate app icon (logo Kasih & Setia, ukuran penuh)
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#0a1532' --iconBackgroundColorDark '#0a1532' --splashBackgroundColor '#0a1532' --splashBackgroundColorDark '#0a1532'
 
       - name: Sync Capacitor
         run: npx cap sync android
