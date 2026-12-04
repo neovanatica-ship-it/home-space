@@ -26,28 +26,44 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Add Android platform
+        run: npx cap add android
+
+      # Opsional: push notification. Secret GOOGLE_SERVICES_JSON_B64 boleh berisi base64 ATAU isi JSON mentah.
+      - name: Firebase google-services.json
+        env:
+          GSJ: ${{ secrets.GOOGLE_SERVICES_JSON_B64 || secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ "${#GSJ}" -lt 20 ]; then echo "Tanpa Firebase: secret kosong/terlalu pendek, push notification nonaktif"; exit 0; fi
+          OUT=android/app/google-services.json
+          if printf '%s' "$GSJ" | sed 's/^[[:space:]]*//' | head -c1 | grep -q '{'; then
+            printf '%s' "$GSJ" > "$OUT"; echo "Secret berisi JSON mentah: dipakai langsung"
+          else
+            printf '%s' "$GSJ" | tr -d ' \r\n\t' | base64 -d > "$OUT" 2>/dev/null || {
+              echo "::error::Isi secret GOOGLE_SERVICES_JSON_B64 bukan base64 yang valid. Tempel ulang hasil 'base64 -w0 google-services.json', atau tempel isi google-services.json apa adanya."; exit 1; }
+          fi
+          node -e '
+            const j = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const pk = (j.client || []).map(c => c.client_info && c.client_info.android_client_info && c.client_info.android_client_info.package_name);
+            if (!pk.includes("id.homespace.app")) { console.error("::error::google-services.json tidak berisi app id.homespace.app (ditemukan: " + pk.join(", ") + ")"); process.exit(1); }
+            console.log("Firebase aktif · project " + j.project_info.project_id);
+          ' "$OUT" || { echo "::error::google-services.json rusak / bukan JSON. Unduh ulang dari Firebase."; exit 1; }
+
       # Buat www/config.js dari GitHub Secrets (tidak ikut ter-commit).
+      # ENABLE_PUSH hanya true bila google-services.json benar-benar terpasang (mencegah app crash).
       - name: Create config.js
         run: |
+          if [ -f android/app/google-services.json ]; then PUSH=true; else PUSH=false; fi
           cat > www/config.js <<EOF
           window.HOMESPACE_CONFIG = {
             SUPABASE_URL: "${{ secrets.SUPABASE_URL }}",
             SUPABASE_ANON_KEY: "${{ secrets.SUPABASE_ANON_KEY }}",
             GOOGLE_CLIENT_ID: "${{ secrets.GOOGLE_CLIENT_ID }}",
             DRIVE_ROOT_FOLDER_ID: "${{ secrets.DRIVE_ROOT_FOLDER_ID }}",
-            ENABLE_PUSH: ${{ (secrets.GOOGLE_SERVICES_JSON_B64 || secrets.GOOGLE_SERVICES_JSON) != '' }}
+            ENABLE_PUSH: $PUSH
           };
           EOF
-
-      - name: Add Android platform
-        run: npx cap add android
-
-      # Opsional: push notification. Isi secret GOOGLE_SERVICES_JSON_B64 (google-services.json di-base64).
-      - name: Firebase google-services.json
-        env:
-          GSJ: ${{ secrets.GOOGLE_SERVICES_JSON_B64 || secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          if [ -n "$GSJ" ]; then echo "$GSJ" | base64 -d > android/app/google-services.json && echo "Firebase aktif"; else echo "Tanpa Firebase: push notification nonaktif"; fi
+          echo "ENABLE_PUSH=$PUSH"
 
       - name: Configure Android permissions
         env:
