@@ -1075,6 +1075,50 @@
   .rb-row{display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--surface2);font-size:13.5px}
   .rb-row b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rb-row em{font-style:normal;font-size:12px;color:var(--faint)}.rb-row.bad em{color:var(--red)}.rb-row.warn em{color:#d18e0b}
   .rday{border-color:color-mix(in srgb,#d0704f 30%,var(--line))}
+
+  /* =================== v0.16 =================== */
+  .onb .onb-scan{text-align:center}
+  .onb-ic{width:64px;height:64px;margin:0 auto 10px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f4d58d,#c9a14a);color:#1b1408;box-shadow:0 10px 24px -10px rgba(201,161,74,.8)}
+  .onb .onb-scan h3{margin:0 0 6px}.onb .onb-scan p{margin:0 0 16px;line-height:1.5}
+  .onb-or{display:flex;align-items:center;gap:10px;margin:16px 0 10px;color:var(--faint);font-size:12.5px}.onb-or::before,.onb-or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .onb-new summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}.onb-new summary::-webkit-details-marker{display:none}
+  .onb-new summary::after{content:"＋";position:absolute;right:18px;top:18px;color:var(--faint)}.onb-new{position:relative}.onb-new[open] summary::after{content:"－"}
+  .onb-wait{text-align:center}.onb-wait h3{margin:8px 0 6px}.onb-wait p{line-height:1.5;margin:0 0 14px}.onb-wait.bad h3{color:var(--red)}
+  .onb-spin{width:42px;height:42px;margin:4px auto 0;border-radius:50%;border:4px solid var(--line);border-top-color:#c9a14a;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .qrs{position:fixed;inset:0;z-index:9600;background:#07060b;color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px calc(env(safe-area-inset-bottom,0px) + 18px)}
+  .qrs-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.qrs-top b{font-size:18px}
+  .qrs-x{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center}
+  .qrs-view{position:relative;flex:1;border-radius:26px;overflow:hidden;background:#111;min-height:280px}
+  .qrs-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .qrs-view.off video{display:none}
+  .qrs-frame{position:absolute;left:50%;top:50%;width:min(68vw,280px);aspect-ratio:1;transform:translate(-50%,-50%);box-shadow:0 0 0 2000px rgba(0,0,0,.45);border-radius:22px}
+  .qrs-frame i{position:absolute;width:34px;height:34px;border:4px solid #f4d58d}
+  .qrs-frame i:nth-child(1){left:-2px;top:-2px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}.qrs-frame i:nth-child(2){right:-2px;top:-2px;border-left:0;border-bottom:0;border-radius:0 18px 0 0}
+  .qrs-frame i:nth-child(3){left:-2px;bottom:-2px;border-right:0;border-top:0;border-radius:0 0 0 18px}.qrs-frame i:nth-child(4){right:-2px;bottom:-2px;border-left:0;border-top:0;border-radius:0 0 18px 0}
+  .qrs-line{position:absolute;left:8%;right:8%;height:2px;top:10%;background:linear-gradient(90deg,transparent,#f4d58d,transparent);animation:qrline 2s ease-in-out infinite alternate}
+  @keyframes qrline{to{top:88%}}
+  .qrs-msg{text-align:center;margin:14px 0;font-size:14.5px;color:rgba(255,255,255,.85);line-height:1.5}
+  .qrs-acts{display:grid;grid-template-columns:1fr auto;gap:10px}.qrs .btn.ghost{color:#fff}
+  .jn-card{text-align:center;padding:6px 0 4px}.jn-av{display:flex;justify-content:center;margin-bottom:10px}.jn-card h2{margin:0;font-size:26px}
+  .jn-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 16px}
+  .jn-opt{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-family:inherit}
+  .jn-opt.on{border-color:var(--acc);background:var(--acc-soft)}.jn-opt b{display:block;font-size:15.5px}.jn-opt small{display:block;color:var(--faint);font-size:12.5px;margin-top:2px}
+  .jn-oav{width:42px;height:42px;flex-shrink:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;background:linear-gradient(145deg,#f4d58d,#c9a14a);color:#1b1408}
+  .jn-oav.new{background:var(--surface2);color:var(--acc)}
+  .jr-card{border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+  .conn-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin:4px 0 14px;padding:14px 16px;border-radius:20px;border:0;color:#fff;font-family:inherit;
+    background:radial-gradient(90% 70% at 92% -8%,rgba(255,231,168,.5),rgba(255,231,168,0) 60%),linear-gradient(158deg,#caa047 0%,#9c7428 40%,#5a3f12 100%);box-shadow:0 14px 30px -18px rgba(70,46,8,.9)}
+  .conn-btn b{display:block;font-size:16px}.conn-btn small{display:block;font-size:12.5px;opacity:.85;margin-top:2px}
+  .conn-ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .qr-item{display:flex;gap:14px;align-items:center;padding:12px;margin-bottom:10px;border-radius:20px;border:1px solid var(--line);background:var(--surface)}
+  .qr-box{width:112px;height:112px;flex-shrink:0;border-radius:14px;background:#fff;padding:4px;cursor:pointer}.qr-box svg{width:100%;height:100%;display:block}
+  .qr-ph{width:100%;height:100%;border-radius:10px;background:repeating-linear-gradient(45deg,#eee 0 6px,#f8f8f8 6px 12px)}
+  .qr-code{font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:.14em;font-size:14px}.qr-code.lg{font-size:22px;margin:10px 0 6px}
+  .qr-zoom{position:fixed;inset:0;z-index:9300;background:rgba(8,6,14,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+  .qr-zin{width:100%;max-width:360px;background:#fff;color:#111;border-radius:28px;padding:22px 20px 18px;text-align:center}
+  .qr-zin .faint{color:#666}.qr-big{margin:16px auto 4px;width:min(76vw,290px)}.qr-big svg{width:100%;height:auto;display:block}
+  .qr-zin .btn.sec{background:#f1eee8;color:#111}
 </style>
 </head>
 <body>
@@ -1227,34 +1271,12 @@ async function loadHousehold(){
   S.members=all||[];
   await signMedia(S.members.map(m=>m.avatar_url).concat([S.household&&S.household.cover_url]));
 }
-function renderOnboard(){
-  el('root').className='view authbg';
-  el('root').innerHTML=`<div class="auth auth2">
-    <div class="logo-badge"><img src="icons/logo.png" alt="Kasih & Setia"></div>
-    <h1>Selamat datang!</h1><p class="sub">Buat rumah tangga atau gabung keluarga.</p>
-    <div class="card"><h3>Buat rumah tangga</h3>
-      <div class="field"><label>Nama keluarga</label><input id="hh-name" placeholder="Keluarga Joko"></div>
-      <div class="field"><label>Nama panggilanmu</label><input id="hh-me" placeholder="Ayah"></div>
-      <button class="btn" id="b-create">Buat & jadi orang tua</button></div>
-    <div class="card"><h3>Gabung keluarga</h3>
-      <div class="field"><label>Kode undangan</label><input id="hh-code" placeholder="mis. a1b2c3d4"></div>
-      <div class="field"><label>Nama panggilanmu <span class="faint">(boleh kosong bila memakai kode pribadi)</span></label><input id="hh-join-me" placeholder="Mami"></div>
-      <button class="btn sec" id="b-join">Gabung</button></div>
-    <button class="btn ghost" id="b-logout">Keluar</button></div>`;
-  el('b-create').onclick=createHousehold;el('b-join').onclick=joinHousehold;el('b-logout').onclick=logout;
-}
 async function createHousehold(){
   const name=el('hh-name').value.trim(),me=el('hh-me').value.trim()||'Orang tua';
   if(!name)return toast('Isi nama keluarga');
   try{const {data:hh,error}=await sb.from('households').insert({name,created_by:S.user.id}).select().single();if(error)throw error;
     await sb.from('members').insert({household_id:hh.id,user_id:S.user.id,display_name:me,role:'parent'});
     await loadHousehold();route();startGlobalRealtime();toast('Rumah tangga dibuat 🎉');}catch(e){err(e);}
-}
-async function joinHousehold(){
-  const code=el('hh-code').value.trim().toLowerCase(),me=el('hh-join-me').value.trim();
-  if(!code)return toast('Isi kode undangan');
-  try{const {error}=await sb.rpc('join_household',{code,display:me});if(error)throw error;
-    await loadHousehold();route();startGlobalRealtime();toast('Berhasil gabung 👋');}catch(e){if(e!=='no-household')err(e);}
 }
 async function logout(){try{if(S.pushToken)await sb.from('push_tokens').delete().eq('token',S.pushToken);}catch(e){}
   try{if(isNative&&P.LocalNotifications){const pd=await P.LocalNotifications.getPending();const ids=((pd&&pd.notifications)||[]).map(x=>({id:+x.id}));if(ids.length)await P.LocalNotifications.cancel({notifications:ids});}}catch(e){}
@@ -1289,7 +1311,7 @@ function startGlobalRealtime(){
       const w=S.members.find(x=>x.id===n.sender_id),tt='📣 '+(n.title||'Pemberitahuan'),bd=(n.body||'')+(w?' — '+nick(w):'');
       if(!document.hidden){chime();inBanner(tt,bd,n.view||null,w);return;}notify(tt,bd,'hs_push2');
     });
-  guardRealtime(globalSub).subscribe();guardInit();loadTxCats().catch(()=>{});pushInit();if(pendingShortcut)setTimeout(()=>runShortcut('shortcut/'+pendingShortcut),300);if(pendingAlarm){pendingAlarm=false;setTimeout(sosFromAlarm,700);}setTimeout(()=>remLoad(true).then(remSchedule).catch(()=>{}),2500);
+  memberRealtime(guardRealtime(globalSub)).subscribe();guardInit();loadJoinReqs().catch(()=>{});loadTxCats().catch(()=>{});pushInit();if(pendingShortcut)setTimeout(()=>runShortcut('shortcut/'+pendingShortcut),300);if(pendingAlarm){pendingAlarm=false;setTimeout(sosFromAlarm,700);}setTimeout(()=>remLoad(true).then(remSchedule).catch(()=>{}),2500);
 }
 
 /* ===================== Shell / Router ===================== */
@@ -1659,7 +1681,7 @@ async function viewPengaturan(){
     <div class="card"><h3>RUMAH TANGGA</h3>
       <div class="between"><div style="min-width:0"><span class="muted">Nama keluarga</span><b style="display:block;font-size:17px;margin-top:3px">${esc(S.household.name||'Keluarga')}</b></div>${isParent()?`<button class="btn sm sec" onclick="renameFamily()">${svg('pencil',{size:14})} Ubah</button>`:''}</div>
       <div style="height:1px;background:var(--line);margin:14px 0"></div>
-      <div class="between"><span class="muted">Kode undangan</span><span class="chip">${esc(S.household.invite_code)}</span></div><div class="faint" style="margin-top:8px">Bagikan kode ini agar anggota bisa gabung.</div></div>
+      <div class="between"><span class="muted">Kode undangan</span><span class="chip">${esc(S.household.invite_code)}</span></div><div class="faint" style="margin-top:8px">Kode keluarga perlu persetujuanmu. Untuk langsung terhubung, pakai QR tiap anggota.</div>${isParent()?`<button class="btn sm" style="margin-top:12px" onclick="connectSheet()">${svg('qr',{size:15})} Hubungkan HP (QR)</button>`:''}</div>
     ${isParent()?`<div class="card"><h3>${svg('key',{size:13})} PIN UNDUH BERSAMA</h3><div class="faint" style="margin-bottom:12px">Akun anak wajib memasukkan PIN ini untuk membuka/mengunduh berkas & brankas.</div>
       <button class="btn sm ${hasPin?'sec':''}" onclick="setPin()">${svg('key',{size:15})} ${hasPin?'Ubah PIN':'Atur PIN'}</button>${hasPin?' <span class="chip green">PIN aktif</span>':''}</div>`:''}
     <div class="card"><h3>ANGGOTA KELUARGA (${S.members.length})</h3><div class="faint" style="margin:-6px 0 8px">Ketuk anggota untuk mengatur peran, kontak & undangan.</div>
@@ -1669,8 +1691,10 @@ async function viewPengaturan(){
         <span class="chev">${svg('chev',{size:18})}</span></div>`;}).join('')}
       ${isParent()?`<button class="btn sec" style="margin-top:12px" onclick="addMember()">${svg('plus',{size:17})} Tambah anggota</button>`:''}</div>
     ${pushStatusCard()}
-    <div class="card"><h3>AKUN</h3><div class="muted">${esc(S.user.email||'')}</div><button class="btn danger" style="margin-top:12px" onclick="logout()">${svg('logout',{size:18})} Keluar</button></div>
-    <p class="faint" style="text-align:center">Home-space v0.15</p>`;
+    <div class="card"><h3>AKUN</h3><div class="muted">${esc(S.user.email||'')}</div><div class="faint" style="margin-top:4px">Terhubung sebagai <b>${esc(nick(S.member))}</b> · ${esc(ROLE_LABEL[S.member.role]||'')}</div>
+      <button class="btn danger" style="margin-top:12px" onclick="logout()">${svg('logout',{size:18})} Keluar akun</button>
+      <button class="btn ghost" style="margin-top:8px" onclick="leaveFamily()">Keluar dari keluarga ini</button></div>
+    <p class="faint" style="text-align:center">Home-space v0.16</p>`;
   el('view').querySelectorAll('.seg[data-seg="theme"] button').forEach(b=>b.onclick=()=>setTheme(b.dataset.v));
 }
 window.setPin=()=>sheet('Atur PIN unduh',`<div class="faint" style="margin-bottom:10px">Buat PIN ${PIN_LEN} digit yang dibagikan ke anak.</div>${pinBoxHTML('sp')}<button class="btn" id="sp-ok" style="margin-top:14px">Simpan PIN</button>`,
@@ -1697,7 +1721,9 @@ window.memberSheet=id=>{const m=S.members.find(x=>x.id===id);if(!m)return;
   sheet(m.display_name,`
     <div class="row" style="margin-bottom:16px">${avatarHTML(m,56)}<div><b style="font-size:16px">${esc(m.display_name)}</b><div class="faint">${ROLE_LABEL[m.role]||m.role} · ${m.user_id?'punya akun':'belum punya akun'}</div></div></div>
     ${!m.user_id?`<div class="invite-box"><div class="faint">Kode undangan pribadi</div><div class="invite-code">${esc(code||'—')}</div>
-      <div class="grid2"><button class="btn sm" id="ms-wa">${svg('send',{size:15})} WhatsApp</button><button class="btn sm sec" id="ms-cp">Salin pesan</button></div></div>`:''}
+      ${isParent()?`<button class="btn sm" style="margin-bottom:8px" onclick="qrZoom('${m.id}')">${svg('qr',{size:15})} Tampilkan QR untuk discan</button>`:''}
+      <div class="grid2"><button class="btn sm sec" id="ms-wa">${svg('send',{size:15})} WhatsApp</button><button class="btn sm sec" id="ms-cp">Salin pesan</button></div></div>`:''}
+    ${isParent()&&m.user_id&&!self&&S.members.some(x=>!x.user_id)?`<button class="btn sec" style="margin-bottom:14px" onclick="mergeSheet('${m.id}')">${svg('merge',{size:16})} Gabungkan ke profil yang sudah disiapkan</button>`:''}
     ${canEdit?`<div class="field"><label>Nama</label><input id="ms-n" value="${esc(m.display_name)}"></div>
       ${isParent()&&!self?`<div class="field"><label>Peran</label>${seg('role',[['parent','Orang tua'],['child','Anak'],['guest','Tamu']],m.role)}</div>`:''}
       <div class="field"><label>Nama panggilan</label><input id="ms-nk" maxlength="20" value="${esc(m.nickname||'')}" placeholder="mis. Dodi, Kak Ana"></div>
@@ -1864,7 +1890,7 @@ async function loadHome(){
   const h={wallets:sortW(d[0]),month:d[1],tx:d[2],ev:d[3],goals:d[4],assets:d[5],ci:d[6],chat:d[7],treq:d[8]||[],devs:d[9]||[]};
   await remLoad();S.lastChat=h.chat[0]||null;h.alerts=buildAlerts(h);S.alertCount=h.alerts.filter(a=>a.cls!=='ok').length;return h;
 }
-function buildAlerts(h){const out=remAlerts(),now=new Date(),d0=sod(now),w7=new Date(d0.getTime()+7*864e5);
+function buildAlerts(h){const out=(isParent()?(S.joinReqs||[]).map(r=>({ic:'userPlus',cls:'bad',txt:'👋 '+(r.display_name||r.email||'Seseorang')+' minta bergabung ke keluarga',go:'anggota'})):[]).concat(remAlerts()),now=new Date(),d0=sod(now),w7=new Date(d0.getTime()+7*864e5);
   const bills=h.ev.filter(e=>!e.done&&['tagihan','cicilan','pajak'].includes((e.category||'').toLowerCase())&&new Date(e.starts_at)>=d0&&new Date(e.starts_at)<w7);
   if(bills.length)out.push({ic:'calClock',cls:'',txt:`${bills.length} kewajiban jatuh tempo minggu ini`,go:'kalender'});
   const mine=h.ci.filter(c=>c.target_member_id===S.member.id);
@@ -2303,7 +2329,7 @@ function viewAnggota(){
   const me=S.member,age=ageOf(me.birth_date),cv=coverVars();
   const par=S.members.filter(m=>m.role==='parent').sort((a,b)=>(isHead(b)?1:0)-(isHead(a)?1:0)),kids=S.members.filter(m=>m.role==='child'),oth=S.members.filter(m=>m.role==='guest');
   const row=m=>{const a=ageOf(m.birth_date);return `<div class="mrow" onclick="memberSheet('${m.id}')">${avatarHTML(m,54)}<div class="grow"><b>${esc(m.display_name)}</b>${isHead(m)?` <span style="color:#d9a44a">${svg('crown',{size:16}).replace('<svg','<svg style="display:inline;vertical-align:-2px"')}</span>`:''}
-    <span class="faint">${esc(famRole(m))}${a!=null?' · '+a+' th':''}${m.user_id?'':' · belum punya akun'}</span></div>${isHead(m)?'<span class="tagk">Kepala</span>':`<span class="chev">${svg('chev',{size:18})}</span>`}</div>`;};
+    <span class="faint">${esc(famRole(m))}${a!=null?' · '+a+' th':''}${m.user_id?' · 📱 terhubung':' · belum terhubung'}</span></div>${isHead(m)?'<span class="tagk">Kepala</span>':`<span class="chev">${svg('chev',{size:18})}</span>`}</div>`;};
   const grp=(t,list,role)=>`<div class="grph"><span class="lbl">${t}</span>${isParent()?`<button onclick="addMember('${role}')">${svg('userPlus')} Tambah</button>`:''}</div>${list.map(row).join('')||'<div class="empty">Belum ada</div>'}`;
   shell('Profil Keluarga',`
     <div class="prof-cover${cv.cls}" style="${cv.style}"></div>
@@ -2314,11 +2340,12 @@ function viewAnggota(){
     <div class="muted">${esc(S.household.name)}, ${S.members.length} anggota.</div>
     <div class="stat3"><div><b>${par.length}</b><small>Orang tua</small></div><div><b>${kids.length}</b><small>Anak</small></div><div><b>${oth.length}</b><small>Lainnya</small></div></div>
     <div class="act3"><button onclick="memberSheet('${me.id}')">${svg('sparkle')} Profil</button><button onclick="go('chat')">${svg('chat')} Chat</button><button onclick="go('pengaturan')">${svg('settings')} Atur</button></div>
+    ${joinReqCard()}${isParent()?(()=>{const n=S.members.filter(m=>!m.user_id).length;return `<button class="conn-btn" onclick="connectSheet()"><span class="conn-ic">${svg('qr',{size:24})}</span><span class="grow"><b>Hubungkan HP keluarga</b><small>${n?n+' profil belum terhubung · scan QR dari HP anggota':'Semua profil sudah terhubung'}</small></span>${svg('chev',{size:18})}</button>`;})():''}
     ${grp('Kepala keluarga & pasangan',par,'parent')}${grp('Anak · '+kids.length,kids,'child')}${oth.length||isParent()?grp('Lainnya · '+oth.length,oth,'guest'):''}
-    ${isParent()?`<div class="grid2" style="margin-top:16px"><button class="btn sec" onclick="addMember('parent')">${svg('userPlus',{size:17})} Undang (akun)</button><button class="btn sec" onclick="shareFamilyCode()">${svg('key',{size:17})} Kode keluarga</button></div>`:''}`,{sub:S.household.name});
+    ${isParent()?`<div class="grid2" style="margin-top:16px"><button class="btn sec" onclick="connectSheet()">${svg('qr',{size:17})} QR anggota</button><button class="btn sec" onclick="shareFamilyCode()">${svg('key',{size:17})} Kode keluarga</button></div>`:''}`,{sub:S.household.name});
 }
-window.shareFamilyCode=()=>{const code=(S.household.invite_code||'').toUpperCase(),msg='Gabung keluarga '+S.household.name+' di Home-space. Daftar, pilih "Gabung keluarga", lalu masukkan kode: '+code;
-  sheet('Kode keluarga',`<div class="invite-box"><div class="faint">Kode keluarga</div><div class="invite-code">${esc(code)}</div><div class="faint">Yang bergabung dengan kode ini masuk sebagai <b>Tamu</b>, lalu perannya bisa kamu atur.</div></div>
+window.shareFamilyCode=()=>{const code=(S.household.invite_code||'').toUpperCase(),msg='Gabung keluarga '+S.household.name+' di Home-space. Masuk dengan akunmu, ketik kode ini di "Bergabung ke keluarga", lalu pilih profilmu: '+code;
+  sheet('Kode keluarga',`<div class="invite-box"><div class="faint">Kode keluarga</div><div class="invite-code">${esc(code)}</div><div class="faint">Yang memakai kode ini memilih profilnya, lalu <b>kamu menyetujui</b> dari HP ini. Agar langsung terhubung tanpa persetujuan, pakai <b>QR anggota</b>.</div></div>
     <div class="grid2"><button class="btn" id="fc-wa">${svg('send',{size:16})} WhatsApp</button><button class="btn sec" id="fc-cp">Salin</button></div>`,
   bg=>{$('#fc-wa',bg).onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');$('#fc-cp',bg).onclick=()=>{try{navigator.clipboard.writeText(msg);}catch(e){}toast('Disalin');};});};
 
@@ -2438,7 +2465,7 @@ Object.assign(ICONS,{
   unlock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2"/>',
 });
 const PCtl=()=>{try{if(!isNative)return null;if(!window._pctl)window._pctl=(window.Capacitor&&Capacitor.registerPlugin)?Capacitor.registerPlugin('ParentalControl'):P.ParentalControl;return window._pctl||null;}catch(e){return null;}};
-const APP_VERSION='0.15';
+const APP_VERSION='0.16';
 const todayKey=()=>isoDate(new Date());
 const fmtMin=m=>{m=Math.max(0,Math.round(m||0));return m>=60?Math.floor(m/60)+' j'+(m%60?' '+m%60+' mnt':''):m+' mnt';};
 const agoTxt=t=>{if(!t)return 'belum pernah';const s=(Date.now()-new Date(t).getTime())/1000;return s<90?'baru saja':s<3600?Math.round(s/60)+' mnt lalu':s<86400?Math.round(s/3600)+' jam lalu':Math.round(s/86400)+' hari lalu';};
@@ -3496,6 +3523,182 @@ async function remSchedule(){if(!isNative||!P.LocalNotifications)return;try{
       if(on.getTime()>now)out.push({id:id++,title:tt+' · hari ini',body:(r.kind==='bill'?'Jangan lupa bayar hari ini':r.kind==='renewal'?'Masa berlaku habis hari ini':'Jadwal servis hari ini')+amt,schedule:{at:on,allowWhileIdle:true},channelId:'hs_push2',extra:{view:'tagihan'}});});});
   out.sort((a,b)=>a.schedule.at-b.schedule.at);if(out.length)await P.LocalNotifications.schedule({notifications:out.slice(0,64)});}catch(e){console.warn('remSchedule',e);}}
 if(isNative&&P.LocalNotifications){try{P.LocalNotifications.addListener('localNotificationActionPerformed',a=>{const v=a&&a.notification&&a.notification.extra&&a.notification.extra.view;if(v&&S.household)go(v);});}catch(e){}}
+
+
+/* =====================================================================
+   v0.16 — Hubungkan HP keluarga: QR per profil, permintaan bergabung
+   disetujui orang tua, gabungkan akun dobel, realtime anggota
+   ===================================================================== */
+Object.assign(ICONS,{
+  qr:'<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/>',
+  scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/>',
+  link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',
+  merge:'<path d="M6 4v5a5 5 0 0 0 5 5h7M15 11l3 3-3 3M6 20v-3"/>',
+});
+const _libs={};
+function loadScript(src){return _libs[src]||(_libs[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete _libs[src];no(new Error('Gagal memuat '+src));};document.head.appendChild(s);}));}
+const QR_PREFIX='HSJ1:';
+const cleanCode=t=>String(t||'').trim().replace(/^(hsj1:|homespace:)/i,'').replace(/[^0-9a-z]/gi,'').toLowerCase();
+async function qrSVG(text){await loadScript('lib/qrcode.min.js');const q=qrcode(0,'M');q.addData(text);q.make();
+  return q.createSvgTag({cellSize:6,margin:2,scalable:true});}
+
+/* ---------- Pemindai QR (kamera langsung, cadangan: foto) ---------- */
+window.openScanner=onCode=>new Promise(resolve=>{let stream=null,raf=0,done=false,det=null;
+  const o=document.createElement('div');o.className='qrs';
+  o.innerHTML=`<div class="qrs-top"><b>Scan QR undangan</b><button class="qrs-x" aria-label="Tutup">${svg('x',{size:22})}</button></div>
+    <div class="qrs-view"><video playsinline muted></video><div class="qrs-frame"><i></i><i></i><i></i><i></i><span class="qrs-line"></span></div></div>
+    <div class="qrs-msg">Arahkan kamera ke QR di HP orang tua</div>
+    <div class="qrs-acts"><button class="btn sec" id="qrs-photo">${svg('camera',{size:17})} Ambil foto QR</button><button class="btn ghost" id="qrs-type">Ketik kode</button></div>`;
+  document.body.appendChild(o);const v=o.querySelector('video'),msg=o.querySelector('.qrs-msg');
+  const finish=code=>{if(done)return;done=true;cancelAnimationFrame(raf);try{stream&&stream.getTracks().forEach(t=>t.stop());}catch(e){}o.remove();if(code){buzz(60);tone(1318.5,0,.12,'sine',.15);}resolve(code||null);if(code&&onCode)onCode(code);};
+  o.querySelector('.qrs-x').onclick=()=>finish(null);
+  o.querySelector('#qrs-type').onclick=()=>{finish(null);const i=document.getElementById('jn-code');if(i){i.focus();i.scrollIntoView({block:'center'});}};
+  const decodeCanvas=async cv=>{const ctx=cv.getContext('2d',{willReadFrequently:true}),img=ctx.getImageData(0,0,cv.width,cv.height);
+    if(det){try{const r=await det.detect(cv);if(r&&r[0])return r[0].rawValue;}catch(e){}}
+    await loadScript('lib/jsqr.min.js');const r=window.jsQR&&jsQR(img.data,cv.width,cv.height,{inversionAttempts:'attemptBoth'});return r&&r.data;};
+  o.querySelector('#qrs-photo').onclick=async()=>{try{let url;
+      if(isNative&&P.Camera){const ph=await P.Camera.getPhoto({quality:85,resultType:'dataUrl',source:'CAMERA',width:1400,correctOrientation:true});url=ph.dataUrl;}
+      else{url=await new Promise((ok,no)=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.capture='environment';i.onchange=()=>{const f=i.files[0];if(!f)return no();const rd=new FileReader();rd.onload=()=>ok(rd.result);rd.readAsDataURL(f);};i.click();});}
+      const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url;});
+      const sc=Math.min(1,1400/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      const code=await decodeCanvas(cv);if(code)finish(code);else msg.textContent='QR tidak terbaca di foto. Coba lebih dekat & terang.';}catch(e){if(e)msg.textContent='Foto dibatalkan.';}};
+  (async()=>{try{if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']});}catch(e){}}
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+      if(done){stream.getTracks().forEach(t=>t.stop());return;}
+      v.srcObject=stream;await v.play();if(!det)loadScript('lib/jsqr.min.js').catch(()=>{});
+      const cv=document.createElement('canvas');let last=0;
+      const loop=async t=>{if(done)return;raf=requestAnimationFrame(loop);if(t-last<220||!v.videoWidth)return;last=t;
+        const s=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight));cv.width=Math.round(v.videoWidth*s);cv.height=Math.round(v.videoHeight*s);cv.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,cv.width,cv.height);
+        const code=await decodeCanvas(cv).catch(()=>null);if(code)finish(code);};
+      raf=requestAnimationFrame(loop);}
+    catch(e){msg.innerHTML='Kamera langsung tidak tersedia. Ketuk <b>Ambil foto QR</b> lalu foto QR-nya.';o.querySelector('.qrs-view').classList.add('off');}})();});
+
+/* ---------- Onboarding: scan / kode / buat keluarga ---------- */
+function renderOnboard(){el('root').className='view authbg';
+  el('root').innerHTML=`<div class="auth auth2 onb">
+    <div class="logo-badge"><img src="icons/logo.png" alt="Home-space"></div>
+    <h1>Selamat datang!</h1><p class="sub">Hubungkan HP ini ke keluargamu.</p>
+    <div id="onb-wait"></div>
+    <div class="card onb-scan"><div class="onb-ic">${svg('qr',{size:30})}</div><h3>Bergabung ke keluarga</h3>
+      <p class="faint">Minta orang tua membuka <b>Keluarga → Hubungkan HP</b>, lalu scan QR profilmu. HP ini langsung menjadi profil yang sudah disiapkan.</p>
+      <button class="btn" id="b-scan">${svg('scan',{size:18})} Scan QR undangan</button>
+      <div class="onb-or"><span>atau ketik kode</span></div>
+      <div class="field" style="margin:0"><input id="jn-code" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="mis. 4C7D90AE" style="text-align:center;letter-spacing:.12em;font-weight:700;text-transform:uppercase"></div>
+      <button class="btn sec" id="b-join" style="margin-top:10px">Lanjut</button></div>
+    <details class="card onb-new"><summary><b>Saya kepala keluarga</b><span class="faint">Buat rumah tangga baru</span></summary>
+      <div class="field" style="margin-top:14px"><label>Nama keluarga</label><input id="hh-name" placeholder="Keluarga Joko"></div>
+      <div class="field"><label>Nama panggilanmu</label><input id="hh-me" placeholder="Papi"></div>
+      <button class="btn" id="b-create">Buat & jadi orang tua</button></details>
+    <button class="btn ghost" id="b-logout">Keluar (${esc(S.user&&S.user.email||'akun')})</button></div>`;
+  el('b-create').onclick=createHousehold;el('b-logout').onclick=logout;
+  el('b-scan').onclick=()=>openScanner(c=>joinWithCode(c));
+  el('b-join').onclick=()=>joinWithCode(el('jn-code').value);
+  el('jn-code').onkeydown=e=>{if(e.key==='Enter')joinWithCode(e.target.value);};
+  onbCheckWait();}
+async function onbCheckWait(){try{const {data}=await sb.rpc('my_join_request');const box=el('onb-wait');if(!box||!data)return;
+  clearTimeout(S._jrPoll);
+  if(data.status==='pending'){box.innerHTML=`<div class="card onb-wait"><div class="onb-spin"></div><h3>Menunggu persetujuan</h3><p class="faint">Permintaanmu bergabung ke <b>${esc(data.household)}</b>${data.member?' sebagai <b>'+esc(data.member)+'</b>':''} sudah dikirim. Orang tua akan menyetujuinya dari HP mereka.</p>
+      <div class="grid2"><button class="btn sm sec" onclick="onbCheckWait()">${svg('refresh',{size:15})} Periksa</button><button class="btn sm ghost" onclick="cancelJoinReq('${data.id}')">Batalkan</button></div></div>`;
+    S._jrPoll=setTimeout(onbCheckWait,8000);}
+  else if(data.status==='approved'){box.innerHTML='';toast('Disetujui! Membuka keluarga…');await loadHousehold();route();startGlobalRealtime();}
+  else if(data.status==='rejected'&&Date.now()-new Date(data.created_at).getTime()<3*864e5)box.innerHTML=`<div class="card onb-wait bad"><h3>Permintaan ditolak</h3><p class="faint">Minta QR pribadi langsung dari orang tua, lalu scan lagi.</p></div>`;
+  }catch(e){if(e!=='no-household')console.warn(e);}}
+window.onbCheckWait=onbCheckWait;
+window.cancelJoinReq=async id=>{try{await sb.from('join_requests').delete().eq('id',id);clearTimeout(S._jrPoll);toast('Permintaan dibatalkan');renderOnboard();}catch(e){err(e);}};
+async function joinWithCode(raw){const code=cleanCode(raw);if(code.length<6)return toast('Kode belum lengkap');
+  try{const {data:info,error}=await sb.rpc('join_lookup',{code});if(error)throw error;
+    if(info.type==='member'){const m=info.member;
+      sheet('Ini kamu?',`<div class="jn-card"><div class="jn-av">${avatarHTML({display_name:m.nickname||m.family_role||m.display_name},84)}</div>
+          <h2>${esc(m.nickname||m.family_role||m.display_name)}</h2><div class="faint">${esc(m.display_name)} · ${esc(ROLE_LABEL[m.role]||m.role)}</div>
+          <div class="chip" style="margin-top:10px">${svg('home',{size:13})} ${esc(info.household)}</div></div>
+        <p class="faint" style="text-align:center;line-height:1.5">HP ini akan terhubung ke profil ini, lengkap dengan peran & datanya.</p>
+        <button class="btn" id="jn-ok">${svg('link',{size:17})} Ya, hubungkan</button>`,
+      bg=>$('#jn-ok',bg).onclick=async()=>{try{const {error:e2}=await sb.rpc('join_household',{code,display:null});if(e2)throw e2;bg.remove();
+        await loadHousehold();route();startGlobalRealtime();toast('Terhubung sebagai '+(m.nickname||m.family_role||m.display_name)+' 👋');}catch(e){if(e!=='no-household')err(e);}});
+      return;}
+    const pr=info.profiles||[];
+    sheet('Kamu siapa di '+info.household+'?',`<p class="faint" style="margin-top:-4px;line-height:1.5">Pilih profilmu. Orang tua akan menyetujui dari HP mereka.</p>
+      <div class="jn-list">${pr.map(m=>`<button type="button" class="jn-opt" data-id="${m.id}"><span class="jn-oav">${esc((m.nickname||m.family_role||m.display_name||'?').slice(0,1).toUpperCase())}</span><span><b>${esc(m.nickname||m.family_role||m.display_name)}</b><small>${esc(m.display_name)} · ${esc(ROLE_LABEL[m.role]||'')}</small></span></button>`).join('')}
+        <button type="button" class="jn-opt" data-id=""><span class="jn-oav new">+</span><span><b>Saya belum ada di daftar</b><small>Orang tua akan membuatkan profil</small></span></button></div>
+      <div class="field" id="jn-namef" style="display:none;margin-top:12px"><label>Nama panggilanmu</label><input id="jn-name" maxlength="30" placeholder="mis. Mami"></div>
+      <button class="btn" id="jn-send" disabled>Kirim permintaan</button>`,
+    bg=>{let pick=null;bg.querySelectorAll('.jn-opt').forEach(b=>b.onclick=()=>{bg.querySelectorAll('.jn-opt').forEach(x=>x.classList.toggle('on',x===b));pick=b.dataset.id;
+        $('#jn-namef',bg).style.display=pick?'none':'';$('#jn-send',bg).disabled=false;});
+      $('#jn-send',bg).onclick=async()=>{try{const nm=($('#jn-name',bg).value||'').trim();if(pick===''&&!nm)return toast('Isi nama panggilanmu');
+        const {error:e3}=await sb.rpc('request_join',{code,p_member:pick||null,display:nm||null});if(e3)throw e3;bg.remove();toast('Permintaan terkirim ✓');renderOnboard();}catch(e){err(e);}};});
+  }catch(e){err(e);}}
+window.joinWithCode=joinWithCode;
+
+/* ---------- Orang tua: permintaan bergabung ---------- */
+S.joinReqs=[];
+async function loadJoinReqs(){if(!isParent())return (S.joinReqs=[]);const {data}=await pq(sb.from('join_requests').select('*').eq('household_id',S.household.id).eq('status','pending').order('created_at'));S.joinReqs=data||[];return S.joinReqs;}
+function joinReqCard(){if(!isParent()||!S.joinReqs.length)return '';
+  return `<div class="card jr-card"><div class="lbl" style="margin-bottom:6px">${svg('userPlus')} Permintaan bergabung · ${S.joinReqs.length}</div>${S.joinReqs.map(r=>{const want=r.member_id&&S.members.find(m=>m.id===r.member_id);
+    return `<div class="item"><span class="jn-oav">${esc((r.display_name||r.email||'?').slice(0,1).toUpperCase())}</span><div class="grow" style="min-width:0"><b>${esc(r.display_name||(want?nick(want):'')||'Tanpa nama')}</b><span class="faint" style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(r.email||'')}${want?' · mengaku sebagai <b>'+esc(nick(want))+'</b>':''}</span></div>
+      <button class="btn sm" onclick="approveJoin('${r.id}')">Setujui</button><button class="xbtn" style="width:34px;height:34px" onclick="rejectJoin('${r.id}')" aria-label="Tolak">${svg('x',{size:15})}</button></div>`;}).join('')}</div>`;}
+window.approveJoin=id=>{const r=S.joinReqs.find(x=>x.id===id);if(!r)return;const free=S.members.filter(m=>!m.user_id);
+  sheet('Setujui permintaan',`<div class="faint" style="margin-bottom:12px"><b style="color:var(--text)">${esc(r.display_name||'Tanpa nama')}</b> · ${esc(r.email||'')}</div>
+    ${free.length?`<div class="field"><label>Hubungkan ke profil yang sudah disiapkan</label>${peoplePicker('ap',free,r.member_id&&free.some(m=>m.id===r.member_id)?[r.member_id]:[],false)}</div>
+    <div class="faint" style="margin:-4px 0 14px">Ketuk profil yang dipilih sekali lagi untuk membuat profil baru.</div>`:''}
+    <div id="ap-new" class="field" ${free.length?'style="display:none"':''}><label>Buat profil baru sebagai</label>${seg('role',[['child','Anak'],['parent','Orang tua'],['guest','Tamu']],'child')}</div>
+    <button class="btn" id="ap-ok">${svg('check',{size:17})} Setujui</button>`,
+  bg=>{ppInit(bg);segInit(bg);const sync=()=>{$('#ap-new',bg).style.display=ppVal(bg,'ap').length?'none':'';};
+    bg.querySelectorAll('[data-pp="ap"] button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.was==='1'){b.classList.remove('on');b.dataset.was='0';}else{bg.querySelectorAll('[data-pp="ap"] button').forEach(x=>x.dataset.was='0');b.dataset.was='1';}sync();}));
+    bg.querySelectorAll('[data-pp="ap"] button.on').forEach(b=>b.dataset.was='1');sync();
+    $('#ap-ok',bg).onclick=async()=>{try{const mid=ppVal(bg,'ap')[0]||null;const {error}=await sb.rpc('approve_join',{p_req:id,p_member:mid,p_role:segVal(bg,'role')||'guest'});if(error)throw error;
+      bg.remove();toast('Disetujui ✓ HP-nya sudah terhubung');await loadHousehold();await loadJoinReqs();route();}catch(e){err(e);}};});};
+window.rejectJoin=async id=>{try{const {error}=await sb.rpc('reject_join',{p_req:id});if(error)throw error;toast('Permintaan ditolak');await loadJoinReqs();route();}catch(e){err(e);}};
+
+/* ---------- Hubungkan HP: QR untuk setiap profil ---------- */
+window.connectSheet=async()=>{const free=S.members.filter(m=>!m.user_id),linked=S.members.filter(m=>m.user_id);
+  const bg=sheet('Hubungkan HP keluarga',`<p class="faint" style="margin-top:-4px;line-height:1.5">Di HP anggota: pasang Home-space → masuk dengan akun Google/email → <b>Scan QR undangan</b>. HP itu langsung menjadi profil di bawah.</p>
+    ${free.length?free.map(m=>`<div class="qr-item"><div class="qr-box" data-qr="${esc(m.invite_code||'')}" onclick="qrZoom('${m.id}')"><div class="qr-ph"></div></div>
+      <div class="grow" style="min-width:0"><div class="row" style="gap:8px">${avatarHTML(m,30)}<b style="font-size:16px">${esc(nick(m))}</b></div><div class="faint" style="margin:4px 0 6px">${esc(m.display_name)} · ${esc(ROLE_LABEL[m.role]||'')}</div>
+        <div class="qr-code">${esc((m.invite_code||'').toUpperCase())}</div>
+        <div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" onclick="qrZoom('${m.id}')">${svg('qr',{size:15})} Perbesar</button><button class="btn sm sec" onclick="inviteMember('${m.id}')">${svg('send',{size:14})}</button></div></div></div>`).join('')
+      :`<div class="empty">Semua profil sudah terhubung ke HP ✓</div>`}
+    <button class="btn sec" style="margin-top:6px" onclick="document.querySelectorAll('.sheet-bg').forEach(x=>x.remove());addMember('child')">${svg('userPlus',{size:16})} Siapkan profil baru</button>
+    ${linked.length?`<div class="lbl" style="margin:18px 0 6px">Sudah terhubung</div>${linked.map(m=>`<div class="item">${avatarHTML(m,34)}<div class="grow"><b>${esc(nick(m))}</b><span class="faint">${esc(m.display_name)}${m.id===S.member.id?' · kamu':''}</span></div><span class="chip green">${svg('check',{size:12})} HP</span></div>`).join('')}`:''}`);
+  for(const b of bg.querySelectorAll('[data-qr]')){if(!b.dataset.qr)continue;try{b.innerHTML=await qrSVG(QR_PREFIX+b.dataset.qr);}catch(e){b.innerHTML='<div class="faint">QR gagal dimuat</div>';}}};
+window.qrZoom=async id=>{const m=S.members.find(x=>x.id===id);if(!m||!m.invite_code)return;const svgq=await qrSVG(QR_PREFIX+m.invite_code);
+  const o=document.createElement('div');o.className='qr-zoom';
+  o.innerHTML=`<div class="qr-zin"><div class="row" style="gap:10px;justify-content:center">${avatarHTML(m,44)}<div style="text-align:left"><b style="font-size:19px">${esc(nick(m))}</b><div class="faint">${esc(S.household.name)}</div></div></div>
+    <div class="qr-big">${svgq}</div><div class="qr-code lg">${esc(m.invite_code.toUpperCase())}</div>
+    <p class="faint">Scan dari HP ${esc(nick(m))}: buka Home-space → <b>Scan QR undangan</b></p>
+    <div class="grid2"><button class="btn sec" id="qz-new">${svg('refresh',{size:15})} Kode baru</button><button class="btn" id="qz-x">Selesai</button></div></div>`;
+  document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove();};o.querySelector('#qz-x').onclick=()=>o.remove();
+  o.querySelector('#qz-new').onclick=async()=>{try{const {data,error}=await sb.rpc('regen_invite',{p_member:id});if(error)throw error;m.invite_code=data;o.remove();toast('Kode lama tidak berlaku lagi');qrZoom(id);}catch(e){err(e);}};};
+
+/* ---------- Gabungkan akun dobel & keluar keluarga ---------- */
+window.mergeSheet=srcId=>{const s=S.members.find(m=>m.id===srcId),free=S.members.filter(m=>!m.user_id&&m.id!==srcId);if(!s)return;
+  if(!free.length)return toast('Tidak ada profil kosong untuk digabungkan');
+  document.querySelectorAll('.sheet-bg').forEach(x=>x.remove());
+  sheet('Gabungkan ke profil',`<p class="faint" style="margin-top:-4px;line-height:1.5">Akun <b>${esc(s.display_name)}</b>${s.email?' ('+esc(s.email)+')':''} akan dipindahkan ke profil yang sudah kamu siapkan. Data milik ${esc(nick(s))} ikut pindah, lalu profil dobel dihapus.</p>
+    <div class="field"><label>Profil tujuan</label>${peoplePicker('mg',free,[],false)}</div>
+    <button class="btn" id="mg-ok" disabled>${svg('merge',{size:17})} Gabungkan</button>`,
+  bg=>{ppInit(bg);bg.querySelectorAll('[data-pp="mg"] button').forEach(b=>b.addEventListener('click',()=>{$('#mg-ok',bg).disabled=!ppVal(bg,'mg').length;}));
+    $('#mg-ok',bg).onclick=async()=>{const d=ppVal(bg,'mg')[0];if(!d)return;const btn=$('#mg-ok',bg);if(!btn.dataset.ok){btn.dataset.ok=1;btn.textContent='Yakin? Ketuk sekali lagi';return;}
+      try{const {error}=await sb.rpc('merge_member',{p_src:srcId,p_dst:d});if(error)throw error;bg.remove();await loadHousehold();toast('Digabungkan ✓ HP-nya kini memakai profil '+nick(S.members.find(m=>m.id===d)));route();}catch(e){err(e);}};});};
+window.leaveFamily=()=>sheet('Keluar dari keluarga',`<p class="faint" style="line-height:1.55">Akun ini dilepas dari <b>${esc(S.household.name)}</b>. Profil & datanya tetap ada, sehingga bisa dihubungkan lagi dengan QR. ${S.members.length===1?'<br><br><b>Kamu satu-satunya anggota, jadi keluarga ini akan dihapus.</b>':''}</p>
+  <button class="btn danger" id="lv-ok">${svg('logout',{size:17})} Keluar dari keluarga</button>`,
+  bg=>$('#lv-ok',bg).onclick=async()=>{const b=$('#lv-ok',bg);if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Yakin? Ketuk sekali lagi';return;}
+    try{const {error}=await sb.rpc('leave_household');if(error)throw error;bg.remove();location.reload();}catch(e){err(e);}});
+
+/* ---------- Realtime anggota: semua HP langsung sinkron ---------- */
+let _memT=0;
+function memberRefresh(){clearTimeout(_memT);_memT=setTimeout(async()=>{try{const before=S.member&&S.member.id;
+    const {data:mems}=await sb.from('members').select('*, households(*)').eq('user_id',S.user.id);
+    if(!mems||!mems.length){toast('Akun ini dilepas dari keluarga');setTimeout(()=>location.reload(),1200);return;}
+    if(mems[0].id!==before||mems[0].role!==S.member.role){location.reload();return;}
+    await loadHousehold();await loadJoinReqs();if(['anggota','keluarga','pengaturan','beranda'].includes(S.view)&&!document.querySelector('.sheet-bg'))route();}catch(e){}},600);}
+function memberRealtime(ch){const f='household_id=eq.'+S.household.id;
+  return ch.on('postgres_changes',{event:'INSERT',schema:'public',table:'members',filter:f},p=>{const m=p.new;if(m&&m.user_id&&isParent())inBanner('👋 '+(m.display_name||'Anggota')+' bergabung',ROLE_LABEL[m.role]||'',null,null);memberRefresh();})
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'members',filter:f},p=>{const o=S.members.find(x=>x.id===p.new.id);if(o&&!o.user_id&&p.new.user_id&&isParent())inBanner('📱 HP '+nick(p.new)+' terhubung','Profil sudah aktif di HP-nya',null,p.new);memberRefresh();})
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'members'},p=>{if(p.old&&S.members.some(m=>m.id===p.old.id))memberRefresh();})
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'households',filter:'id=eq.'+S.household.id},p=>{Object.assign(S.household,p.new||{});if(['keluarga','pengaturan','beranda'].includes(S.view)&&!document.querySelector('.sheet-bg'))route();})
+    .on('postgres_changes',{event:'*',schema:'public',table:'join_requests',filter:f},p=>{if(!isParent())return;const r=p.new;
+      if(p.eventType==='INSERT'&&r&&r.status==='pending'){chime();inBanner('👋 Permintaan bergabung',(r.display_name||r.email||'Seseorang')+' ingin bergabung','anggota',null);}
+      loadJoinReqs().then(()=>{if(['anggota','beranda'].includes(S.view)&&!document.querySelector('.sheet-bg'))route();});});}
 
 /* ===================== Native init ===================== */
 async function initNative(){
