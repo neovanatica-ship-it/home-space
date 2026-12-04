@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
 <meta name="theme-color" content="#0b1120" />
+<link rel="icon" type="image/png" href="icons/icon-192.png" />
 <meta name="color-scheme" content="dark light" />
 <script>try{var _p=localStorage.getItem('hs-theme')||'system';document.documentElement.setAttribute('data-theme',_p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):_p);}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
 <title>Home-space</title>
@@ -1079,7 +1080,8 @@
   /* =================== v0.16 =================== */
   .onb .onb-scan{text-align:center}
   .onb-ic{width:64px;height:64px;margin:0 auto 10px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f4d58d,#c9a14a);color:#1b1408;box-shadow:0 10px 24px -10px rgba(201,161,74,.8)}
-  .onb .onb-scan h3{margin:0 0 6px}.onb .onb-scan p{margin:0 0 16px;line-height:1.5}
+  .onb .onb-scan h3{margin:0 0 6px;color:var(--text)}
+  #jn-code::placeholder{text-transform:none;letter-spacing:.04em;font-weight:500}.onb .onb-scan p{margin:0 0 16px;line-height:1.5}
   .onb-or{display:flex;align-items:center;gap:10px;margin:16px 0 10px;color:var(--faint);font-size:12.5px}.onb-or::before,.onb-or::after{content:"";flex:1;height:1px;background:var(--line)}
   .onb-new summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}.onb-new summary::-webkit-details-marker{display:none}
   .onb-new summary::after{content:"＋";position:absolute;right:18px;top:18px;color:var(--faint)}.onb-new{position:relative}.onb-new[open] summary::after{content:"－"}
@@ -1230,7 +1232,7 @@ const db={
 /* ===================== Boot / Auth ===================== */
 async function boot(){
   if(!CFG.SUPABASE_URL||!CFG.SUPABASE_ANON_KEY){
-    el('root').innerHTML='<div class="auth"><img src="icons/logo.png" class="logo-img" alt=""><h1>Home-space</h1><p class="sub">Konfigurasi belum diisi (config.js).</p></div>';return;}
+    el('root').innerHTML='<div class="auth"><img src="icons/logo.webp" class="logo-img" alt=""><h1>Home-space</h1><p class="sub">Konfigurasi belum diisi (config.js).</p></div>';return;}
   if(typeof supabase==='undefined'||!supabase.createClient){showFatal('Library Supabase tidak termuat.');return;}
   sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY);
   if(isNative&&P.App)P.App.addListener('appUrlOpen',async({url})=>{try{if(url&&url.includes('code='))await sb.auth.exchangeCodeForSession(url),route();}catch(e){err(e);}});
@@ -1263,7 +1265,7 @@ async function authGoogle(){try{
 }catch(e){if(e!=='no-household')err(e);}}
 
 async function loadHousehold(){
-  const {data:mems,error}=await sb.from('members').select('*, households(*)').eq('user_id',S.user.id);
+  const {data:mems,error}=await sb.from('members').select('*, households(*)').eq('user_id',S.user.id).order('created_at');
   if(error)return err(error);
   if(!mems||!mems.length){renderOnboard();throw 'no-household';}
   S.member=mems[0];S.household=mems[0].households;
@@ -1275,7 +1277,7 @@ async function createHousehold(){
   const name=el('hh-name').value.trim(),me=el('hh-me').value.trim()||'Orang tua';
   if(!name)return toast('Isi nama keluarga');
   try{const {data:hh,error}=await sb.from('households').insert({name,created_by:S.user.id}).select().single();if(error)throw error;
-    await sb.from('members').insert({household_id:hh.id,user_id:S.user.id,display_name:me,role:'parent'});
+    const {error:me2}=await sb.from('members').insert({household_id:hh.id,user_id:S.user.id,display_name:me,role:'parent'});if(me2)throw me2;
     await loadHousehold();route();startGlobalRealtime();toast('Rumah tangga dibuat 🎉');}catch(e){err(e);}
 }
 async function logout(){try{if(S.pushToken)await sb.from('push_tokens').delete().eq('token',S.pushToken);}catch(e){}
@@ -1694,7 +1696,7 @@ async function viewPengaturan(){
     <div class="card"><h3>AKUN</h3><div class="muted">${esc(S.user.email||'')}</div><div class="faint" style="margin-top:4px">Terhubung sebagai <b>${esc(nick(S.member))}</b> · ${esc(ROLE_LABEL[S.member.role]||'')}</div>
       <button class="btn danger" style="margin-top:12px" onclick="logout()">${svg('logout',{size:18})} Keluar akun</button>
       <button class="btn ghost" style="margin-top:8px" onclick="leaveFamily()">Keluar dari keluarga ini</button></div>
-    <p class="faint" style="text-align:center">Home-space v0.16</p>`;
+    <p class="faint" style="text-align:center">Home-space v0.17</p>`;
   el('view').querySelectorAll('.seg[data-seg="theme"] button').forEach(b=>b.onclick=()=>setTheme(b.dataset.v));
 }
 window.setPin=()=>sheet('Atur PIN unduh',`<div class="faint" style="margin-bottom:10px">Buat PIN ${PIN_LEN} digit yang dibagikan ke anak.</div>${pinBoxHTML('sp')}<button class="btn" id="sp-ok" style="margin-top:14px">Simpan PIN</button>`,
@@ -1821,7 +1823,7 @@ function route(){
 }
 const themeIcon=()=>resolvedTheme()==='light'?'moon':'sun2';
 function appbarHTML(){const unread=chatUnread();
-  return `<div class="appbar"><div class="brand-mk"><img src="icons/logo.png" alt=""><span>Home-space</span></div>
+  return `<div class="appbar"><div class="brand-mk"><img src="icons/logo.webp" alt=""><span>Home-space</span></div>
     <button class="rbtn" onclick="go('chat')" aria-label="Chat">${svg('chat')}${unread?'<i class="dot"></i>':''}</button>
     <button class="rbtn" onclick="openNotif()" aria-label="Notifikasi">${svg('bell')}${(S.alertCount||0)?'<i class="dot"></i>':''}</button>
     <button class="rbtn" onclick="toggleTheme()" aria-label="Ganti tema">${svg(themeIcon())}</button></div>`;}
@@ -2465,7 +2467,7 @@ Object.assign(ICONS,{
   unlock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2"/>',
 });
 const PCtl=()=>{try{if(!isNative)return null;if(!window._pctl)window._pctl=(window.Capacitor&&Capacitor.registerPlugin)?Capacitor.registerPlugin('ParentalControl'):P.ParentalControl;return window._pctl||null;}catch(e){return null;}};
-const APP_VERSION='0.16';
+const APP_VERSION='0.17';
 const todayKey=()=>isoDate(new Date());
 const fmtMin=m=>{m=Math.max(0,Math.round(m||0));return m>=60?Math.floor(m/60)+' j'+(m%60?' '+m%60+' mnt':''):m+' mnt';};
 const agoTxt=t=>{if(!t)return 'belum pernah';const s=(Date.now()-new Date(t).getTime())/1000;return s<90?'baru saja':s<3600?Math.round(s/60)+' mnt lalu':s<86400?Math.round(s/3600)+' jam lalu':Math.round(s/86400)+' hari lalu';};
@@ -2889,7 +2891,7 @@ window.finCatSet=c=>{finCat=c;renderFin();};
 function renderAuth(){
   el('root').className='view authbg';barSync(resolvedTheme()==='light'?'#eaf2ff':'#0a1532',resolvedTheme()!=='light');
   el('root').innerHTML=`<div class="auth auth2">
-    <div class="logo-badge"><img src="icons/logo.png" alt="Kasih & Setia"></div>
+    <div class="logo-badge"><img src="icons/logo.webp" alt="Kasih & Setia"></div>
     <h1>Home-space</h1><p class="sub">Satu rumah, satu aplikasi.</p>
     <div class="field"><label>Email</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com"></div>
     <div class="field"><label>Kata sandi</label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••"></div>
@@ -3576,14 +3578,14 @@ window.openScanner=onCode=>new Promise(resolve=>{let stream=null,raf=0,done=fals
 /* ---------- Onboarding: scan / kode / buat keluarga ---------- */
 function renderOnboard(){el('root').className='view authbg';
   el('root').innerHTML=`<div class="auth auth2 onb">
-    <div class="logo-badge"><img src="icons/logo.png" alt="Home-space"></div>
+    <div class="logo-badge"><img src="icons/logo.webp" alt="Home-space"></div>
     <h1>Selamat datang!</h1><p class="sub">Hubungkan HP ini ke keluargamu.</p>
     <div id="onb-wait"></div>
     <div class="card onb-scan"><div class="onb-ic">${svg('qr',{size:30})}</div><h3>Bergabung ke keluarga</h3>
       <p class="faint">Minta orang tua membuka <b>Keluarga → Hubungkan HP</b>, lalu scan QR profilmu. HP ini langsung menjadi profil yang sudah disiapkan.</p>
       <button class="btn" id="b-scan">${svg('scan',{size:18})} Scan QR undangan</button>
       <div class="onb-or"><span>atau ketik kode</span></div>
-      <div class="field" style="margin:0"><input id="jn-code" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="mis. 4C7D90AE" style="text-align:center;letter-spacing:.12em;font-weight:700;text-transform:uppercase"></div>
+      <div class="field" style="margin:0"><input id="jn-code" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Contoh: 4C7D90AE" style="text-align:center;letter-spacing:.12em;font-weight:700;text-transform:uppercase"></div>
       <button class="btn sec" id="b-join" style="margin-top:10px">Lanjut</button></div>
     <details class="card onb-new"><summary><b>Saya kepala keluarga</b><span class="faint">Buat rumah tangga baru</span></summary>
       <div class="field" style="margin-top:14px"><label>Nama keluarga</label><input id="hh-name" placeholder="Keluarga Joko"></div>
@@ -3600,7 +3602,8 @@ async function onbCheckWait(){try{const {data}=await sb.rpc('my_join_request');c
   if(data.status==='pending'){box.innerHTML=`<div class="card onb-wait"><div class="onb-spin"></div><h3>Menunggu persetujuan</h3><p class="faint">Permintaanmu bergabung ke <b>${esc(data.household)}</b>${data.member?' sebagai <b>'+esc(data.member)+'</b>':''} sudah dikirim. Orang tua akan menyetujuinya dari HP mereka.</p>
       <div class="grid2"><button class="btn sm sec" onclick="onbCheckWait()">${svg('refresh',{size:15})} Periksa</button><button class="btn sm ghost" onclick="cancelJoinReq('${data.id}')">Batalkan</button></div></div>`;
     S._jrPoll=setTimeout(onbCheckWait,8000);}
-  else if(data.status==='approved'){box.innerHTML='';toast('Disetujui! Membuka keluarga…');await loadHousehold();route();startGlobalRealtime();}
+  else if(data.status==='approved'){box.innerHTML='';if(S._jrDone)return;S._jrDone=1;   /* cegah putaran bila akun sudah keluar lagi */
+    toast('Disetujui! Membuka keluarga…');await loadHousehold();route();startGlobalRealtime();}
   else if(data.status==='rejected'&&Date.now()-new Date(data.created_at).getTime()<3*864e5)box.innerHTML=`<div class="card onb-wait bad"><h3>Permintaan ditolak</h3><p class="faint">Minta QR pribadi langsung dari orang tua, lalu scan lagi.</p></div>`;
   }catch(e){if(e!=='no-household')console.warn(e);}}
 window.onbCheckWait=onbCheckWait;
