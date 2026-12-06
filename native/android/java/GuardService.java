@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 
 import org.json.JSONObject;
 
@@ -14,8 +15,9 @@ import java.util.Map;
 
 /**
  * Layanan aksesibilitas Home-space untuk Kontrol Orang Tua.
- * Hanya membaca NAMA PAKET aplikasi yang sedang dibuka (tidak membaca isi layar)
- * agar batas waktu, jadwal istirahat/sekolah, blokir aplikasi & kunci HP bisa ditegakkan.
+ * Membaca NAMA PAKET aplikasi yang sedang dibuka agar batas waktu, jadwal istirahat/sekolah,
+ * blokir aplikasi & kunci HP bisa ditegakkan. Isi layar HANYA dibaca pada layar Pengaturan /
+ * pemasang paket, untuk mendeteksi upaya menghapus atau mematikan Home-space (perlindungan uninstall).
  * Selalu menampilkan notifikasi "Kontrol orang tua aktif" sehingga anak tahu.
  */
 public class GuardService extends AccessibilityService {
@@ -29,6 +31,8 @@ public class GuardService extends AccessibilityService {
     private long lastBlockAt = 0;
     private long lastSyncAt = 0;
     private boolean screenOn = true;
+    private long lastScanAt = 0;
+    private long lastProtectAt = 0;
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -68,10 +72,13 @@ public class GuardService extends AccessibilityService {
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
-        if (event == null || event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
+        if (event == null) return;
+        int type = event.getEventType();
         CharSequence p = event.getPackageName();
         if (p == null) return;
         String pkg = p.toString();
+        if (HsProtect.sensitive(pkg) && protectScan(pkg, type)) return;
+        if (type != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
         if (pkg.equals("com.android.systemui")) return;
         if (!pkg.equals(fgPkg)) {
             fgPkg = pkg;
@@ -119,16 +126,31 @@ public class GuardService extends AccessibilityService {
         GuardCore.showStatus(this, GuardCore.statusLine(this, t));
     }
 
-    private void check(String pkg) {
-        String[] block = GuardCore.evaluate(this, pkg, today());
-        if (block == null) {
-            GuardCore.warnIfNeeded(this, pkg, today());
-            return;
-        }
+    /** Perlindungan uninstall: true bila layar ditutup. */
+    private boolean protectScan(String pkg, int type) {
         long now = System.currentTimeMillis();
-        if (pkg.equals(lastBlockPkg) && now - lastBlockAt < 1500) return;
-        lastBlockPkg = pkg;
-        lastBlockAt = now;
+        if (type == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED && now - lastScanAt < 400) return false;
+        lastScanAt = now;
+        if (!HsProtect.on(this)) return false;
+        boolean hit;
+        try {
+            AccessibilityNodeInfo root = getRootInActiveWindow();
+            hit = HsProtect.screenTargetsUs(this, root, pkg);
+        } catch (Exception e) { hit = false; }
+        if (!hit) return false;
+        if (now - lastProtectAt < 1200) return true;
+        lastProtectAt = now;
+        performGlobalAction(GLOBAL_ACTION_BACK);
+        performGlobalAction(GLOBAL_ACTION_HOME);
+        HsProtect.event(this, "uninstall_attempt", GuardCore.label(this, pkg));
+        GuardCore.syncAsync(this);
+        showBlock(new String[]{"protect", "Perlu izin orang tua",
+            "Menghapus, menghentikan, atau mematikan Home-space di HP ini memerlukan kode atau QR dari orang tua. Orang tua sudah diberi tahu."}, pkg);
+        return true;
+    }
+
+    private void showBlock(String[] block, String pkg) {
+        long now = System.currentTimeMillis();
         try {
             JSONObject b = new JSONObject();
             b.put("code", block[0]);
@@ -148,5 +170,18 @@ public class GuardService extends AccessibilityService {
                 startActivity(i);
             }
         } catch (Exception ignored) {}
+    }
+
+    private void check(String pkg) {
+        String[] block = GuardCore.evaluate(this, pkg, today());
+        if (block == null) {
+            GuardCore.warnIfNeeded(this, pkg, today());
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (pkg.equals(lastBlockPkg) && now - lastBlockAt < 1500) return;
+        lastBlockPkg = pkg;
+        lastBlockAt = now;
+        showBlock(block, pkg);
     }
 }

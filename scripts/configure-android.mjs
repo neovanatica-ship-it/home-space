@@ -71,6 +71,23 @@ if (!xml.includes('.HsMessagingService')) {
         <receiver android:name=".SosStopReceiver" android:exported="false" />
     </application>`);
 }
+// Perlindungan uninstall (v0.19): admin perangkat — Android menolak uninstall selama aktif.
+// Diaktifkan secara terbuka dari layar "Kontrol Anak", dan bisa dimatikan orang tua.
+if (!xml.includes('.HsAdminReceiver')) {
+  xml = xml.replace('</application>', `
+        <receiver
+            android:name=".HsAdminReceiver"
+            android:exported="true"
+            android:label="Perlindungan Home-space"
+            android:description="@string/hs_admin_desc"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data android:name="android.app.device_admin" android:resource="@xml/hs_device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+    </application>`);
+}
 // Ikon kecil & warna untuk notifikasi push (tanpa ini Android menampilkan kotak putih)
 if (!xml.includes('default_notification_icon')) {
   xml = xml.replace('</application>', `
@@ -103,7 +120,12 @@ const stringsPath = 'android/app/src/main/res/values/strings.xml';
 if (existsSync(stringsPath)) {
   let st = readFileSync(stringsPath, 'utf8');
   if (!st.includes('hs_guard_desc')) {
-    st = st.replace('</resources>', '    <string name="hs_guard_desc">Kontrol Orang Tua Home-space: membaca NAMA aplikasi yang sedang dibuka (bukan isi layar) untuk menerapkan batas waktu layar, jam istirahat/sekolah, blokir aplikasi dan kunci HP yang diatur orang tua. Selalu tampil notifikasi saat aktif.</string>\n</resources>');
+    st = st.replace('</resources>', '    <string name="hs_guard_desc">Kontrol Orang Tua Home-space: membaca NAMA aplikasi yang sedang dibuka untuk menerapkan batas waktu layar, jam istirahat/sekolah, blokir aplikasi dan kunci HP yang diatur orang tua. Isi layar hanya dibaca di layar Pengaturan untuk mencegah Home-space dihapus/dimatikan tanpa izin orang tua. Selalu tampil notifikasi saat aktif.</string>\n</resources>');
+    writeFileSync(stringsPath, st);
+  }
+  st = readFileSync(stringsPath, 'utf8');
+  if (!st.includes('hs_admin_desc')) {
+    st = st.replace('</resources>', '    <string name="hs_admin_desc">Mencegah Home-space dihapus tanpa izin orang tua. Tidak mengunci, menghapus, atau memantau isi HP.</string>\n</resources>');
     writeFileSync(stringsPath, st);
   }
   st = readFileSync(stringsPath, 'utf8');

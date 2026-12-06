@@ -11,14 +11,23 @@
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const SA = JSON.parse(Deno.env.get("FCM_SERVICE_ACCOUNT") || "{}");
+const VERSION = "0.18";
+let SA: Record<string, string> = {};
+let SA_ERR = "";
+try { SA = JSON.parse(Deno.env.get("FCM_SERVICE_ACCOUNT") || "{}"); } catch (e) { SA_ERR = "FCM_SERVICE_ACCOUNT bukan JSON yang valid"; }
+const SECRET = (Deno.env.get("PUSH_SECRET") || "").trim();
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, x-push-secret, authorization, apikey", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
+
+async function log(row: Record<string, unknown>) {
+  try { await rest("push_log", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(row) }); } catch (_) { /* abaikan */ }
+}
 
 async function rest(path: string, init: RequestInit = {}) {
   const r = await fetch(`${SB_URL}/rest/v1/${path}`, {
     ...init,
     headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", ...(init.headers || {}) },
   });
-  if (init.method === "DELETE") return null;
+  if (init.method === "DELETE" || (init.headers as Record<string, string> | undefined)?.Prefer === "return=minimal") return null;
   return r.json();
 }
 
@@ -55,17 +64,22 @@ async function googleToken() {
   return cached.token;
 }
 
-type Member = { id: string; display_name: string; nickname: string | null; role: string };
+type Member = { id: string; display_name: string; nickname: string | null; family_role: string | null; role: string };
 
 Deno.serve(async (req) => {
-  if (req.headers.get("x-push-secret") !== Deno.env.get("PUSH_SECRET")) return new Response("forbidden", { status: 403 });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  // Cek kesehatan (dipakai layar "Cek notifikasi" di app) — tidak membocorkan rahasia
+  if (req.method === "GET") {
+    return Response.json({ ok: true, version: VERSION, fcm: !!(SA.client_email && SA.private_key), project: SA.project_id || null, secret: !!SECRET, error: SA_ERR || null }, { headers: CORS });
+  }
+  if (!SECRET || (req.headers.get("x-push-secret") || "").trim() !== SECRET) return new Response("forbidden", { status: 403 });
   const { table, record: r } = await req.json();
   if (!r || !r.household_id) return Response.json({ sent: 0 });
 
-  const members: Member[] = await rest(`members?select=id,display_name,nickname,role&household_id=eq.${r.household_id}`);
+  const members: Member[] = await rest(`members?select=id,display_name,nickname,family_role,role&household_id=eq.${r.household_id}`);
   const nick = (id: string) => {
     const m = members.find((x) => x.id === id);
-    return m ? (m.nickname || String(m.display_name || "").trim().split(/\s+/)[0]) : "Keluarga";
+    return m ? (String(m.nickname || "").trim() || String(m.family_role || "").trim() || String(m.display_name || "").trim().split(/\s+/)[0]) : "Keluarga";
   };
   const parents = members.filter((m) => m.role === "parent").map((m) => m.id);
 
@@ -78,7 +92,9 @@ Deno.serve(async (req) => {
     view = "chat";
     if (sos) kind = "sos";
   } else if (table === "notifications") {
-    to = (r.target_ids && r.target_ids.length ? r.target_ids : members.map((m) => m.id)).filter((id: string) => id !== r.sender_id);
+    to = r.target_ids && r.target_ids.length
+      ? r.target_ids                                                      // tujuan eksplisit (termasuk tes ke diri sendiri)
+      : members.map((m) => m.id).filter((id: string) => id !== r.sender_id);
     title = r.title || "Home-space";
     body = r.body || "";
     view = r.view || "beranda";
@@ -92,6 +108,11 @@ Deno.serve(async (req) => {
     title = "⏳ Permintaan waktu layar";
     body = nick(r.member_id) + " minta tambahan " + r.minutes + " menit" + (r.reason ? ": " + r.reason : "");
     view = "kontrol";
+  } else if (table === "join_requests") {
+    to = parents;
+    title = "👋 Permintaan bergabung";
+    body = `${r.display_name || r.email || "Seseorang"} ingin bergabung ke keluarga. Ketuk untuk menyetujui.`;
+    view = "anggota";
   } else if (table === "place_events") {
     const pl = await rest(`family_places?select=name&id=eq.${r.place_id}`);
     to = parents;
@@ -102,9 +123,17 @@ Deno.serve(async (req) => {
   if (!to.length) return Response.json({ sent: 0 });
 
   const toks: { token: string }[] = await rest(`push_tokens?select=token&member_id=in.(${to.join(",")})`);
-  if (!toks || !toks.length) return Response.json({ sent: 0 });
-  const at = await googleToken();
-  let sent = 0;
+  if (!toks || !toks.length) {
+    await log({ household_id: r.household_id, source: table, recipients: to.length, tokens: 0, sent: 0, error: "Belum ada HP tujuan yang terdaftar (push_tokens kosong)" });
+    return Response.json({ sent: 0 });
+  }
+  let at = "";
+  try { at = await googleToken(); }
+  catch (e) {
+    await log({ household_id: r.household_id, source: table, recipients: to.length, tokens: toks.length, sent: 0, error: String((e as Error).message || e).slice(0, 400) });
+    return Response.json({ sent: 0, error: "token" }, { status: 500 });
+  }
+  let sent = 0, firstErr = "";
   for (const t of toks) {
     const res = await fetch(`https://fcm.googleapis.com/v1/projects/${SA.project_id}/messages:send`, {
       method: "POST",
@@ -116,20 +145,22 @@ Deno.serve(async (req) => {
           : {
             token: t.token,
             notification: { title, body: String(body).slice(0, 240) },
-            data: { view },
+            data: { view, test: r.is_test ? "1" : "" },
             android: { priority: "HIGH", notification: table === "chat_messages"
-              ? { channel_id: "hs_chat", sound: "hs_chat", default_vibrate_timings: true }
-              : { channel_id: "hs_push2", sound: "default", default_vibrate_timings: true } },
+              ? { channel_id: "hs_chat2", sound: "hs_chat", default_vibrate_timings: true, notification_priority: "PRIORITY_HIGH" }
+              : { channel_id: "hs_push3", sound: "default", default_vibrate_timings: true, notification_priority: "PRIORITY_HIGH" } },
           },
       }),
     });
     if (res.ok) sent++;
     else {
       const e = await res.text();
+      if (!firstErr) firstErr = `FCM ${res.status}: ${e.slice(0, 300)}`;
       if (/UNREGISTERED|NOT_FOUND|registration-token-not-registered/i.test(e)) {
         await rest(`push_tokens?token=eq.${encodeURIComponent(t.token)}`, { method: "DELETE" });
       }
     }
   }
+  await log({ household_id: r.household_id, source: table, recipients: to.length, tokens: toks.length, sent, error: firstErr || null });
   return Response.json({ sent });
 });

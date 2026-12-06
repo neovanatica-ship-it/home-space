@@ -31,7 +31,7 @@
     --green:#047857; --red:#dc2626; --amber:#b45309; --violet:#6d28d9;
     --shadow:0 12px 30px -14px rgba(15,23,42,.28);
     --card-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18);
-    --navbg:rgba(255,255,255,.94); --overlay:rgba(15,23,42,.38); --toastbg:#0f172a;
+    --navbg:rgba(255,255,255,.94); --overlay:rgba(15,23,42,.46); --toastbg:#0f172a;
     --link:#1d4ed8; --bannertext:#1e3a8a; --hero-a:#2563eb; --hero-b:#4f46e5; --hero-glow:rgba(255,255,255,.28);
     --sos-a:#fff1f2; --sos-b:#ffe4e6; --sos-line:#fecdd3; --bad:#dc3c3d; --ok:#008a17;
     color-scheme:light;
@@ -130,7 +130,7 @@
   .fab svg{width:26px;height:26px}
   @media(max-width:536px){.fab{right:18px}}
 
-  .sheet-bg{position:fixed;inset:0;background:var(--overlay);backdrop-filter:blur(4px);z-index:60;
+  .sheet-bg{position:fixed;inset:0;background:var(--overlay);z-index:60;
     display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   .sheet{background:var(--surface);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:10px 20px 24px;
@@ -368,7 +368,7 @@
     --acc:#7d3c5a; --acc-d:#4a1f34; --acc-soft:rgba(125,60,90,.09);
     --green:#2f8a57; --red:#c8483f; --amber:#b06d1c; --violet:#6a4ce2;
     --card-shadow:0 1px 2px rgba(20,18,30,.04),0 10px 28px -18px rgba(20,18,30,.22);
-    --navbg:#1d1c22; --overlay:rgba(20,18,30,.42);
+    --navbg:#1d1c22; --overlay:rgba(20,18,30,.5);
     --warn:#c0863a; --warn-soft:rgba(192,134,58,.12);
   }
   body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
@@ -781,6 +781,15 @@
   .bk-app{display:inline-block;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 14px;font-size:14px;margin-bottom:10px}
   .blockscr p{opacity:.82;line-height:1.55;margin:0 0 26px;font-size:15.5px}
   .blockscr .btn.sec{background:rgba(255,255,255,.12);color:#fff}
+  .bk-code input{width:100%;text-align:center;font-size:26px;letter-spacing:.3em;font-weight:700;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;margin-bottom:8px}
+  .bk-code input::placeholder{font-size:16px;letter-spacing:.04em;font-weight:500;color:rgba(255,255,255,.55)}
+  .bk-msg{min-height:20px;font-size:14px;color:#ffb4a8;margin-bottom:10px}
+  .kprot .kpchk{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13.5px}
+  .kprot .kpchk span{display:inline-flex;align-items:center;gap:5px}
+  .kplink{background:none;border:0;color:var(--muted);display:inline-flex;align-items:center;gap:6px;padding:12px 2px 0;font:inherit;font-size:14px;cursor:pointer}
+  .uc-code{font-size:38px;font-weight:800;letter-spacing:.12em;margin-top:12px;font-variant-numeric:tabular-nums}
+  .uc-bar{height:5px;border-radius:9px;background:#e7e7ee;overflow:hidden;margin:10px auto 0;max-width:240px}
+  .uc-bar i{display:block;height:100%;background:#1d3f86;transition:width .5s linear}
   .bk-note{margin-top:22px;font-size:12.5px;opacity:.6;display:flex;align-items:center;justify-content:center;gap:6px}
 
   /* =================== v0.11 =================== */
@@ -1121,6 +1130,22 @@
   .qr-zin{width:100%;max-width:360px;background:#fff;color:#111;border-radius:28px;padding:22px 20px 18px;text-align:center}
   .qr-zin .faint{color:#666}.qr-big{margin:16px auto 4px;width:min(76vw,290px)}.qr-big svg{width:100%;height:auto;display:block}
   .qr-zin .btn.sec{background:#f1eee8;color:#111}
+
+  /* =================== v0.18 =================== */
+  .nc-list{display:flex;flex-direction:column;gap:2px}
+  .nc-row{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
+  .nc-row:last-child{border-bottom:0}.nc-row code{font-size:12px;background:var(--surface2);padding:1px 5px;border-radius:6px}
+  .nc-i{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-top:-1px}
+  .nc-i.ok{background:color-mix(in srgb,#2f9a62 18%,transparent);color:#2f9a62}.nc-i.bad{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+  .nc-i.warn{background:color-mix(in srgb,#e3a412 20%,transparent);color:#c58a07}
+  .nc-tests{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nc-tests .btn:first-child{grid-column:1/-1}
+  /* v0.20 Responsif: tampilan instan + ketukan tanpa jeda */
+  .view>.card,.view>.klist{content-visibility:auto;contain-intrinsic-size:auto 220px}
+  .snapst{display:contents;pointer-events:none}.snapst.snap-old{pointer-events:auto}
+  #root.is-stale::before{content:'';position:fixed;left:0;right:0;top:0;height:2px;z-index:999;pointer-events:none;
+    background:linear-gradient(90deg,transparent,#c9a14a,transparent) no-repeat;background-size:40% 100%;animation:syncbar 1s linear infinite}
+  @keyframes syncbar{from{background-position:-40% 0}to{background-position:140% 0}}
+  button,a,.kli,.item,.kapp,[onclick]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -1129,7 +1154,6 @@
 <datalist id="fr-list"><option>Ayah</option><option>Ibu</option><option>Kakak</option><option>Adik</option><option>Kakek</option><option>Nenek</option><option>Cucu</option><option>Om</option><option>Tante</option><option>Pengasuh</option></datalist>
 
 <script src="vendor-supabase.js"></script>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="config.js"></script>
 
 <script>
@@ -1189,7 +1213,7 @@ function segVal(bg,name){const s=bg.querySelector('.seg[data-seg="'+name+'"]');r
 
 /* Avatar anggota (foto atau inisial) */
 function avatarHTML(m,size){const s=size||42;
-  if(m&&m.avatar_url){const src=mediaSrc(m.avatar_url);if(src)return '<img src="'+esc(src)+'" data-n="'+esc(m.display_name||'?')+'" data-s="'+s+'" onerror="avFail(this)" style="width:'+s+'px;height:'+s+'px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);flex-shrink:0">';}
+  if(m&&m.avatar_url){const src=mediaSrc(m.avatar_url);if(src)return '<img src="'+esc(src)+'" decoding="async" loading="lazy" data-n="'+esc(m.display_name||'?')+'" data-s="'+s+'" onerror="avFail(this)" style="width:'+s+'px;height:'+s+'px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);flex-shrink:0">';}
   const nm=(m&&m.display_name||'?').trim(),ini=nm.slice(0,1).toUpperCase();
   const cols=['#4fae9e','#8f74e8','#5cbf85','#e9b949','#5b9fe0','#e2775f','#c06b9c','#6b8796'];let hsh=0;for(const ch of nm)hsh=(hsh*31+ch.charCodeAt(0))>>>0;const c=cols[hsh%cols.length];
   return '<div style="width:'+s+'px;height:'+s+'px;border-radius:50%;background:'+c+';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:'+Math.round(s*0.42)+'px;flex-shrink:0">'+esc(ini)+'</div>';
@@ -1213,9 +1237,16 @@ const el=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* nilai di dalam string JS pada atribut onclick='…' (aman dari kutip & backslash) */
 const jsa=s=>esc(String(s??'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/[\r\n]/g,' '));
-const rp=n=>'Rp'+(Number(n)||0).toLocaleString('id-ID');
-const fdate=d=>new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
-const ftime=d=>new Date(d).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+/* v0.20 Format angka & tanggal: formatter Intl dibuat SEKALI lalu dipakai ulang (toLocale…String membuat formatter baru tiap panggilan — lambat di daftar panjang) */
+const NF_ID=new Intl.NumberFormat('id-ID'),_IF={};
+const IF=o=>{const k=JSON.stringify(o);return _IF[k]||(_IF[k]=new Intl.DateTimeFormat('id-ID',o));};
+const _fmtD=(d,o)=>isNaN(d)?'Invalid Date':IF(o).format(d);
+Object.defineProperty(Date.prototype,'idD',{value:function(o){return _fmtD(this,o||{year:'numeric',month:'numeric',day:'numeric'});}});
+Object.defineProperty(Date.prototype,'idT',{value:function(o){return _fmtD(this,o||{hour:'numeric',minute:'numeric',second:'numeric'});}});
+Object.defineProperty(Date.prototype,'idS',{value:function(o){return _fmtD(this,o||{year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});}});
+const rp=n=>'Rp'+NF_ID.format(Number(n)||0);
+const fdate=d=>new Date(d).idD({day:'numeric',month:'short'});
+const ftime=d=>new Date(d).idT({hour:'2-digit',minute:'2-digit'});
 function toast(m){const t=el('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800);}
 function err(e){console.error(e);toast('⚠ '+((e&&e.message)||e));}
 const isParent=()=>S.member?.role==='parent';
@@ -1236,12 +1267,26 @@ async function boot(){
   if(typeof supabase==='undefined'||!supabase.createClient){showFatal('Library Supabase tidak termuat.');return;}
   sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY);
   if(isNative&&P.App)P.App.addListener('appUrlOpen',async({url})=>{try{if(url&&url.includes('code='))await sb.auth.exchangeCodeForSession(url),route();}catch(e){err(e);}});
+  /* v0.20 Tampil instan: pakai data keluarga & tampilan terakhir dari HP ini, lalu segarkan di latar */
+  const bc=bootCache();
+  if(bc){S.member=bc.member;S.household=bc.household;S.members=bc.members||[];try{route();}catch(e){console.warn(e);}}
   const {data:{session}}=await sb.auth.getSession();
   S.session=session;S.user=session?.user||null;
   sb.auth.onAuthStateChange((_e,s)=>{S.session=s;S.user=s?.user||null;});
-  if(!S.user){renderAuth();return;}
-  await loadHousehold();route();startGlobalRealtime();
+  if(!S.user){localWipe();S.household=null;S.member=null;renderAuth();return;}
+  if(bc&&bc.uid!==S.user.id){localWipe();S.household=null;}
+  const before=bc&&bc.uid===S.user.id?JSON.stringify([bc.member,bc.household,bc.members]):null;
+  await loadHousehold();
+  if(!before||before!==JSON.stringify([S.member,S.household,S.members]))route();
+  startGlobalRealtime();
 }
+/* Cache lokal (privat di HP): data keluarga untuk tampil instan, dihapus saat keluar akun */
+function bootCache(){try{const c=JSON.parse(lsGet('hs-boot')||'null');if(!c||!c.member||!c.household)return null;
+  /* pastikan sesi tersimpan milik akun yang sama sebelum menampilkan apa pun */
+  const k=Object.keys(localStorage).find(x=>/^sb-.*-auth-token$/.test(x));const ss=k&&JSON.parse(localStorage.getItem(k)||'null');
+  const uid=ss&&((ss.user&&ss.user.id)||(ss.currentSession&&ss.currentSession.user&&ss.currentSession.user.id));
+  return uid&&uid===c.uid?c:null;}catch(e){return null;}}
+function localWipe(){try{Object.keys(localStorage).filter(k=>/^hs-(boot|snap|signed)/.test(k)).forEach(k=>localStorage.removeItem(k));}catch(e){}for(const k in SNAP)delete SNAP[k];}
 async function authEmail(mode){
   const email=el('em').value.trim(),password=el('pw').value;
   if(!email||!password)return toast('Isi email & kata sandi');
@@ -1265,12 +1310,15 @@ async function authGoogle(){try{
 }catch(e){if(e!=='no-household')err(e);}}
 
 async function loadHousehold(){
-  const {data:mems,error}=await sb.from('members').select('*, households(*)').eq('user_id',S.user.id).order('created_at');
+  /* satu kali panggil: RLS hanya mengembalikan anggota keluarga sendiri (+ baris akun ini) */
+  const {data:rows,error}=await sb.from('members').select('*, households(*)').order('created_at');
   if(error)return err(error);
-  if(!mems||!mems.length){renderOnboard();throw 'no-household';}
-  S.member=mems[0];S.household=mems[0].households;
-  const {data:all}=await sb.from('members').select('*').eq('household_id',S.household.id);
-  S.members=all||[];
+  const mems=(rows||[]).filter(m=>m.user_id===S.user.id);
+  if(!mems.length){localWipe();S.household=null;renderOnboard();throw 'no-household';}
+  const me=mems[0];
+  S.household=me.households;S.members=(rows||[]).filter(m=>m.household_id===me.household_id).map(m=>{const x=Object.assign({},m);delete x.households;return x;});
+  S.member=S.members.find(m=>m.id===me.id)||me;
+  try{lsSet('hs-boot',JSON.stringify({uid:S.user.id,member:S.member,household:S.household,members:S.members,t:Date.now()}));}catch(e){}
   await signMedia(S.members.map(m=>m.avatar_url).concat([S.household&&S.household.cover_url]));
 }
 async function createHousehold(){
@@ -1283,7 +1331,7 @@ async function createHousehold(){
 async function logout(){try{if(S.pushToken)await sb.from('push_tokens').delete().eq('token',S.pushToken);}catch(e){}
   try{if(isNative&&P.LocalNotifications){const pd=await P.LocalNotifications.getPending();const ids=((pd&&pd.notifications)||[]).map(x=>({id:+x.id}));if(ids.length)await P.LocalNotifications.cancel({notifications:ids});}}catch(e){}
   try{const pc=PCtl();if(pc&&pc.sosStop)await pc.sosStop();}catch(e){}
-  await sb.auth.signOut();location.reload();}
+  localWipe();await sb.auth.signOut();location.reload();}
 
 /* Notifikasi lokal + realtime global (berlaku di layar mana pun) */
 function notify(title,body,ch){
@@ -1305,13 +1353,13 @@ function startGlobalRealtime(){
       const m=p.new;if(!m||m.member_id===S.member.id)return;
       const w=S.members.find(x=>x.id===m.member_id),sos=/^🆘/.test(m.body||''),ttl=m.is_alert?'🔔 Pengumuman · '+nick(w):'💬 '+nick(w),txt=String(m.body||'').slice(0,160);
       if(sos){sosRing(m);return;}
-      if(!document.hidden){chime();if(S.view!=='chat')inBanner(ttl,txt,'chat',w);return;}
-      if(S.pushOn)return;notify(ttl,txt,'hs_chat');
+      if(!document.hidden){chime();if(m.is_alert){setTimeout(chime,450);buzz([220,120,220]);}if(S.view!=='chat'||m.is_alert)inBanner(ttl,txt,'chat',w);return;}
+      if(pushVerified())return;notify(ttl,txt,'hs_chat2');   /* sampai push terbukti diterima, tampilkan juga notifikasi lokal */
     })
     .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'household_id=eq.'+S.household.id},p=>{
-      const n=p.new;if(!n||n.sender_id===S.member.id)return;if(n.target_ids&&!n.target_ids.includes(S.member.id))return;if(document.hidden&&S.pushOn)return;
+      const n=p.new;if(!n||n.sender_id===S.member.id)return;if(n.target_ids&&!n.target_ids.includes(S.member.id))return;
       const w=S.members.find(x=>x.id===n.sender_id),tt='📣 '+(n.title||'Pemberitahuan'),bd=(n.body||'')+(w?' — '+nick(w):'');
-      if(!document.hidden){chime();inBanner(tt,bd,n.view||null,w);return;}notify(tt,bd,'hs_push2');
+      if(n.is_test)return;if(!document.hidden){chime();inBanner(tt,bd,n.view||null,w);return;}if(pushVerified())return;notify(tt,bd,'hs_push3');
     });
   memberRealtime(guardRealtime(globalSub)).subscribe();guardInit();loadJoinReqs().catch(()=>{});loadTxCats().catch(()=>{});pushInit();if(pendingShortcut)setTimeout(()=>runShortcut('shortcut/'+pendingShortcut),300);if(pendingAlarm){pendingAlarm=false;setTimeout(sosFromAlarm,700);}setTimeout(()=>remLoad(true).then(remSchedule).catch(()=>{}),2500);
 }
@@ -1426,7 +1474,7 @@ function finListHTML(cur){
   if(!list.length)return '<div class="card"><div class="empty">Tidak ada transaksi</div></div>';
   const groups={};list.forEach(t=>{(groups[t.occurred_at]=groups[t.occurred_at]||[]).push(t);});
   return Object.keys(groups).sort().reverse().map(d=>{const g=groups[d],s=finSum(g);
-    return `<div class="dayhead"><span>${new Date(d+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</span><span>${s.i?'+'+rpShort(s.i)+' ':''}${s.o?'−'+rpShort(s.o):''}</span></div><div class="card" style="padding:4px 16px">${g.map(txRow).join('')}</div>`;}).join('');
+    return `<div class="dayhead"><span>${new Date(d+'T00:00:00').idD({weekday:'long',day:'numeric',month:'long'})}</span><span>${s.i?'+'+rpShort(s.i)+' ':''}${s.o?'−'+rpShort(s.o):''}</span></div><div class="card" style="padding:4px 16px">${g.map(txRow).join('')}</div>`;}).join('');
 }
 function finTransaksi(cur){
   const s=finSum(cur.filter(t=>finType==='all'||t.kind===finType).filter(t=>!finCat||txMeta(t).cat===finCat));
@@ -1469,7 +1517,7 @@ window.txDetail=async id=>{try{const {data:t,error}=await sb.from('transactions'
   sheet(inc?'Pemasukan':'Pengeluaran',`<div class="big" style="margin-bottom:6px">${inc?'+':'−'}${rp(t.amount)}</div>
     <div class="item"><div class="grow"><span class="faint">Kategori</span><b>${esc(mt.sub)} · ${esc(mt.cat)}</b></div></div>
     ${t.goal_id?`<div class="item"><div class="grow"><span class="faint">Goal tabungan</span><b>Terhubung · saldo goal ikut berubah bila diubah/dihapus</b></div></div>`:''}
-    <div class="item"><div class="grow"><span class="faint">Tanggal</span><b>${new Date(t.occurred_at+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b></div></div>
+    <div class="item"><div class="grow"><span class="faint">Tanggal</span><b>${new Date(t.occurred_at+'T00:00:00').idD({weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b></div></div>
     ${t.note?`<div class="item"><div class="grow"><span class="faint">Deskripsi</span><b>${esc(t.note)}</b></div></div>`:''}
     <div class="item"><div class="grow"><span class="faint">Dicatat oleh</span><b>${esc(who?who.display_name:'-')}</b></div></div>
     ${(isParent()||t.member_id===S.member.id)?`<div class="grid2" style="margin-top:14px"><button class="btn sec" id="td-e">Ubah</button><button class="btn danger" id="td-d">Hapus</button></div>`:'<div class="faint" style="margin-top:12px">Hanya pencatat atau orang tua yang dapat mengubah transaksi ini.</div>'}`,
@@ -1570,7 +1618,7 @@ async function getDriveToken(interactive=true){
     const u=await g.signIn();driveToken=u.authentication.accessToken;lsSet('hs_drive_email',u.email||'');lsSet('hs_drive_scope','full');return driveToken;
   }
   return new Promise((resolve,reject)=>{
-    if(!window.google||!google.accounts)return reject('Layanan Google belum termuat, coba lagi');
+    if(!window.google||!google.accounts){loadScript('https://accounts.google.com/gsi/client').catch(()=>{});return reject('Layanan Google sedang dimuat, ketuk sekali lagi');}
     const client=google.accounts.oauth2.initTokenClient({client_id:CFG.GOOGLE_CLIENT_ID,scope:DRIVE_SCOPE,
       callback:r=>{if(r.error)return reject(r.error);driveToken=r.access_token;lsSet('hs_drive_email','akun Google');lsSet('hs_drive_scope','full');resolve(r.access_token);}});
     client.requestAccessToken({prompt:interactive?'':'none'});
@@ -1696,7 +1744,7 @@ async function viewPengaturan(){
     <div class="card"><h3>AKUN</h3><div class="muted">${esc(S.user.email||'')}</div><div class="faint" style="margin-top:4px">Terhubung sebagai <b>${esc(nick(S.member))}</b> · ${esc(ROLE_LABEL[S.member.role]||'')}</div>
       <button class="btn danger" style="margin-top:12px" onclick="logout()">${svg('logout',{size:18})} Keluar akun</button>
       <button class="btn ghost" style="margin-top:8px" onclick="leaveFamily()">Keluar dari keluarga ini</button></div>
-    <p class="faint" style="text-align:center">Home-space v0.17</p>`;
+    <p class="faint" style="text-align:center">Home-space v0.18</p>`;
   el('view').querySelectorAll('.seg[data-seg="theme"] button').forEach(b=>b.onclick=()=>setTheme(b.dataset.v));
 }
 window.setPin=()=>sheet('Atur PIN unduh',`<div class="faint" style="margin-bottom:10px">Buat PIN ${PIN_LEN} digit yang dibagikan ke anak.</div>${pinBoxHTML('sp')}<button class="btn" id="sp-ok" style="margin-top:14px">Simpan PIN</button>`,
@@ -1810,36 +1858,58 @@ const NAV=[['beranda','grid','Beranda'],['keuangan','wallet','Keuangan'],['kalen
 const MAIN=new Set(NAV.map(n=>n[0]));
 const PARENT={goals:'beranda',roda:'lainnya',tagihan:'keuangan',aset:'keuangan',dompet:'keuangan',berkas:'lainnya',pengaturan:'lainnya',chat:'keluarga',anak:'keluarga',anggota:'keluarga',jurnal:'keluarga',checkin:'keluarga',pengawasan:'keluarga',kontrol:'keluarga',aktivitas:'kontrol',darurat:'keluarga'};
 let hist=[];
-function go(v){if(MAIN.has(v))hist=[];else if(S.view&&S.view!==v)hist.push(S.view);S.view=v;route();try{window.scrollTo(0,0);}catch(e){}}
+function go(v){snapSave();if(isChild()&&FIN_VIEWS.has(v)){toast('Menu keuangan khusus orang tua');v='beranda';}if(MAIN.has(v)||(isChild()&&v==='chat'))hist=[];else if(S.view&&S.view!==v)hist.push(S.view);S.view=v;route();try{window.scrollTo(0,0);}catch(e){}}
 window.go=go;
 function back(){if(S.view==='keuangan'&&finTab!=='ringkasan'){finTab='ringkasan';renderFin();return;}
   const v=hist.pop()||PARENT[S.view]||'beranda';S.view=v;route();}
 window.back=back;
 function route(){
   if(!S.household)return;window._fab=null;
+  if(isChild()&&FIN_VIEWS.has(S.view)){S.view='beranda';hist=[];}   /* anak: tidak ada menu keuangan */
   ({beranda:viewBeranda,keuangan:viewKeuangan,chat:viewChat,anak:viewKontrol,lainnya:viewLainnya,keluarga:viewKeluarga,anggota:viewAnggota,jurnal:viewJurnal,dompet:viewDompet,
     kalender:viewKalender,goals:viewGoals,roda:viewRoda,tagihan:viewTagihan,makan:viewBeranda,aset:viewAset,berkas:viewBerkas,
     checkin:viewCheckin,pengawasan:viewKontrol,kontrol:viewKontrol,aktivitas:viewAktivitas,darurat:viewDarurat,pengaturan:viewPengaturan}[S.view]||viewBeranda)();
 }
 const themeIcon=()=>resolvedTheme()==='light'?'moon':'sun2';
 function appbarHTML(){const unread=chatUnread();
-  return `<div class="appbar"><div class="brand-mk"><img src="icons/logo.webp" alt=""><span>Home-space</span></div>
+  return `<div class="appbar"><div class="brand-mk"><img src="icons/logo-sm.webp" alt="" width="34" height="34" decoding="async"><span>Home-space</span></div>
     <button class="rbtn" onclick="go('chat')" aria-label="Chat">${svg('chat')}${unread?'<i class="dot"></i>':''}</button>
     <button class="rbtn" onclick="openNotif()" aria-label="Notifikasi">${svg('bell')}${(S.alertCount||0)?'<i class="dot"></i>':''}</button>
     <button class="rbtn" onclick="toggleTheme()" aria-label="Ganti tema">${svg(themeIcon())}</button></div>`;}
+/* v0.20 Navigasi instan: tampilan terakhir tiap halaman langsung tampil, data terbaru menyusul */
+const SNAP={},SNAP_MAX=28;
+function snapKey(v){v=v||S.view;try{
+  if(v==='keuangan')return v+'|'+finTab+'|'+(finMonth.getFullYear()*12+finMonth.getMonth());
+  if(v==='kalender')return v+'|'+(calMonth.getFullYear()*12+calMonth.getMonth());
+  if(v==='kontrol'||v==='aktivitas'||v==='anak'||v==='pengawasan')return 'kontrol|'+(isChild()?'anak':(kChild||'')+'|'+kTab)+(v==='aktivitas'?'|ak':'');}catch(e){}
+  return v;}
+function snapSave(persist){const v=el('view');if(!v||!S.view||!S.household||v.querySelector(':scope>.snapst'))return;
+  const h=v.innerHTML;if(h.length<300||h.length>350000||v.querySelector(':scope>.empty')&&/Memuat…/.test(v.textContent.slice(0,4000)))return;
+  const k=snapKey();SNAP[k]=h;if(persist===false)return;
+  try{let idx=JSON.parse(localStorage.getItem('hs-snapidx')||'[]').filter(x=>x!==k);idx.push(k);
+    while(idx.length>SNAP_MAX)localStorage.removeItem('hs-snap:'+idx.shift());
+    try{localStorage.setItem('hs-snap:'+k,h);}catch(e){while(idx.length>4){localStorage.removeItem('hs-snap:'+idx.shift());}try{localStorage.setItem('hs-snap:'+k,h);}catch(e2){}}
+    localStorage.setItem('hs-snapidx',JSON.stringify(idx));}catch(e){}}
+function snapGet(k){if(SNAP[k])return SNAP[k];try{const h=localStorage.getItem('hs-snap:'+k);if(h)SNAP[k]=h;return h;}catch(e){return null;}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)snapSave();});
 function shell(title,body,o={}){
+  let stale=false;
+  if(/<div class="empty">Memuat…<\/div>\s*$/.test(body)){const sn=snapGet(snapKey());if(sn){body='<div class="snapst">'+sn+'</div>';stale=true;}}
   const tab=MAIN.has(S.view)?S.view:(PARENT[S.view]||'lainnya'),main=MAIN.has(S.view)&&!(S.view==='keuangan'&&finTab!=='ringkasan');
   const top=o.hero?'':`<div class="topbar">${main?'':`<button class="backbtn" id="tb-back" aria-label="Kembali">${svg('back')}</button>`}
       <div class="tt"><h1>${esc(title)}</h1>${o.sub?`<small>${esc(o.sub)}</small>`:''}</div>${o.right||''}
       ${main?`<button class="tb-btn" id="tb-theme" aria-label="Ganti tema">${svg(themeIcon())}</button>`:''}</div>`;
-  el('root').outerHTML=`<div id="root">${top}<div class="view" id="view">${body}</div>
+  el('root').outerHTML=`<div id="root" class="${stale?'is-stale':''}">${top}<div class="view" id="view">${body}</div>
     ${o.fab?`<button class="fab" id="fab" aria-label="Tambah">${svg('plus')}</button>`:''}
-    ${o.nonav?'':`<div class="nav">${NAV.map(([k,ic,lb])=>`<button data-nav="${k}" class="${tab===k?'active':''}">${svg(ic)}${lb}</button>`).join('')}</div>`}</div>`;
+    ${o.nonav?'':`<div class="nav">${navItems().map(([k,ic,lb])=>`<button data-nav="${k}" class="${tab===k?'active':''}">${svg(ic)}${lb}</button>`).join('')}</div>`}</div>`;
   document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));
   const tb=el('tb-theme');if(tb)tb.onclick=toggleTheme;
   const bk=el('tb-back');if(bk)bk.onclick=back;
   if(o.fab)el('fab').onclick=window._fab||(()=>{});
   barSync(o.bar||null,true);
+  if(stale){const v=el('view'),r=el('root');const done=()=>{r.classList.remove('is-stale');ob.disconnect();clearTimeout(tm);};
+    const ob=new MutationObserver(()=>{if(!v.querySelector(':scope>.snapst'))done();});ob.observe(v,{childList:true});
+    const tm=setTimeout(()=>{const w=v.querySelector(':scope>.snapst');if(w)w.classList.add('snap-old');r.classList.remove('is-stale');},9000);}
 }
 function sheet(title,html,onMount){
   const bg=document.createElement('div');bg.className='sheet-bg';
@@ -1878,7 +1948,7 @@ function walletRail(ws){if(!ws.length)return `<div class="wscroll"><div class="w
   return `<div class="wscroll" data-rail>${ws.map((w,i)=>wcardHTML(w,i)).join('')}</div>
     <div class="wfoot"><div class="pdots" data-dots>${ws.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button onclick="go('dompet')">Kelola ${svg('chev')}</button></div>`;}
 function bindRails(){document.querySelectorAll('[data-rail]').forEach(r=>{const d=r.parentElement.querySelector('[data-dots]');if(!d)return;
-  r.addEventListener('scroll',()=>{const c=r.children[0];if(!c)return;const i=Math.round(r.scrollLeft/(c.offsetWidth+14));d.querySelectorAll('i').forEach((x,j)=>x.classList.toggle('on',j===i));},{passive:true});});}
+  let raf=0;r.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=r.children[0];if(!c)return;const i=Math.round(r.scrollLeft/(c.offsetWidth+14));d.querySelectorAll('i').forEach((x,j)=>x.classList.toggle('on',j===i));});},{passive:true});});}
 
 /* ---------- Data Beranda ---------- */
 async function loadHome(){
@@ -1887,10 +1957,10 @@ async function loadHome(){
     db.list('transactions').order('occurred_at',{ascending:false}).order('created_at',{ascending:false}).limit(5),
     db.list('calendar_events').gte('starts_at',y0.toISOString()).lte('starts_at',new Date(d0.getTime()+8*864e5).toISOString()).order('starts_at').limit(300),
     db.list('goals'),db.list('assets'),
-    db.list('checkin_requests').eq('status','pending'),db.list('chat_messages').order('created_at',{ascending:false}).limit(30),db.list('time_requests').eq('status','pending'),db.list('devices')].map(pq));
-  const d=r.map(x=>(x&&x.data)||[]);
+    db.list('checkin_requests').eq('status','pending'),db.list('chat_messages').order('created_at',{ascending:false}).limit(30),db.list('time_requests').eq('status','pending'),db.list('devices')].map(pq).concat([remLoad()]));
+  const d=r.slice(0,10).map(x=>(x&&x.data)||[]);
   const h={wallets:sortW(d[0]),month:d[1],tx:d[2],ev:d[3],goals:d[4],assets:d[5],ci:d[6],chat:d[7],treq:d[8]||[],devs:d[9]||[]};
-  await remLoad();S.lastChat=h.chat[0]||null;h.alerts=buildAlerts(h);S.alertCount=h.alerts.filter(a=>a.cls!=='ok').length;return h;
+  S.lastChat=h.chat[0]||null;h.alerts=buildAlerts(h);S.alertCount=h.alerts.filter(a=>a.cls!=='ok').length;return h;
 }
 function buildAlerts(h){const out=(isParent()?(S.joinReqs||[]).map(r=>({ic:'userPlus',cls:'bad',txt:'👋 '+(r.display_name||r.email||'Seseorang')+' minta bergabung ke keluarga',go:'anggota'})):[]).concat(remAlerts()),now=new Date(),d0=sod(now),w7=new Date(d0.getTime()+7*864e5);
   const bills=h.ev.filter(e=>!e.done&&['tagihan','cicilan','pajak'].includes((e.category||'').toLowerCase())&&new Date(e.starts_at)>=d0&&new Date(e.starts_at)<w7);
@@ -1922,8 +1992,8 @@ window.openSearch=async()=>{
   const inp=$('#q-in',bg),res=$('#q-res',bg);setTimeout(()=>inp.focus(),80);
   const [{data:tx=[]},{data:gl=[]},{data:ev=[]}]=await Promise.all([pq(db.list('transactions').order('occurred_at',{ascending:false}).limit(400)),pq(db.list('goals')),
     pq(db.list('calendar_events').gte('starts_at',new Date(Date.now()-60*864e5).toISOString()).order('starts_at').limit(400))]);
-  const draw=()=>{const q=inp.value.trim().toLowerCase();if(!q){res.innerHTML=`<div class="feat">${FEATURES.slice(0,8).map(f=>`<button data-go="${f[0]}"><span class="fi">${svg(f[1])}</span>${f[2]}</button>`).join('')}</div>`;bind();return;}
-    const F=FEATURES.filter(f=>f[2].toLowerCase().includes(q)),T=(tx||[]).filter(t=>((t.note||'')+' '+(t.sub_category||'')+' '+(t.category||'')).toLowerCase().includes(q)).slice(0,8),
+  const draw=()=>{const q=inp.value.trim().toLowerCase();if(!q){res.innerHTML=`<div class="feat">${featList().slice(0,8).map(f=>`<button data-go="${f[0]}"><span class="fi">${svg(f[1])}</span>${f[2]}</button>`).join('')}</div>`;bind();return;}
+    const F=featList().filter(f=>f[2].toLowerCase().includes(q)),T=(tx||[]).filter(t=>((t.note||'')+' '+(t.sub_category||'')+' '+(t.category||'')).toLowerCase().includes(q)).slice(0,8),
       G=(gl||[]).filter(g=>(g.title||'').toLowerCase().includes(q)),E=(ev||[]).filter(e=>(e.title||'').toLowerCase().includes(q)).slice(0,6);
     const sec=(t,h)=>h?`<div class="lbl" style="margin:14px 0 6px">${t}</div>${h}`:'';
     res.innerHTML=(sec('Fitur',F.map(f=>`<div class="item" data-go="${f[0]}" style="cursor:pointer">${icbox(f[1])}<div class="grow"><b>${f[2]}</b></div></div>`).join(''))+
@@ -1946,7 +2016,7 @@ function renderBeranda(){const h=S.home;if(!h||S.view!=='beranda'||!el('view'))r
   const sm=finSum(h.month),gT=h.goals.reduce((a,g)=>a+(g.target_amount||0),0),gS=h.goals.reduce((a,g)=>a+Math.min(g.saved_amount||0,g.target_amount||0),0);
   const gDone=h.goals.filter(g=>g.target_amount&&(g.saved_amount||0)>=g.target_amount).length,gAct=h.goals.length-gDone,gPct=gT?Math.round(gS/gT*100):0;
   const unread=chatUnread(),ciMine=h.ci.filter(c=>c.target_member_id===S.member.id).length;
-  const feats=FEATURES.slice(0,featAll?16:8);
+  const feats=featList().slice(0,featAll?16:8);
   const goals=h.goals.filter(g=>!(g.target_amount&&(g.saved_amount||0)>=g.target_amount)).sort((a,b)=>(a.target_date||'9999').localeCompare(b.target_date||'9999')).slice(0,3);
   const next=[].concat(
     h.ev.filter(e=>!e.done&&new Date(e.starts_at)>=sod(now)).map(e=>({t:e.title,d:new Date(e.starts_at),k:1}))).sort((a,b)=>a.d-b.d).slice(0,4);
@@ -1954,13 +2024,14 @@ function renderBeranda(){const h=S.home;if(!h||S.view!=='beranda'||!el('view'))r
   el('view').innerHTML=`
   <div class="hero-top">${appbarHTML()}
     <div class="hi">${greetWord()},</div><div class="nm">${esc(S.member.display_name||'')}</div>
-    <div class="dt">${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})} · ${hhmm(now)}</div>
-    <div class="glass">
+    <div class="dt">${now.idD({weekday:'long',day:'numeric',month:'long'})} · ${hhmm(now)}</div>
+    ${canFin()?`<div class="glass">
       <div><div class="gl">${svg('wallet')} Saldo</div><div class="gv">${hideBal?'••••':'Rp'+rpShort(total)}<button class="eyein" onclick="toggleBal()" aria-label="Sembunyikan saldo">${svg(hideBal?'eyeOff':'eye')}</button></div>
         <div class="gs">${h.wallets.length} dompet</div></div>
       <div onclick="go('goals')" style="cursor:pointer"><div class="gl">${svg('target')} Goals</div><div class="gv">${gPct}%<small>tercapai</small></div>
         <div class="mini2"><div><b>${gAct}</b><small>AKTIF</small><div class="slid"><i style="left:${h.goals.length?Math.max(4,gAct/h.goals.length*100):4}%"></i></div></div>
           <div><b>${gDone}</b><small>SELESAI</small><div class="slid"><i style="left:${h.goals.length?Math.max(4,gDone/h.goals.length*100):4}%"></i></div></div></div></div>
+`:childGlass(h)}
     </div></div>
 
   <div class="search" onclick="openSearch()">${svg('search')} Cari fitur, transaksi, goal, agenda…</div>
@@ -1969,11 +2040,11 @@ function renderBeranda(){const h=S.home;if(!h||S.view!=='beranda'||!el('view'))r
     <div class="feat">${feats.map(([k,ic,l])=>{const bd=k==='chat'&&unread?'•':k==='checkin'&&(ciMine||(isParent()&&h.ci.length))?(ciMine||h.ci.length):'';
       return `<button onclick="go('${k}')"><span class="fi">${svg(ic)}${bd?`<i class="bd">${bd}</i>`:''}</span>${l}</button>`;}).join('')}</div></div>
 
-  <div class="card"><div class="sh"><b>Hari Ini</b><span class="faint">${now.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</span></div>
+  <div class="card"><div class="sh"><b>Hari Ini</b><span class="faint">${now.idD({day:'numeric',month:'short'})}</span></div>
     ${h.alerts.length?h.alerts.slice(0,4).map((a,i)=>`<div class="trow ${a.cls}" onclick="go('${a.go}')"><div class="ti">${svg(a.ic)}</div><span>${esc(a.txt)}</span></div>`).join('')+(h.alerts.length>4?`<button class="btn sec sm" style="width:100%;margin-top:4px" onclick="openNotif()">+${h.alerts.length-4} lainnya</button>`:'')
       :`<div class="trow ok"><div class="ti">${svg('check')}</div><span>Semua beres hari ini. Selamat beristirahat!</span></div>`}</div>
 
-  <div class="card"><div class="sh"><span class="lbl">${svg('piggy')} Goal terdekat</span><button class="lk" onclick="go('goals')">${svg('chev')}</button></div>
+  ${canFin()?`<div class="card"><div class="sh"><span class="lbl">${svg('piggy')} Goal terdekat</span><button class="lk" onclick="go('goals')">${svg('chev')}</button></div>
     ${goals.length?goals.map(g=>{const p=g.target_amount?(g.saved_amount||0)/g.target_amount:0;
       return `<div class="grow2" onclick="go('goals')">${ring(p,56,'var(--acc)')}<div style="min-width:0"><b>${esc(g.title)}</b><div class="faint">kurang ${hideBal?'••••':'Rp'+rpShort(Math.max(0,(g.target_amount||0)-(g.saved_amount||0)))}${g.target_date?' · '+fdate(g.target_date):''}</div></div></div>`;}).join('')
       :`<div class="empty">Belum ada goal. <a href="#" onclick="go('goals');return false" style="color:var(--acc)">Buat target</a></div>`}</div>
@@ -1981,20 +2052,20 @@ function renderBeranda(){const h=S.home;if(!h||S.view!=='beranda'||!el('view'))r
   <div class="sh" style="margin:20px 2px 12px"><b style="font-size:20px">Board Keuangan</b></div>
   <div class="wealth" onclick="go('keuangan')"><div><small>Kekayaan keluarga</small><b>${hideBal?'Rp ••••••':rp(total+inv)}<button class="eyein" onclick="event.stopPropagation();toggleBal()" aria-label="Sembunyikan saldo">${svg(hideBal?'eyeOff':'eye')}</button></b><span style="font-size:12.5px;opacity:.7">Dompet + investasi</span></div>
     <div class="r"><small>Uang bebas</small><b>${hideBal?'••••':rp(total)}</b></div></div>
-  ${walletRail(h.wallets)}
+  ${walletRail(h.wallets)}`:''}
 
   <div class="card"><div class="lbl" style="margin-bottom:14px">${svg('calClock')} Agenda berikutnya</div>
     ${next.length?`<div class="tline">${next.map(x=>`<div class="tp"><b>${esc(x.t)}</b><small>${fdate(x.d)} · ${relDay(x.d)}${x.k?' · '+hhmm(x.d):''}</small></div>`).join('')}</div>`:'<div class="empty">Belum ada agenda</div>'}</div>
 
   <div class="bento">
-    <div class="bx tall t-lav" onclick="go('dompet')"><div class="bi">${svg('wallet')}</div><div class="bl">Dompet</div><div class="bv">${hideBal?'••••':'Rp'+rpShort(total)}</div><div class="bs">${h.wallets.length} dompet aktif</div><div class="bk">Lihat semua ${svg('upRight')}</div></div>
+    ${canFin()?`<div class="bx tall t-lav" onclick="go('dompet')"><div class="bi">${svg('wallet')}</div><div class="bl">Dompet</div><div class="bv">${hideBal?'••••':'Rp'+rpShort(total)}</div><div class="bs">${h.wallets.length} dompet aktif</div><div class="bk">Lihat semua ${svg('upRight')}</div></div>
     <div class="bx t-blu" onclick="go('aset')"><div class="bi">${svg('asset')}</div><div class="bl">Investasi</div><div class="bv">${hideBal?'••••':'Rp'+rpShort(inv)}</div><div class="bs">${invBuy?(inv>=invBuy?'▲ ':'▼ ')+Math.abs((inv-invBuy)/invBuy*100).toFixed(2).replace('.',',')+'% sejak beli':h.assets.length+' aset'}</div></div>
-    <div class="bx t-grn" onclick="go('keuangan')"><div class="bi">${svg('arrowOut')}</div><div class="bl">Keluar bln ini</div><div class="bv" style="color:var(--bxc)">${hideBal?'••••':'Rp'+rpShort(sm.o)}</div><div class="bs">masuk ${hideBal?'••••':'Rp'+rpShort(sm.i)}</div></div>
+    <div class="bx t-grn" onclick="go('keuangan')"><div class="bi">${svg('arrowOut')}</div><div class="bl">Keluar bln ini</div><div class="bv" style="color:var(--bxc)">${hideBal?'••••':'Rp'+rpShort(sm.o)}</div><div class="bs">masuk ${hideBal?'••••':'Rp'+rpShort(sm.i)}</div></div>`:''}
     <div class="bx wide t-amb" onclick="go('kalender')"><div class="bi">${svg('calendar')}</div><div><div class="bl">Agenda 7 hari</div><div style="font-size:17px;font-weight:700;margin-top:2px">${ev7} agenda dalam 7 hari</div></div><span class="arr">${svg('upRight',{size:20})}</span></div>
   </div>
 
-  <div class="card"><div class="sh"><b style="font-size:19px">Transaksi Terbaru</b><button class="lk" onclick="finTab='transaksi';go('keuangan')">Lihat semua ${svg('chev')}</button></div>
-    ${h.tx.map(txRow).join('')||'<div class="empty">Belum ada transaksi</div>'}</div>`;
+  ${canFin()?`<div class="card"><div class="sh"><b style="font-size:19px">Transaksi Terbaru</b><button class="lk" onclick="finTab='transaksi';go('keuangan')">Lihat semua ${svg('chev')}</button></div>
+    ${h.tx.slice(0,5).map(txRow).join('')||'<div class="empty">Belum ada transaksi</div>'}</div>`:''}`;
   bindRails();
 }
 window.renderBeranda=renderBeranda;
@@ -2009,9 +2080,9 @@ async function viewKeuangan(){
   const r=await Promise.all([db.list('wallets'),
     db.list('transactions').gte('occurred_at',isoDate(new Date(y,m-5,1))).lt('occurred_at',isoDate(new Date(y,m+1,1))).order('occurred_at',{ascending:false}).order('created_at',{ascending:false}).limit(3000),
     db.list('assets'),db.list('wallet_transfers').order('occurred_at',{ascending:false}).limit(30),
-    db.list('calendar_events').gte('starts_at',d0.toISOString()).lte('starts_at',new Date(d0.getTime()+31*864e5).toISOString()).order('starts_at'),db.list('goals')].map(pq));
-  const d=r.map(x=>(x&&x.data)||[]);
-  await remLoad();S.fin={wallets:sortW(d[0]),all:d[1],assets:d[2],transfers:d[3],ev:d[4],goals:d[5]};renderFin();
+    db.list('calendar_events').gte('starts_at',d0.toISOString()).lte('starts_at',new Date(d0.getTime()+31*864e5).toISOString()).order('starts_at'),db.list('goals')].map(pq).concat([remLoad()]));
+  const d=r.slice(0,6).map(x=>(x&&x.data)||[]);
+  S.fin={wallets:sortW(d[0]),all:d[1],assets:d[2],transfers:d[3],ev:d[4],goals:d[5]};renderFin();
 }
 const FIN_TITLES={transaksi:'Transaksi',laporan:'Laporan & Analitik'};
 window.finNav=d=>{finMonth.setMonth(finMonth.getMonth()+d);viewKeuangan();};
@@ -2202,9 +2273,9 @@ async function viewKalender(){
   const cst=calSync.get(),right=`<button class="tb-btn" onclick="${cst.enabled?'calSyncMenu()':'calSyncSetup()'}" aria-label="Google Calendar" style="${cst.enabled?'color:var(--green)':''}">${svg('calClock')}</button>`;
   shell('Kalender','<div class="empty">Memuat…</div>',{fab:true,sub:'Agenda keluarga',right});
   const y=calMonth.getFullYear(),m=calMonth.getMonth(),start=new Date(y,m,1),end=new Date(y,m+1,1);
-  const [{data=[]},dev]=await Promise.all([pq(db.list('calendar_events').gte('starts_at',start.toISOString()).lt('starts_at',end.toISOString()).order('starts_at')),deviceEvents(start,end)]);
+  const [{data=[]},dev]=await Promise.all([pq(db.list('calendar_events').gte('starts_at',start.toISOString()).lt('starts_at',end.toISOString()).order('starts_at')),deviceEvents(start,end),remLoad()]);
   S.cal={ev:data||[],dev:dev||[],y,m};if(calSel.getMonth()!==m||calSel.getFullYear()!==y){const t=new Date();calSel=(t.getMonth()===m&&t.getFullYear()===y)?sod(t):new Date(y,m,1);}
-  await remLoad();renderKalender();syncCalendar(true);
+  renderKalender();syncCalendar(true);
 }
 function renderKalender(){const C=S.cal;if(!C||!el('view'))return;const {y,m}=C;
   const byDay={};C.ev.forEach(e=>{const d=new Date(e.starts_at).getDate();(byDay[d]=byDay[d]||[]).push(e);});
@@ -2228,7 +2299,7 @@ function renderKalender(){const C=S.cal;if(!C||!el('view'))return;const {y,m}=C;
       <div class="cal-grid">${cells}</div>
       ${isT?'':`<div style="text-align:center;margin-top:8px"><button class="btn sm sec" onclick="calToday()">Kembali ke hari ini</button></div>`}</div>
     ${remDayHTML(calSel)}
-    <div class="dayprog"><div class="between"><b class="row" style="gap:8px">${svg('check',{size:18})} Agenda ${isT?'hari ini':relDay(calSel)}</b><span class="faint">${calSel.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</span></div>
+    <div class="dayprog"><div class="between"><b class="row" style="gap:8px">${svg('check',{size:18})} Agenda ${isT?'hari ini':relDay(calSel)}</b><span class="faint">${calSel.idD({weekday:'long',day:'numeric',month:'long'})}</span></div>
       <div class="between" style="margin-top:12px"><span class="muted">Selesai ${done}/${dayEv.length}</span><b>${pct}%</b></div><div class="pb"><div style="width:${pct}%"></div></div></div>
     ${dayEv.length||dayDev.length?`<div class="hours">${tl}</div>`:`<div class="card"><div class="empty">Belum ada agenda. Tekan <b>+</b> untuk menambah.</div></div>`}
     ${calSync.get().enabled?'':`<div class="card" style="margin-top:16px"><div class="between"><div class="row">${calBadge(new Date())}<div><b>Google Calendar</b><div class="faint">Tampilkan agenda di widget HP</div></div></div><button class="btn sm" onclick="calSyncSetup()">Hubungkan</button></div></div>`}`;
@@ -2379,7 +2450,7 @@ function renderPin(){const slot=el('pin-slot');if(!slot)return;const p=S.chatMsg
   if(!p){slot.innerHTML='';return;}const w=S.members.find(x=>x.id===p.member_id);
   slot.innerHTML=`<div class="pinbar" onclick="jumpMsg('${p.id}')">${svg('pinm')}<span>${esc(w?w.display_name:'')}: <b>${esc(p.body)}</b></span>${isParent()?`<button class="xbtn" style="width:30px;height:30px" onclick="event.stopPropagation();pinMsg('${p.id}',false)" aria-label="Lepas sematan">${svg('x',{size:14})}</button>`:''}</div>`;}
 window.jumpMsg=id=>{const n=document.querySelector('[data-mid="'+id+'"]');if(n){n.scrollIntoView({block:'center',behavior:'smooth'});n.querySelector('.msg').style.outline='2px solid var(--acc)';setTimeout(()=>{const q=n.querySelector('.msg');if(q)q.style.outline='';},1600);}};
-const dayLabel=d=>{const n=Math.round((sod(new Date())-sod(d))/864e5);return n===0?'Hari ini':n===1?'Kemarin':new Date(d).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});};
+const dayLabel=d=>{const n=Math.round((sod(new Date())-sod(d))/864e5);return n===0?'Hari ini':n===1?'Kemarin':new Date(d).idD({weekday:'long',day:'numeric',month:'long'});};
 function appendMsg(m){const box=el('msgs');if(!box||document.querySelector('[data-mid="'+m.id+'"]'))return;
   const mine=m.member_id===S.member.id,who=S.members.find(x=>x.id===m.member_id),dk=isoDate(new Date(m.created_at));
   if(box.dataset.last!==dk){box.dataset.last=dk;const s=document.createElement('div');s.className='dsep';s.textContent=dayLabel(m.created_at);box.appendChild(s);}
@@ -2440,11 +2511,11 @@ window.delJournal=id=>sheet('Hapus catatan?',`<button class="btn danger" id="jd"
 /* ---------- Lainnya ---------- */
 function viewLainnya(){const T=(k,ic,lb,sub)=>`<button onclick="go('${k}')"><span class="fi">${svg(ic)}</span><span><b style="display:block;color:var(--text);font-weight:600">${lb}</b><span style="font-size:11px">${sub}</span></span></button>`;
   shell('Lainnya',`<div class="card fx"><div class="sh"><b>Rumah tangga</b></div><div class="feat">
-    ${T('goals','piggy','Goals','Tabungan')}${isParent()?`<button onclick="sendNotif()"><span class="fi">${svg('megaphone')}</span><span><b style="display:block;color:var(--text);font-weight:600">Kirim</b><span style="font-size:11px">Pemberitahuan</span></span></button>`:T('pengaturan','settings','Pengaturan','Akun')}${T('aset','asset','Aset','Investasi')}${T('berkas','folder','Berkas','Brankas Drive')}
-    ${T('dompet','nfc','Dompet','Kartu & transfer')}${T('jurnal','book','Jurnal','Momen keluarga')}${T('tagihan','receipt','Tagihan','PLN, STNK, servis')}${T('chat','chat','Chat','Keluarga')}</div></div>
+    ${canFin()?T('goals','piggy','Goals','Tabungan'):T('kalender','calendar','Kalender','Agenda')}${isParent()?`<button onclick="sendNotif()"><span class="fi">${svg('megaphone')}</span><span><b style="display:block;color:var(--text);font-weight:600">Kirim</b><span style="font-size:11px">Pemberitahuan</span></span></button>`:T('pengaturan','settings','Pengaturan','Akun')}${canFin()?T('aset','asset','Aset','Investasi'):T('checkin','camera','Check-in','Foto')}${T('berkas','folder','Berkas','Brankas Drive')}
+    ${canFin()?T('dompet','nfc','Dompet','Kartu & transfer'):T('kontrol','shield','Waktu layar','Aturanku')}${T('jurnal','book','Jurnal','Momen keluarga')}${canFin()?T('tagihan','receipt','Tagihan','PLN, STNK, servis'):T('roda','wheel','Roda Putar','Undian')}${T('chat','chat','Chat','Keluarga')}</div></div>
   <div class="card fx"><div class="sh"><b>Keamanan keluarga</b></div><div class="feat">
     ${T('checkin','camera','Check-in','Foto kamera')}${T('kontrol','shield','Kontrol','Waktu layar')}${T('darurat','siren','Darurat','SOS')}${T('anggota','users','Anggota','Profil')}</div></div>
-  <div class="card fx"><div class="sh"><b>Seru bareng keluarga</b></div><div class="feat">${T('roda','wheel','Roda Putar','Undian')}${T('goals','piggy','Tabungan','Goals')}${T('jurnal','book','Jurnal','Momen')}${T('chat','chat','Chat','Ngobrol')}</div></div>
+  <div class="card fx"><div class="sh"><b>Seru bareng keluarga</b></div><div class="feat">${T('roda','wheel','Roda Putar','Undian')}${canFin()?T('goals','piggy','Tabungan','Goals'):T('darurat','siren','Darurat','SOS')}${T('jurnal','book','Jurnal','Momen')}${T('chat','chat','Chat','Ngobrol')}</div></div>
   <div class="card" style="padding:4px 16px">${mi('pengaturan','settings','Pengaturan & anggota')}
     <div class="item" style="cursor:pointer" onclick="toggleTheme()">${icbox(themeIcon())}<div class="grow"><b>Tema ${resolvedTheme()==='light'?'terang':'gelap'}</b><span class="faint">Ketuk untuk ganti ke ${resolvedTheme()==='light'?'gelap':'terang'}</span></div></div></div>`);}
 
@@ -2467,7 +2538,7 @@ Object.assign(ICONS,{
   unlock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2"/>',
 });
 const PCtl=()=>{try{if(!isNative)return null;if(!window._pctl)window._pctl=(window.Capacitor&&Capacitor.registerPlugin)?Capacitor.registerPlugin('ParentalControl'):P.ParentalControl;return window._pctl||null;}catch(e){return null;}};
-const APP_VERSION='0.17';
+const APP_VERSION='0.20';
 const todayKey=()=>isoDate(new Date());
 const fmtMin=m=>{m=Math.max(0,Math.round(m||0));return m>=60?Math.floor(m/60)+' j'+(m%60?' '+m%60+' mnt':''):m+' mnt';};
 const agoTxt=t=>{if(!t)return 'belum pernah';const s=(Date.now()-new Date(t).getTime())/1000;return s<90?'baru saja':s<3600?Math.round(s/60)+' mnt lalu':s<86400?Math.round(s/3600)+' jam lalu':Math.round(s/86400)+' hari lalu';};
@@ -2494,8 +2565,9 @@ async function guardResume(){const pc=PCtl();if(!pc)return;
   try{S.guard=await pc.status();if(S.view==='kontrol'&&S.member.role==='child')viewKontrol();}catch(e){}}
 if(isNative&&P.App){try{P.App.addListener('appStateChange',s=>{if(s.isActive&&S.member)guardResume();});}catch(e){}}
 
-const BLOCK_ICON={locked:'lock',blocked:'ban',downtime:'moon2',school:'school',daily:'hourglass',applimit:'hourglass'};
+const BLOCK_ICON={protect:'shield',locked:'lock',blocked:'ban',downtime:'moon2',school:'school',daily:'hourglass',applimit:'hourglass'};
 function showBlock(b){document.querySelectorAll('.blockscr').forEach(x=>x.remove());
+  if(b&&b.code==='protect')return showProtectBlock(b);
   const d=document.createElement('div');d.className='blockscr';
   d.innerHTML=`<div class="bk-in"><div class="bk-ic">${svg(BLOCK_ICON[b.code]||'lock',{size:40})}</div>
     <h2>${esc(b.title||'Dibatasi')}</h2>${b.label&&b.code!=='locked'?`<div class="bk-app">${esc(b.label)}</div>`:''}<p>${esc(b.message||'')}</p>
@@ -2506,6 +2578,29 @@ function showBlock(b){document.querySelectorAll('.blockscr').forEach(x=>x.remove
   document.body.appendChild(d);
   const a=$('#bk-ask',d);if(a)a.onclick=()=>{d.remove();askTime(b.label?('Untuk '+b.label):'');};
   $('#bk-sos',d).onclick=()=>{d.remove();go('darurat');};$('#bk-x',d).onclick=()=>d.remove();}
+/* ---------- v0.19 Perlindungan uninstall: layar "Perlu izin orang tua" di HP anak ---------- */
+const UNLOCK_PREFIX='HSU1:';
+function showProtectBlock(b){const d=document.createElement('div');d.className='blockscr';
+  d.innerHTML=`<div class="bk-in"><div class="bk-ic">${svg('shield',{size:40})}</div>
+    <h2>${esc(b.title||'Perlu izin orang tua')}</h2><p>${esc(b.message||'')}</p>
+    <div class="bk-code"><input id="bk-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Kode orang tua"></div>
+    <div class="bk-msg" id="bk-msg"></div>
+    <button class="btn" id="bk-ok">${svg('unlock',{size:18})} Buka dengan kode</button>
+    <button class="btn sec" id="bk-qr" style="margin-top:10px">${svg('scan',{size:18})} Scan QR orang tua</button>
+    <button class="btn sec" id="bk-ask2" style="margin-top:10px">${svg('send',{size:18})} Minta izin orang tua</button>
+    <button class="btn ghost" id="bk-x" style="margin-top:6px;color:#fff">Tutup</button>
+    <div class="bk-note">${svg('shield',{size:14})}<span>Orang tua membuka <b>Kontrol → Perlindungan aplikasi → Kode orang tua</b></span></div></div>`;
+  document.body.appendChild(d);const msg=$('#bk-msg',d),inp=$('#bk-code',d);
+  const tryCode=async code=>{const pc=PCtl();if(!pc){msg.textContent='Hanya di aplikasi Android';return;}
+    code=String(code||'').trim();if(!code){inp.focus();return;}
+    try{const r=await pc.unlockProtect({code});
+      if(r&&r.ok){d.remove();buzz(40);toast('Dibuka 15 menit ✓ Pengaturan Home-space bisa diubah sekarang');return;}
+      msg.textContent=r&&r.reason==='nokey'?'HP belum tersinkron. Sambungkan internet lalu coba lagi.':r&&r.reason==='locked'?'Terlalu banyak percobaan salah. Coba lagi '+(r.lockedUntil?'pukul '+new Date(r.lockedUntil).idT({hour:'2-digit',minute:'2-digit'}):'nanti')+'.':'Kode salah atau sudah kedaluwarsa.';
+      inp.value='';buzz([30,40,30]);}catch(e){msg.textContent='Gagal memeriksa kode';}};
+  $('#bk-ok',d).onclick=()=>tryCode(inp.value);inp.onkeydown=e=>{if(e.key==='Enter')tryCode(inp.value);};
+  $('#bk-qr',d).onclick=()=>openScanner(c=>tryCode(c),{title:'Scan QR orang tua',msg:'Arahkan kamera ke QR "Kode orang tua" di HP orang tua',input:'bk-code'});
+  $('#bk-ask2',d).onclick=async()=>{try{const {error}=await db.add('chat_messages',{body:'🔐 '+nick(S.member)+' minta izin orang tua untuk mengubah pengaturan Home-space di HP-nya. Buka Kontrol → Perlindungan aplikasi untuk memberi kode / izin 15 menit.',member_id:S.member.id,is_alert:false});if(error)throw error;toast('Permintaan terkirim ke orang tua ✓');}catch(e){err(e);}};
+  $('#bk-x',d).onclick=()=>d.remove();}
 window.askTime=(why)=>sheet('Minta waktu tambahan',`<div class="field"><label>Berapa lama?</label>${seg('min',[['15','15 mnt'],['30','30 mnt'],['60','1 jam']],'30')}</div>
   <div class="field"><label>Alasan</label><input id="at-r" placeholder="Mengerjakan tugas sekolah…" value="${esc(why||'')}"></div>
   <button class="btn" id="at-s">${svg('send',{size:17})} Kirim ke orang tua</button>`,
@@ -2544,7 +2639,7 @@ window.kPick=id=>{kChild=id;lsSet('hs-kchild',id);viewKontrol();};
 window.kSetTab=t=>{kTab=t;renderKontrol();try{window.scrollTo(0,0);}catch(e){}};
 
 function devCard(dv,st){const p=dv.perms||{},on=dv.last_seen&&(Date.now()-new Date(dv.last_seen))<5*60000,left=kLeft(st);
-  const warn=[!p.accessibility&&'penegakan aturan (Aksesibilitas) mati',!p.usage&&'izin akses penggunaan belum diberikan'].filter(Boolean);
+  const warn=[!p.accessibility&&'penegakan aturan (Aksesibilitas) mati',!p.usage&&'izin akses penggunaan belum diberikan',st.uninstall_protect!==false&&p.admin===false&&'perlindungan uninstall (Admin perangkat) belum aktif'].filter(Boolean);
   const stale=!dv.last_seen||(Date.now()-new Date(dv.last_seen))>60*60000;
   return `<div class="card kdev"><div class="row" style="gap:16px;align-items:center">
       <div class="kphone">${svg('phone2',{size:30})}</div>
@@ -2560,6 +2655,7 @@ function kWaktu(st,child){const K=S.k,tot=kToday(),apps=kTodayApps(),top=apps.sl
       <div class="ktop">${top.map(a=>`<div class="kbar"><div style="height:${Math.max(18,Math.round(a.min/mx*100))}%">${appIcon(K.icons,a.pkg,a.label,40)}</div></div>`).join('')||'<span class="faint">Belum ada data</span>'}</div></div>
     ${K.devs.length?K.devs.map(d=>devCard(d,st)).join(''):`<div class="card"><div class="lbl" style="margin-bottom:10px">${svg('phone2')} Belum ada HP terhubung</div>
       <div class="faint" style="line-height:1.6">Pasang APK Home-space di HP ${esc(child?child.display_name:'anak')}, masuk dengan akunnya, lalu buka <b>Kontrol</b> dan aktifkan izin yang diminta. HP akan muncul di sini otomatis.</div></div>`}
+    ${K.devs.length?kProtectCard(st):''}
     ${pend.length?`<div class="card"><div class="lbl" style="margin-bottom:10px">${svg('timer')} Permintaan waktu tambahan</div>${pend.map(r=>`<div class="kreq"><div class="grow"><b>+${fmtMin(r.minutes)}</b><span class="faint">${esc(r.reason||'Tanpa alasan')} · ${agoTxt(r.created_at)}</span></div>
       <button class="btn sm" onclick="kReq('${r.id}',true,${r.minutes})">Setujui</button><button class="btn sm sec" onclick="kReq('${r.id}',false)">Tolak</button></div>`).join('')}</div>`:''}
     <div class="klist">
@@ -2608,7 +2704,50 @@ function kLokasi(child){const K=S.k,dv=K.devs.find(d=>d.last_lat)||null,pg=K.pin
     ${K.places.length?K.places.map(p=>`<div class="kli card" style="margin-bottom:10px"><span class="kic">${svg('pin')}</span><div class="grow"><b>${esc(p.name)}</b><span>Radius ${p.radius_m} m</span></div>
       <button class="xbtn" onclick="kDelPlace('${p.id}')" aria-label="Hapus tempat">${svg('trash',{size:16})}</button></div>`).join(''):'<div class="card"><div class="empty">Belum ada tempat</div></div>'}
     <div class="sh" style="margin:18px 2px 10px"><b>Tiba & pergi</b></div>
-    <div class="card" style="padding:6px 16px">${K.pev.map(e=>`<div class="item">${icbox(e.kind==='arrive'?'pin':'upRight',e.kind==='arrive'?'green':'amber')}<div class="grow"><b>${e.kind==='arrive'?'Tiba di':'Pergi dari'} ${esc(pn(e.place_id))}</b><span class="faint">${new Date(e.created_at).toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div></div>`).join('')||'<div class="empty">Belum ada catatan</div>'}</div>`;}
+    <div class="card" style="padding:6px 16px">${K.pev.map(e=>`<div class="item">${icbox(e.kind==='arrive'?'pin':'upRight',e.kind==='arrive'?'green':'amber')}<div class="grow"><b>${e.kind==='arrive'?'Tiba di':'Pergi dari'} ${esc(pn(e.place_id))}</b><span class="faint">${new Date(e.created_at).idS({weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div></div>`).join('')||'<div class="empty">Belum ada catatan</div>'}</div>`;}
+
+/* ---------- v0.19 Perlindungan aplikasi (uninstall) ---------- */
+function kProtectCard(st){const K=S.k,on=st.uninstall_protect!==false;
+  const dv=K.devs[0],p=(dv&&dv.perms)||{},adm=p.admin===true,acc=p.accessibility===true;
+  const state=!on?'Mati — Home-space bisa dihapus tanpa izin':adm&&acc?'Aktif — perlu kode orang tua untuk menghapus':adm||acc?'Sebagian aktif':'Belum aktif di HP anak';
+  return `<div class="card kprot"><div class="between" style="gap:12px"><div class="row" style="gap:12px;align-items:center;min-width:0"><span class="kic" style="${on&&adm&&acc?'background:rgba(47,138,87,.14);color:var(--green)':''}">${svg('shield')}</span>
+      <div style="min-width:0"><b style="display:block">Perlindungan aplikasi</b><span class="faint">${state}</span></div></div>
+      <button class="tgl ${on?'on':''}" onclick="kToggle('uninstall_protect',${!on})" aria-label="Perlindungan uninstall"></button></div>
+    ${on?`<div class="kpchk"><span class="${adm?'pos':'neg'}">${svg(adm?'check':'x',{size:14})} Admin perangkat</span><span class="${acc?'pos':'neg'}">${svg(acc?'check':'x',{size:14})} Penjaga Pengaturan</span></div>
+    <div class="grid2" style="margin-top:12px"><button class="btn" onclick="kUnlockCode()">${svg('qr',{size:18})} Kode orang tua</button><button class="btn sec" onclick="kAllow15()">${svg('unlock',{size:18})} Izinkan 15 mnt</button></div>
+    <button class="kplink" onclick="kPinSheet()">${svg('key',{size:15})} PIN tetap & ganti kunci</button>`:''}</div>`;}
+window.kAllow15=async()=>{const dv=S.k&&S.k.devs[0];if(!dv)return;try{const {error}=await db.add('device_commands',{device_id:dv.id,kind:'unprotect',created_by:S.member.id});if(error)throw error;toast('HP anak bisa diubah/dihapus selama 15 menit (setelah tersinkron ±1 menit)');}catch(e){err(e);}};
+/* Kode 6 digit yang berganti tiap 30 detik (TOTP · HMAC-SHA1) — dihitung di HP orang tua, diperiksa offline di HP anak */
+const hexBytes=h=>new Uint8Array((h.match(/../g)||[]).map(x=>parseInt(x,16)));
+async function totpCode(keyHex,step){const msg=new Uint8Array(8);let v=step;for(let i=7;i>=0;i--){msg[i]=v%256;v=Math.floor(v/256);}
+  const k=await crypto.subtle.importKey('raw',hexBytes(keyHex),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+  const h=new Uint8Array(await crypto.subtle.sign('HMAC',k,msg)),o=h[h.length-1]&15;
+  const bin=((h[o]&127)<<24)|(h[o+1]<<16)|(h[o+2]<<8)|h[o+3];return String(bin%1000000).padStart(6,'0');}
+window.totpCode=totpCode;
+window.kUnlockCode=async()=>{let info;try{const {data,error}=await sb.rpc('unlock_info',{hh:S.household.id});if(error)throw error;info=data;}catch(e){return err(e);}
+  if(!info||!info.key)return toast('Kunci belum tersedia');
+  const o=document.createElement('div');o.className='qr-zoom';
+  o.innerHTML=`<div class="qr-zin"><b style="font-size:20px">🔐 Kode orang tua</b><div class="faint" style="margin:4px 0 12px">Tunjukkan QR ini ke HP anak, atau sebutkan kodenya. Berlaku ±2 menit, berganti tiap 30 detik.</div>
+    <div class="qr-big" id="uc-qr"></div><div class="uc-code" id="uc-code">······</div><div class="uc-bar"><i id="uc-bar"></i></div>
+    <div class="faint" style="margin-top:10px;font-size:12.5px">${info.has_pin?'PIN tetap juga bisa dipakai.':'Bisa juga memakai PIN tetap (atur di "PIN tetap & ganti kunci").'}</div>
+    <button class="btn sec" id="uc-x" style="margin-top:14px">Tutup</button></div>`;
+  document.body.appendChild(o);let last=-1,alive=true;
+  const close=()=>{alive=false;o.remove();};o.querySelector('#uc-x').onclick=close;o.onclick=e=>{if(e.target===o)close();};
+  const tick=async()=>{if(!alive||!document.body.contains(o))return;const t=Date.now()/1000,step=Math.floor(t/30),left=30-(t%30);
+    o.querySelector('#uc-bar').style.width=(left/30*100)+'%';
+    if(step!==last){last=step;try{const c=await totpCode(info.key,step);o.querySelector('#uc-code').textContent=c.slice(0,3)+' '+c.slice(3);o.querySelector('#uc-qr').innerHTML=await qrSVG(UNLOCK_PREFIX+c);}catch(e){o.querySelector('#uc-code').textContent='Gagal';}}
+    setTimeout(tick,500);};tick();};
+window.kPinSheet=async()=>{let info={};try{const {data}=await sb.rpc('unlock_info',{hh:S.household.id});info=data||{};}catch(e){}
+  sheet('PIN tetap orang tua',`<p class="faint" style="line-height:1.55;margin-top:0">PIN tetap berguna saat HP orang tua tidak di dekat anak. Kode 6 digit yang berganti lebih aman — jangan bagikan PIN ke anak.</p>
+    <div class="field"><label>PIN baru (4–8 angka)</label><input id="up-p" type="password" inputmode="numeric" maxlength="8" placeholder="${info.has_pin?'PIN sudah diatur — isi untuk mengganti':'Belum ada PIN'}"></div>
+    <button class="btn" id="up-s">${svg('key',{size:17})} Simpan PIN</button>
+    ${info.has_pin?`<button class="btn sec" id="up-d" style="margin-top:10px">Hapus PIN tetap</button>`:''}
+    <button class="btn danger" id="up-r" style="margin-top:10px">${svg('refresh',{size:17})} Ganti kunci (kode/QR lama tak berlaku)</button>
+    <div class="faint" style="margin-top:10px;font-size:12.5px">HP anak menerima kunci baru saat tersinkron berikutnya (perlu internet).</div>`,
+  bg=>{$('#up-s',bg).onclick=async()=>{const pin=$('#up-p',bg).value.trim();if(!/^\d{4,8}$/.test(pin))return toast('PIN harus 4–8 angka');
+      try{const {error}=await sb.rpc('set_unlock_pin',{hh:S.household.id,pin});if(error)throw error;bg.remove();toast('PIN tersimpan ✓');}catch(e){err(e);}};
+    const d=$('#up-d',bg);if(d)d.onclick=async()=>{try{const {error}=await sb.rpc('set_unlock_pin',{hh:S.household.id,pin:''});if(error)throw error;bg.remove();toast('PIN dihapus');}catch(e){err(e);}};
+    const r=$('#up-r',bg);r.onclick=async()=>{if(!r.dataset.ok){r.dataset.ok=1;r.textContent='Yakin? Ketuk sekali lagi';return;}try{const {error}=await sb.rpc('reset_unlock',{hh:S.household.id});if(error)throw error;bg.remove();toast('Kunci diganti ✓');}catch(e){err(e);}};});};
 
 /* ---------- Aksi orang tua ---------- */
 async function kSave(patch){const st=kSettings();const row=Object.assign({},st,patch,{member_id:S.k.mid,household_id:S.household.id,updated_at:new Date().toISOString()});
@@ -2673,7 +2812,7 @@ async function viewAktivitas(keep){
   const apps=Object.values(am).sort((a,b)=>b.min-a.min),rm={};K.rules.forEach(r=>rm[r.pkg]=r);
   const H=190,top=Math.ceil(mx/60)*60;
   el('view').innerHTML=`<div class="card"><div class="between"><button class="xbtn" ${idx?'':'disabled style="opacity:.3"'} onclick="akGo(-1)">${svg('back')}</button>
-      <div style="text-align:center"><div class="kbig" style="font-size:40px">${fmtMin(sel.min)}</div><div class="muted">${idx===6?'Hari ini':new Date(akDay).toLocaleDateString('id-ID',{weekday:'long'})}, ${new Date(akDay).toLocaleDateString('id-ID',{day:'numeric',month:'long'})}</div></div>
+      <div style="text-align:center"><div class="kbig" style="font-size:40px">${fmtMin(sel.min)}</div><div class="muted">${idx===6?'Hari ini':new Date(akDay).idD({weekday:'long'})}, ${new Date(akDay).idD({day:'numeric',month:'long'})}</div></div>
       <button class="xbtn" ${idx<6?'':'disabled'} onclick="akGo(1)" style="transform:scaleX(-1);${idx<6?'':'opacity:.3'}">${svg('back')}</button></div>
     <div class="akchart" style="height:${H}px">${[1,.5].map(f=>`<div class="akg" style="bottom:${f*100}%"><span>${fmtMin(top*f)}</span></div>`).join('')}
       ${avg?`<div class="akavg" style="bottom:${avg/top*100}%"><span>Rata²</span></div>`:''}
@@ -2698,7 +2837,8 @@ async function viewKontrolAnak(){
       ${step(st&&st.usageAccess,'Akses penggunaan','Untuk menghitung waktu layar',"PCtl().openUsageAccess()",'Buka')}
       ${step(st&&st.accessibility,'Penegakan aturan','Aksesibilitas → Home-space → Aktifkan',"PCtl().openAccessibility()",'Buka')}
       ${step(st&&st.bgLocation&&st.location,'Lokasi sepanjang waktu','Untuk notifikasi tiba/pergi',"kidLoc()",'Izinkan')}
-      ${step(st&&st.notifications,'Notifikasi','Status & pengingat',"kidNotif()",'Izinkan')}</div>
+      ${step(st&&st.notifications,'Notifikasi','Status & pengingat',"kidNotif()",'Izinkan')}
+      ${step(st&&st.admin,'Perlindungan uninstall','Admin perangkat → Aktifkan (diminta orang tua)',"kidAdmin()",'Aktifkan')}</div>
       <div class="faint" style="margin:-4px 4px 16px">Terhubung: ${st&&st.paired?'ya':'belum'} · Sinkron terakhir ${st&&st.lastSync?agoTxt(st.lastSync):'belum'}</div>`
       :`<div class="card"><div class="empty">Pasang APK Home-space di HP Android ini untuk mengaktifkan kontrol.</div></div>`}
     <div class="card khero" style="cursor:default"><div><div class="kbig">${use&&use.days&&use.days[0]?fmtMin(use.days[0].total_min):'–'}</div><div class="muted">${use?esc(use.status||'Waktu layar hari ini'):'Waktu layar hari ini'}</div></div></div>
@@ -2713,6 +2853,7 @@ async function viewKontrolAnak(){
 }
 window.kidLoc=async()=>{try{if(P.Geolocation)await P.Geolocation.requestPermissions();}catch(e){}
   toast('Pilih "Izinkan sepanjang waktu" di pengaturan Lokasi');setTimeout(()=>{const pc=PCtl();if(pc)pc.openAppSettings();},900);};
+window.kidAdmin=async()=>{const pc=PCtl();if(!pc)return;try{await pc.requestAdmin();}catch(e){err(e);}};
 window.kidNotif=async()=>{try{if(P.LocalNotifications)await P.LocalNotifications.requestPermissions();}catch(e){}guardResume();};
 
 /* ---------- Notifikasi realtime kontrol ---------- */
@@ -2725,8 +2866,8 @@ function guardRealtime(ch){
       if(S.view==='kontrol')viewKontrol();})
     .on('postgres_changes',{event:'*',schema:'public',table:'control_settings',filter:'household_id=eq.'+S.household.id},p=>{const r=p.new;if(r&&r.member_id===S.member.id){const pc=PCtl();if(pc)pc.syncNow();}})
     .on('postgres_changes',{event:'UPDATE',schema:'public',table:'devices',filter:'household_id=eq.'+S.household.id},p=>{const d=p.new;if(!d||!isParent())return;
-      S._acc=S._acc||{};const prev=S._acc[d.id],now=!!(d.perms&&d.perms.accessibility);S._acc[d.id]=now;
-      if(prev===true&&now===false){const m=S.members.find(x=>x.id===d.member_id);notify('⚠️ Kontrol dimatikan',(m?m.display_name:'Anak')+' mematikan penegakan aturan di '+(d.name||d.model||'HP'));}});
+      // v0.19: kabar "kontrol dimatikan" kini dikirim server sebagai notifikasi push ke orang tua; di sini cukup segarkan tampilan
+      if(S.view==='kontrol'&&S.k&&S.k.devs.some(x=>x.id===d.id)){const i=S.k.devs.findIndex(x=>x.id===d.id);S.k.devs[i]=Object.assign(S.k.devs[i],d);renderKontrol();}});
 }
 
 
@@ -2747,11 +2888,17 @@ PALETTES.kasih={n:'Kasih & Setia',a:'#1d3f86',b:'#081433',l:['#1f5fd1','#163f99'
 
 /* ---------- Media privat (bucket "media") → URL bertanda tangan ---------- */
 const MEDIA_PUB='/storage/v1/object/public/media/';
-S.signed=S.signed||{};
+S.signed=S.signed||{};S.signedV={};
+(function(){try{const c=JSON.parse(localStorage.getItem('hs-signed')||'{}'),lim=Date.now()-5*864e5;for(const p in c){const [u,t,v]=c[p];if(t>lim){S.signed[p]=u;S.signedV[p]=v||'';}}}catch(e){}})();
+function signedSave(){try{const o={},t=Date.now();for(const p in S.signed)if(S._signedT&&S._signedT[p])o[p]=[S.signed[p],S._signedT[p],S.signedV[p]||''];
+  const prev=JSON.parse(localStorage.getItem('hs-signed')||'{}');for(const p in prev)if(!o[p]&&S.signed[p]===prev[p][0])o[p]=prev[p];localStorage.setItem('hs-signed',JSON.stringify(o));}catch(e){}}
 function mediaPath(v){if(!v)return null;const s=String(v).split('?')[0];if(s.startsWith('media:'))return s.slice(6);const i=s.indexOf(MEDIA_PUB);return i>=0?decodeURIComponent(s.slice(i+MEDIA_PUB.length)):null;}
 function mediaSrc(v){if(!v)return '';const p=mediaPath(v);return p?(S.signed[p]||''):String(v);}
-async function signMedia(vals){try{const ps=[...new Set((vals||[]).map(mediaPath).filter(p=>p&&!S.signed[p]))];if(!ps.length)return;
-  const {data}=await sb.storage.from('media').createSignedUrls(ps,60*60*24*6);(data||[]).forEach(d=>{if(d&&d.signedUrl&&d.path)S.signed[d.path]=d.signedUrl;});}catch(e){}}
+const mediaVer=v=>{const s=String(v||''),i=s.indexOf('?');return i>=0?s.slice(i+1):'';};
+async function signMedia(vals){try{const want={};(vals||[]).forEach(v=>{const p=mediaPath(v);if(!p)return;const ver=mediaVer(v);if(!S.signed[p]||(ver&&S.signedV[p]!==ver))want[p]=ver;});
+  const ps=Object.keys(want);if(!ps.length)return;
+  const {data}=await sb.storage.from('media').createSignedUrls(ps,60*60*24*6);S._signedT=S._signedT||{};
+  (data||[]).forEach(d=>{if(d&&d.signedUrl&&d.path){S.signed[d.path]=d.signedUrl;S.signedV[d.path]=want[d.path]||'';S._signedT[d.path]=Date.now();}});signedSave();}catch(e){}}
 window.avFail=img=>{const d=document.createElement('div');d.innerHTML=avatarHTML({display_name:img.dataset.n||'?'},+img.dataset.s||42);img.replaceWith(d.firstChild);};
 
 /* ---------- Google Drive: akses penuh + folder arsip pilihan ---------- */
@@ -2979,7 +3126,8 @@ async function pushInit(){if(!isNative||!P.PushNotifications||!CFG.ENABLE_PUSH||
   try{await soundChannels();
     let st=(await P.PushNotifications.checkPermissions()).receive;if(st!=='granted')st=(await P.PushNotifications.requestPermissions()).receive;if(st!=='granted')return;
     P.PushNotifications.addListener('registration',async t=>{S.pushToken=t.value;S.pushOn=true;
-      try{await sb.from('push_tokens').upsert({token:t.value,household_id:S.household.id,member_id:S.member.id,platform:'android',updated_at:new Date().toISOString()},{onConflict:'token'});}catch(e){}});
+      try{const {error}=await sb.rpc('register_push_token',{p_token:t.value,p_platform:'android'});if(error)throw error;}
+      catch(e){try{await sb.from('push_tokens').upsert({token:t.value,household_id:S.household.id,member_id:S.member.id,platform:'android',updated_at:new Date().toISOString()},{onConflict:'token'});}catch(e2){}}});
     P.PushNotifications.addListener('registrationError',e=>console.warn('push',e));
     P.PushNotifications.addListener('pushNotificationActionPerformed',a=>{const v=a&&a.notification&&a.notification.data&&a.notification.data.view;if(v&&S.household)go(v);});
     await P.PushNotifications.register();}catch(e){console.warn('pushInit',e);}}
@@ -3032,10 +3180,11 @@ function kLimitedList(){const K=S.k,lim=K.rules.filter(r=>r.mode==='limit'),use=
   return `<div class="card" style="padding:6px 14px">${lim.map(r=>{const u=use[r.pkg]||0,p=Math.min(100,Math.round(u/Math.max(1,r.minutes)*100));
     return `<div class="kapp" onclick="kAppSheet('${jsa(r.pkg)}')">${appIcon(K.icons,r.pkg,r.label,46)}<div class="grow"><b>${esc(r.label||r.pkg)}</b><span>${u<1?'0 mnt':fmtMin(u)} dari ${fmtMin(r.minutes)}${r.warn_min?' · peringatan '+r.warn_min+' mnt sebelum':''}</span><div class="kprog"><i class="${p>=100?'over':''}" style="width:${p}%"></i></div></div>${r.warn_min?`<span class="kbadge">${svg('bell',{size:14})}</span>`:''}</div>`;}).join('')}</div>`;}
 window.notifSend=()=>{document.querySelectorAll('.sheet-bg').forEach(x=>x.remove());sendNotif();};
-function pushStatusCard(){const on=!!S.pushOn;
+function pushStatusCard(){const on=!!S.pushOn,ok=pushVerified();
   return `<div class="card"><h3>${svg('bell',{size:13})} PUSH NOTIFICATION</h3>
-    <div class="pushst"><i class="${on?'on':''}"></i><span>${on?'Aktif di HP ini: chat & pemberitahuan muncul walau app ditutup':!CFG.ENABLE_PUSH?'Belum dipasang (Firebase). Notifikasi muncul saat app terbuka/di latar.':!isNative?'Hanya tersedia di aplikasi Android':'Izin notifikasi belum diberikan'}</span></div>
-    ${isParent()?`<button class="btn sm" style="margin-top:12px" onclick="sendNotif()">${svg('megaphone',{size:15})} Kirim pemberitahuan</button>`:''}</div>`;}
+    <div class="pushst"><i class="${on?'on':''}"></i><span>${on?(ok?'Aktif & terbukti diterima HP ini':'Terdaftar di HP ini. Tekan "Cek & tes" untuk memastikan sampai'):!CFG.ENABLE_PUSH?'Belum dipasang (Firebase). Notifikasi muncul saat app terbuka/di latar.':!isNative?'Hanya tersedia di aplikasi Android':'Izin notifikasi belum diberikan'}</span></div>
+    <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm sec" onclick="notifCheck()">${svg('check',{size:15})} Cek & tes notifikasi</button>
+    ${isParent()?`<button class="btn sm" onclick="sendNotif()">${svg('megaphone',{size:15})} Kirim pemberitahuan</button>`:''}</div></div>`;}
 
 
 /* =====================================================================
@@ -3063,8 +3212,9 @@ function sirenStart(){if(siren)return;const a=audio();const vib=setInterval(()=>
     l.connect(lg);lg.connect(o.frequency);g.gain.value=0.14;o.connect(g);g.connect(a.destination);o.start();l.start();Object.assign(siren,{o,l});}catch(e){}}
 function sirenStop(){if(!siren)return;try{siren.o&&siren.o.stop();siren.l&&siren.l.stop();}catch(e){}clearInterval(siren.vib);buzz(0);siren=null;}
 async function soundChannels(){if(!isNative)return;
-  const chat={id:'hs_chat',name:'Chat keluarga',description:'Suara setiap ada chat baru',importance:5,visibility:1,sound:'hs_chat',vibration:true,lights:true};
-  const gen={id:'hs_push2',name:'Pemberitahuan keluarga',description:'Pemberitahuan, check-in & kontrol',importance:5,visibility:1,vibration:true,lights:true};
+  /* Kanal utama dibuat native (HsChannels) dengan nada & getar; ini cadangan bila native versi lama. Tanpa "sound" kustom agar tidak bisu. */
+  const chat={id:'hs_chat2',name:'Chat keluarga',description:'Suara & getar setiap ada chat baru',importance:5,visibility:1,vibration:true,lights:true};
+  const gen={id:'hs_push3',name:'Pemberitahuan keluarga',description:'Pemberitahuan, check-in & kontrol',importance:5,visibility:1,vibration:true,lights:true};
   for(const ch of [chat,gen]){try{P.LocalNotifications&&P.LocalNotifications.createChannel&&await P.LocalNotifications.createChannel(ch);}catch(e){}
     try{P.PushNotifications&&P.PushNotifications.createChannel&&await P.PushNotifications.createChannel(ch);}catch(e){}}}
 /* Banner di dalam app (saat app sedang dibuka) */
@@ -3340,7 +3490,7 @@ const remBillDue=(r,y,m)=>{const d=new Date(y,m,1);return new Date(d.getFullYear
 const remLog=(r,per)=>(S.rem.logs||[]).find(l=>l.reminder_id===r.id&&l.period===per);
 const remDays=d=>Math.round((sod(d)-sod(new Date()))/864e5);
 const remMine=r=>isParent()||!r.member_id||r.member_id===S.member.id;
-async function remLoad(force){if(!force&&S.rem.t>Date.now()-30000)return S.rem;const n=new Date(),since=isoDate(new Date(n.getFullYear(),n.getMonth()-5,1));
+async function remLoad(force){if(isChild()){S.rem={list:[],all:[],logs:[],t:Date.now()};return S.rem;}if(!force&&S.rem.t>Date.now()-30000)return S.rem;const n=new Date(),since=isoDate(new Date(n.getFullYear(),n.getMonth()-5,1));
   const [{data:l=[]},{data:g=[]}]=await Promise.all([pq(db.list('reminders').order('created_at')),pq(db.list('reminder_logs').gte('done_on',since).order('done_on',{ascending:false}).limit(1500))]);
   S.rem={all:l||[],list:(l||[]).filter(r=>r.active!==false),logs:g||[],t:Date.now()};return S.rem;}
 /* status: tanggal jatuh tempo terdekat yang belum diselesaikan */
@@ -3355,7 +3505,7 @@ function remState(r){const t=sod(new Date());let date=null,per=null;
   if(days<0)txt=(r.kind==='renewal'?'Sudah lewat ':'Terlambat ')+(-days)+' hari';
   else if(days===0)txt='Hari ini';else if(days===1)txt='Besok';
   else if(days<=31)txt=days+' hari lagi';else txt=fdate(isoDate(date));
-  if(paidNow&&days>0)txt='Lunas bulan ini · berikutnya '+date.toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+  if(paidNow&&days>0)txt='Lunas bulan ini · berikutnya '+date.idD({day:'numeric',month:'short'});
   if(paidNow&&days>0)cls='paid';
   return {date,per,days,cls,txt,soon,paidNow:!!paidNow};}
 function remMonthBills(y,m){const per=remPer(new Date(y,m,1));
@@ -3479,7 +3629,7 @@ window.remDetail=async id=>{await remLoad();const r=S.rem.all.find(x=>x.id===id)
   const logs=(S.rem.logs||[]).filter(l=>l.reminder_id===id);const w=r.wallet_id;
   sheet(r.title,`<div class="rdet"><span class="remo lg">${esc(r.emoji||'📌')}</span><div><span class="chip">${K.full}</span><div class="rs ${s.cls}" style="margin-top:6px;font-size:15px">${esc(s.txt)}</div>
       <div class="faint">${esc(remSub(r))}</div></div></div>
-    <div class="item"><div class="grow"><span class="faint">${r.kind==='bill'?'Jatuh tempo berikutnya':r.kind==='renewal'?'Berlaku sampai':'Jadwal berikutnya'}</span><b>${s.date?s.date.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'—'}</b></div></div>
+    <div class="item"><div class="grow"><span class="faint">${r.kind==='bill'?'Jatuh tempo berikutnya':r.kind==='renewal'?'Berlaku sampai':'Jadwal berikutnya'}</span><b>${s.date?s.date.idD({weekday:'long',day:'numeric',month:'long',year:'numeric'}):'—'}</b></div></div>
     <div class="item"><div class="grow"><span class="faint">Perkiraan biaya</span><b>${r.amount?rp(r.amount):'—'}</b></div><div class="grow"><span class="faint">Ingatkan</span><b>${r.remind_days?'H-'+r.remind_days:'Hari H'}</b></div></div>
     <div class="item"><div class="grow"><span class="faint">Kategori Keuangan</span><b>${esc(r.sub_category||'—')}${r.category?' · '+esc(r.category):''}</b></div></div>
     <div class="grid2" style="margin:14px 0 4px"><button class="btn sm" onclick="remDo('${id}')">${svg('check',{size:15})} ${K.act}</button><button class="btn sm sec" onclick="remForm('${id}')">${svg('pencil',{size:15})} Ubah</button></div>
@@ -3520,9 +3670,9 @@ async function remSchedule(){if(!isNative||!P.LocalNotifications)return;try{
   S.rem.list.forEach(r=>{if(r.kind==='bill'&&!isParent())return;if(!remMine(r))return;
     remUpcoming(r,lim).forEach(d=>{const tt=(r.emoji?r.emoji+' ':'')+(r.kind==='bill'?'Tagihan ':r.kind==='renewal'?'Perpanjang ':'Servis ')+r.title;
       const amt=r.amount?' · '+rp(r.amount):'',pre=new Date(d);pre.setDate(pre.getDate()-(r.remind_days||0));pre.setHours(8,0,0,0);const on=new Date(d);on.setHours(7,30,0,0);
-      const ds=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
-      if((r.remind_days||0)>0&&pre.getTime()>now)out.push({id:id++,title:tt,body:'Jatuh tempo '+ds+' ('+r.remind_days+' hari lagi)'+amt,schedule:{at:pre,allowWhileIdle:true},channelId:'hs_push2',extra:{view:'tagihan'}});
-      if(on.getTime()>now)out.push({id:id++,title:tt+' · hari ini',body:(r.kind==='bill'?'Jangan lupa bayar hari ini':r.kind==='renewal'?'Masa berlaku habis hari ini':'Jadwal servis hari ini')+amt,schedule:{at:on,allowWhileIdle:true},channelId:'hs_push2',extra:{view:'tagihan'}});});});
+      const ds=d.idD({weekday:'long',day:'numeric',month:'long'});
+      if((r.remind_days||0)>0&&pre.getTime()>now)out.push({id:id++,title:tt,body:'Jatuh tempo '+ds+' ('+r.remind_days+' hari lagi)'+amt,schedule:{at:pre,allowWhileIdle:true},channelId:'hs_push3',extra:{view:'tagihan'}});
+      if(on.getTime()>now)out.push({id:id++,title:tt+' · hari ini',body:(r.kind==='bill'?'Jangan lupa bayar hari ini':r.kind==='renewal'?'Masa berlaku habis hari ini':'Jadwal servis hari ini')+amt,schedule:{at:on,allowWhileIdle:true},channelId:'hs_push3',extra:{view:'tagihan'}});});});
   out.sort((a,b)=>a.schedule.at-b.schedule.at);if(out.length)await P.LocalNotifications.schedule({notifications:out.slice(0,64)});}catch(e){console.warn('remSchedule',e);}}
 if(isNative&&P.LocalNotifications){try{P.LocalNotifications.addListener('localNotificationActionPerformed',a=>{const v=a&&a.notification&&a.notification.extra&&a.notification.extra.view;if(v&&S.household)go(v);});}catch(e){}}
 
@@ -3538,6 +3688,7 @@ Object.assign(ICONS,{
   merge:'<path d="M6 4v5a5 5 0 0 0 5 5h7M15 11l3 3-3 3M6 20v-3"/>',
 });
 const _libs={};
+if(!isNative){const gsi=()=>loadScript('https://accounts.google.com/gsi/client').catch(()=>{});window.addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(gsi,{timeout:4000}));}
 function loadScript(src){return _libs[src]||(_libs[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete _libs[src];no(new Error('Gagal memuat '+src));};document.head.appendChild(s);}));}
 const QR_PREFIX='HSJ1:';
 const cleanCode=t=>String(t||'').trim().replace(/^(hsj1:|homespace:)/i,'').replace(/[^0-9a-z]/gi,'').toLowerCase();
@@ -3545,16 +3696,16 @@ async function qrSVG(text){await loadScript('lib/qrcode.min.js');const q=qrcode(
   return q.createSvgTag({cellSize:6,margin:2,scalable:true});}
 
 /* ---------- Pemindai QR (kamera langsung, cadangan: foto) ---------- */
-window.openScanner=onCode=>new Promise(resolve=>{let stream=null,raf=0,done=false,det=null;
+window.openScanner=(onCode,opt)=>new Promise(resolve=>{let stream=null,raf=0,done=false,det=null;opt=opt||{};
   const o=document.createElement('div');o.className='qrs';
-  o.innerHTML=`<div class="qrs-top"><b>Scan QR undangan</b><button class="qrs-x" aria-label="Tutup">${svg('x',{size:22})}</button></div>
+  o.innerHTML=`<div class="qrs-top"><b>${esc(opt.title||'Scan QR undangan')}</b><button class="qrs-x" aria-label="Tutup">${svg('x',{size:22})}</button></div>
     <div class="qrs-view"><video playsinline muted></video><div class="qrs-frame"><i></i><i></i><i></i><i></i><span class="qrs-line"></span></div></div>
-    <div class="qrs-msg">Arahkan kamera ke QR di HP orang tua</div>
+    <div class="qrs-msg">${esc(opt.msg||'Arahkan kamera ke QR di HP orang tua')}</div>
     <div class="qrs-acts"><button class="btn sec" id="qrs-photo">${svg('camera',{size:17})} Ambil foto QR</button><button class="btn ghost" id="qrs-type">Ketik kode</button></div>`;
   document.body.appendChild(o);const v=o.querySelector('video'),msg=o.querySelector('.qrs-msg');
   const finish=code=>{if(done)return;done=true;cancelAnimationFrame(raf);try{stream&&stream.getTracks().forEach(t=>t.stop());}catch(e){}o.remove();if(code){buzz(60);tone(1318.5,0,.12,'sine',.15);}resolve(code||null);if(code&&onCode)onCode(code);};
   o.querySelector('.qrs-x').onclick=()=>finish(null);
-  o.querySelector('#qrs-type').onclick=()=>{finish(null);const i=document.getElementById('jn-code');if(i){i.focus();i.scrollIntoView({block:'center'});}};
+  o.querySelector('#qrs-type').onclick=()=>{finish(null);const i=document.getElementById(opt.input||'jn-code');if(i){i.focus();i.scrollIntoView({block:'center'});}};
   const decodeCanvas=async cv=>{const ctx=cv.getContext('2d',{willReadFrequently:true}),img=ctx.getImageData(0,0,cv.width,cv.height);
     if(det){try{const r=await det.detect(cv);if(r&&r[0])return r[0].rawValue;}catch(e){}}
     await loadScript('lib/jsqr.min.js');const r=window.jsQR&&jsQR(img.data,cv.width,cv.height,{inversionAttempts:'attemptBoth'});return r&&r.data;};
@@ -3703,6 +3854,101 @@ function memberRealtime(ch){const f='household_id=eq.'+S.household.id;
       if(p.eventType==='INSERT'&&r&&r.status==='pending'){chime();inBanner('👋 Permintaan bergabung',(r.display_name||r.email||'Seseorang')+' ingin bergabung','anggota',null);}
       loadJoinReqs().then(()=>{if(['anggota','beranda'].includes(S.view)&&!document.querySelector('.sheet-bg'))route();});});}
 
+
+/* =====================================================================
+   v0.18 — Keuangan tertutup untuk anak · Cek & tes notifikasi
+   ===================================================================== */
+const isChild=()=>!!(S.member&&S.member.role==='child');
+const FIN_VIEWS=new Set(['keuangan','dompet','aset','goals','tagihan']);
+const canFin=()=>!isChild();
+const NAV_CHILD=[['beranda','grid','Beranda'],['kalender','calendar','Kalender'],['chat','chat','Chat'],['keluarga','users','Keluarga'],['lainnya','more','Lainnya']];
+const navItems=()=>isChild()?NAV_CHILD:NAV;
+const featList=()=>FEATURES.filter(f=>canFin()||!FIN_VIEWS.has(f[0]));
+function childGlass(h){const now=new Date(),d0=sod(now),w7=new Date(d0.getTime()+7*864e5);
+  const evs=(h.ev||[]).filter(e=>{const d=new Date(e.starts_at);return d>=d0&&d<w7;}),today=evs.filter(e=>sameDay(new Date(e.starts_at),now)).length;
+  const unread=chatUnread(),ciMine=(h.ci||[]).filter(c=>c.target_member_id===S.member.id).length;
+  return `<div class="glass">
+    <div onclick="go('kalender')" style="cursor:pointer"><div class="gl">${svg('calendar')} Agenda</div><div class="gv">${today}<small>hari ini</small></div><div class="gs">${evs.length} dalam 7 hari</div></div>
+    <div onclick="go('${ciMine?'checkin':'chat'}')" style="cursor:pointer"><div class="gl">${svg(ciMine?'camera':'chat')} ${ciMine?'Check-in':'Chat'}</div><div class="gv">${ciMine||unread||0}<small>${ciMine?'diminta':'baru'}</small></div><div class="gs">${ciMine?'Ketuk untuk kirim foto':'Pesan keluarga'}</div></div></div>`;}
+
+/* ---------- Push: tandai "terbukti berfungsi" saat push benar-benar diterima HP ini ---------- */
+const pushVerified=()=>{const t=+lsGet('hs-push-ok')||0;return t&&Date.now()-t<30*864e5;};
+function markPushOk(){lsSet('hs-push-ok',String(Date.now()));}
+if(isNative&&P.PushNotifications){try{
+  P.PushNotifications.addListener('pushNotificationReceived',n=>{markPushOk();const d=(n&&n.data)||{};
+    if(d.test==='1'){S._pushTestOk=true;chime();inBanner('✅ Push tes diterima','Server → Firebase → HP ini berfungsi',null,null);const st=document.getElementById('nc-test-st');if(st)st.innerHTML='<b style="color:#2f9a62">✓ Diterima HP ini</b>';}});
+  P.PushNotifications.addListener('pushNotificationActionPerformed',()=>markPushOk());}catch(e){}}
+
+/* ---------- Cek & tes notifikasi ---------- */
+const NC_OK=t=>`<span class="nc-i ok">${svg('check',{size:13})}</span><span>${t}</span>`;
+const NC_BAD=t=>`<span class="nc-i bad">${svg('x',{size:13})}</span><span>${t}</span>`;
+const NC_WARN=t=>`<span class="nc-i warn">!</span><span>${t}</span>`;
+window.notifCheck=async()=>{document.querySelectorAll('.sheet-bg').forEach(x=>x.remove());
+  const bg=sheet('Cek & tes notifikasi',`<div class="faint" style="margin:-4px 0 12px;line-height:1.5">Memeriksa setiap mata rantai: HP ini → Firebase → server Supabase → HP keluarga.</div>
+    <div class="nc-list" id="nc-list"><div class="empty">Memeriksa…</div></div>
+    <div class="lbl" style="margin:16px 0 8px">Uji langsung</div>
+    <div class="nc-tests">
+      <button class="btn sm" id="nc-push">${svg('send',{size:15})} Tes push ke HP ini</button>
+      <button class="btn sm sec" id="nc-sound">${svg('bell',{size:15})} Tes suara chat</button>
+      <button class="btn sm danger" id="nc-sos">${svg('siren',{size:15})} Tes alarm SOS</button>
+    </div><div class="faint" id="nc-test-st" style="margin-top:10px;line-height:1.5"></div>
+    ${isNative?`<div class="grid2" style="margin-top:14px"><button class="btn sm ghost" id="nc-set">Pengaturan notifikasi HP</button><button class="btn sm ghost" id="nc-bat">Optimasi baterai</button></div>`:''}`);
+  const pc=PCtl(),rows=[],add=h=>{rows.push(h);$('#nc-list',bg).innerHTML=rows.map(r=>`<div class="nc-row">${r}</div>`).join('');};
+  // 1) build & native
+  add(CFG.ENABLE_PUSH?NC_OK('Firebase terpasang di APK ini'):NC_BAD('APK dibangun <b>tanpa Firebase</b>. Isi secret <code>GOOGLE_SERVICES_JSON_B64</code> lalu build ulang'));
+  let info=null;
+  if(!isNative)add(NC_WARN('Dibuka di browser. Push & alarm hanya di aplikasi Android'));
+  else{try{info=pc&&pc.notifInfo?await pc.notifInfo():null;}catch(e){info=null;}
+    if(!info||!info.native)add(NC_BAD('Komponen native <b>versi lama</b>: suara chat, getar & alarm SOS belum ada. Unggah folder <code>native/</code> & <code>scripts/</code> dari zip terbaru, lalu build ulang'));
+    else add(info.native>='0.18'?NC_OK('Komponen native v'+esc(info.native)+(info.rawSound?' · nada chat khusus':'')):NC_WARN('Komponen native v'+esc(info.native)+', perbarui ke 0.18'));}
+  // 2) izin, kanal, baterai
+  if(info){add(info.enabled?NC_OK('Izin notifikasi diberikan'):NC_BAD('Notifikasi app <b>dimatikan</b> di HP ini. Ketuk "Pengaturan notifikasi HP"'));
+    (info.channels||[]).forEach(c=>{const nm={hs_chat2:'Kanal "Chat keluarga"',hs_push3:'Kanal "Pemberitahuan keluarga"',hs_sos_v1:'Kanal "SOS darurat"'}[c.id]||c.id;
+      if(!c.exists)add(NC_BAD(nm+' belum dibuat'));
+      else if(c.importance<3)add(NC_BAD(nm+' <b>dibisukan</b> di pengaturan HP'));
+      else add(c.sound?NC_OK(nm+': suara'+(c.vibrate?' + getar':'')+(c.importance>=4?' · muncul di atas':'')):NC_WARN(nm+': tanpa suara (cek pengaturan HP)'));});
+    add(info.batteryFree?NC_OK('Tidak dibatasi penghemat baterai'):NC_WARN('Dibatasi penghemat baterai. Notifikasi bisa telat saat HP tidur. Ketuk "Optimasi baterai" → pilih Home-space → Jangan optimalkan / Tanpa batasan'));
+    if(info.lastPush)add(NC_OK('Push terakhir diterima HP ini: '+agoTxt(new Date(info.lastPush).toISOString())));}
+  else if(isNative&&P.PushNotifications){try{const st=(await P.PushNotifications.checkPermissions()).receive;add(st==='granted'?NC_OK('Izin notifikasi diberikan'):NC_BAD('Izin notifikasi belum diberikan'));}catch(e){}}
+  // 3) token HP ini & server
+  let hp=null;try{const {data}=await sb.rpc('push_health');hp=data;}catch(e){}
+  if(isNative&&CFG.ENABLE_PUSH)add(S.pushToken?(hp&&hp.my_tokens>0?NC_OK('HP ini terdaftar untuk menerima push'):NC_BAD('Token HP ini belum tersimpan di server. Jalankan <code>migrasi-v0.18.sql</code>, lalu buka ulang app')):NC_BAD('HP ini belum mendapat token dari Firebase. Periksa izin notifikasi & koneksi, lalu buka ulang app'));
+  if(!hp)add(NC_WARN('Belum bisa membaca status server. Jalankan <code>migrasi-v0.18.sql</code> di Supabase'));
+  else{add(hp.config_url&&hp.config_secret?NC_OK('Server terhubung ke Edge Function ('+esc(hp.config_host||'')+')'):NC_BAD('Tabel <code>push_config</code> belum diisi URL &amp; rahasia (langkah 7 PANDUAN-PUSH.md)'));
+    if(!hp.pg_net)add(NC_BAD('Ekstensi <code>pg_net</code> belum aktif (Database → Extensions)'));
+    if(!hp.trigger_chat)add(NC_BAD('Pemicu push di tabel chat belum ada. Jalankan ulang <code>migrasi-v0.12.sql</code>'));
+    if(hp.config_host){try{const r=await fetch('https://'+hp.config_host+'/functions/v1/send-push',{method:'GET'});const j=await r.json();
+        add(!j.fcm?NC_BAD('Edge Function belum punya <code>FCM_SERVICE_ACCOUNT</code> yang valid'+(j.error?' ('+esc(j.error)+')':'')):!j.secret?NC_BAD('Edge Function belum punya secret <code>PUSH_SECRET</code>'):
+          (j.version>='0.18'?NC_OK('Edge Function v'+esc(j.version)+' · Firebase project '+esc(j.project||'')):NC_WARN('Edge Function versi lama. Deploy ulang <code>send-push</code> dari zip terbaru')));}
+      catch(e){add(NC_WARN('Edge Function belum menjawab cek kesehatan (versi lama atau belum di-deploy). Deploy ulang <code>send-push</code> dari zip terbaru'));}}
+    if(hp.parent){const fam=(hp.family_tokens||[]).map(f=>{const m=S.members.find(x=>x.id===f.member_id);return m?`${esc(nick(m))}: ${f.n?'<b style="color:#2f9a62">'+f.n+' HP</b>':'<b style="color:var(--red)">belum</b>'}`:'';}).filter(Boolean);
+      if(fam.length)add((hp.family_tokens||[]).every(f=>f.n>0)?NC_OK('HP keluarga terdaftar: '+fam.join(' · ')):NC_WARN('HP keluarga terdaftar: '+fam.join(' · ')+'<br><span class="faint">Yang "belum": buka app di HP itu & izinkan notifikasi</span>'));
+      const net=(hp.net||[])[0];
+      if(net){const sc=net.status_code;add(sc===200?NC_OK('Panggilan terakhir ke Edge Function berhasil (200)'):
+        sc===403?NC_BAD('Edge Function menolak (403): <code>PUSH_SECRET</code> berbeda dengan isi <code>push_config.secret</code>'):
+        sc===401?NC_BAD('Edge Function menolak (401): matikan <b>Verify JWT</b> pada function send-push'):
+        sc===404?NC_BAD('Edge Function tidak ditemukan (404): URL di <code>push_config</code> salah atau function belum di-deploy'):
+        net.timed_out?NC_WARN('Panggilan terakhir timeout. Biasanya hanya saat function baru "bangun"; coba tes lagi'):
+        NC_BAD('Edge Function error '+esc(sc||'')+': '+esc(net.error_msg||net.content||'')));}
+      const lg=(hp.logs||[])[0];
+      if(lg)add(lg.error?NC_BAD('Pengiriman terakhir ('+esc(lg.source)+', '+agoTxt(lg.created_at)+'): '+esc(lg.error)):NC_OK('Pengiriman terakhir ('+esc(lg.source)+', '+agoTxt(lg.created_at)+'): '+lg.sent+' dari '+lg.tokens+' HP berhasil'));
+      else if(hp.config_url)add(NC_WARN('Belum ada catatan pengiriman. Kirim chat atau tekan "Tes push ke HP ini"'));}}
+  // tombol uji
+  const st=$('#nc-test-st',bg);
+  $('#nc-push',bg).onclick=async()=>{if(!isNative||!CFG.ENABLE_PUSH)return toast('Butuh aplikasi Android dengan Firebase');S._pushTestOk=false;
+    st.innerHTML='Mengirim… biarkan layar ini terbuka.';
+    try{const {error}=await sb.from('notifications').insert({household_id:S.household.id,sender_id:S.member.id,title:'🔔 Tes push',body:'Push notification berfungsi di HP ini 👍',target_ids:[S.member.id],view:'pengaturan',is_test:true});if(error)throw error;
+      setTimeout(async()=>{if(S._pushTestOk)return;let why='';try{const {data}=await sb.rpc('push_health');const lg=data&&(data.logs||[])[0],nt=data&&(data.net||[])[0];
+          why=lg&&lg.error?'Penyebab: '+esc(lg.error):nt&&nt.status_code&&nt.status_code!==200?'Edge Function menjawab '+nt.status_code+'.':'';}catch(e){}
+        st.innerHTML='<b style="color:var(--red)">✗ Belum diterima dalam 20 detik.</b> '+(why||'Lihat daftar di atas untuk mata rantai yang bermasalah.');},20000);}
+    catch(e){st.innerHTML='<b style="color:var(--red)">Gagal mengirim:</b> '+esc(e.message||e)+(String(e.message||e).includes('is_test')?' · jalankan migrasi-v0.18.sql':'');}};
+  $('#nc-sound',bg).onclick=async()=>{chime();
+    if(isNative&&P.LocalNotifications){try{await P.LocalNotifications.schedule({notifications:[{id:(Date.now()%49000)+1,title:'💬 Tes suara chat',body:'Begini bunyi & getar saat ada chat baru',channelId:'hs_chat2',schedule:{at:new Date(Date.now()+4000),allowWhileIdle:true}}]});
+      st.innerHTML='Notifikasi tes muncul dalam 4 detik. <b>Kunci layar sekarang</b> untuk mendengar suara & getarnya.';}catch(e){st.textContent='Gagal: '+(e.message||e);}}};
+  $('#nc-sos',bg).onclick=()=>{bg.remove();sosRing({member_id:S.member.id,body:'🆘 Tes alarm SOS. Tekan "Matikan alarm" untuk menghentikan.',created_at:new Date().toISOString()});};
+  const s1=$('#nc-set',bg);if(s1)s1.onclick=()=>{try{pc&&pc.openNotifSettings&&pc.openNotifSettings();}catch(e){}};
+  const s2=$('#nc-bat',bg);if(s2)s2.onclick=()=>{try{pc&&pc.openBatterySettings&&pc.openBatterySettings();}catch(e){}};};
+
 /* ===================== Native init ===================== */
 async function initNative(){
   if(!isNative)return;
@@ -3712,7 +3958,7 @@ async function initNative(){
     applyTheme();bindHwBack();
   }catch(e){console.warn(e);}
 }
-window.addEventListener('DOMContentLoaded',async()=>{applyTheme();await initNative();boot().catch(e=>{if(e!=='no-household')err(e);});});
+window.addEventListener('DOMContentLoaded',()=>{applyTheme();initNative();boot().catch(e=>{if(e!=='no-household')err(e);});});
 </script>
 </body>
 </html>

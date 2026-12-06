@@ -111,6 +111,7 @@ public class GuardCore {
             o.put("location", hasPerm(c, Manifest.permission.ACCESS_FINE_LOCATION) || hasPerm(c, Manifest.permission.ACCESS_COARSE_LOCATION));
             o.put("bgLocation", Build.VERSION.SDK_INT < 29 || hasPerm(c, Manifest.permission.ACCESS_BACKGROUND_LOCATION));
             o.put("notifications", Build.VERSION.SDK_INT < 33 || hasPerm(c, Manifest.permission.POST_NOTIFICATIONS));
+            o.put("admin", HsProtect.adminActive(c));
         } catch (Exception ignored) {}
         return o;
     }
@@ -574,6 +575,10 @@ public class GuardCore {
         status.put("model", Build.MANUFACTURER + " " + Build.MODEL);
         status.put("android", Build.VERSION.RELEASE);
         status.put("app_version", sp.getString("appVersion", ""));
+        JSONArray events = new JSONArray(sp.getString("events", "[]"));
+        final int sentEvents = events.length();
+        status.put("events", events);
+        status.put("protect_until", HsProtect.unlockedUntil(c));
 
         JSONArray usageArr = new JSONArray();
         if (hasUsageAccess(c)) {
@@ -615,7 +620,7 @@ public class GuardCore {
         if (res == null) return;
         JSONObject r = new JSONObject(res);
         if (r.has("error")) {
-            if ("unpaired".equals(r.optString("error"))) sp.edit().remove("secret").apply();
+            if ("unpaired".equals(r.optString("error"))) { sp.edit().remove("secret").apply(); HsProtect.removeAdmin(c); }
             return;
         }
         if (apps != JSONObject.NULL) sp.edit().putBoolean("needApps", false).putLong("appsAt", now).apply();
@@ -623,6 +628,14 @@ public class GuardCore {
         cfg.put("settings", r.optJSONObject("settings"));
         cfg.put("rules", r.optJSONArray("rules"));
         sp.edit().putString("config", cfg.toString()).putLong("syncAt", now).apply();
+        HsProtect.store(c, r.optJSONObject("unlock"));
+        if (sentEvents > 0) {
+            try {
+                JSONArray cur = new JSONArray(sp.getString("events", "[]")), rest = new JSONArray();
+                for (int i = sentEvents; i < cur.length(); i++) rest.put(cur.get(i));
+                sp.edit().putString("events", rest.toString()).apply();
+            } catch (Exception ignored) {}
+        }
         JSONArray cmds = r.optJSONArray("commands");
         if (cmds != null) {
             for (int i = 0; i < cmds.length(); i++) {
@@ -631,6 +644,7 @@ public class GuardCore {
                 String k = cmd.optString("kind");
                 if ("sound".equals(k)) ring(c);
                 else if ("apps".equals(k)) sp.edit().putBoolean("needApps", true).apply();
+                else if ("unprotect".equals(k)) HsProtect.unlockFor(c, 15, "parent_remote");
             }
         }
         if (GuardService.instance != null) MAIN.post(() -> { if (GuardService.instance != null) GuardService.instance.recheck(); });

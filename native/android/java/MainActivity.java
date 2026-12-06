@@ -9,5 +9,6 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(ParentalControlPlugin.class);
         super.onCreate(savedInstanceState);
+        HsChannels.ensure(this);   // kanal chat / pemberitahuan / SOS dengan suara & getar
     }
 }

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- canRetrieveWindowContent hanya dipakai untuk layar Pengaturan & pemasang paket (perlindungan uninstall).
+     Isi aplikasi lain tidak pernah dibaca. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:accessibilityFlags="flagDefault"
-    android:canRetrieveWindowContent="false"
-    android:notificationTimeout="300"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="250"
     android:description="@string/hs_guard_desc" />
