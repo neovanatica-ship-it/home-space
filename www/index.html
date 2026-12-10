@@ -498,9 +498,9 @@
 
   /* Kartu dompet */
   .wscroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 18px}
-  .wcard{flex:0 0 84%;scroll-snap-align:start;aspect-ratio:1.62;border-radius:26px;padding:20px 22px;position:relative;overflow:hidden;
+  .wcard{flex:0 0 84%;scroll-snap-align:start;aspect-ratio:1.62;border-radius:26px;padding:clamp(16px,5vw,20px) clamp(18px,5.5vw,22px) clamp(18px,5.5vw,22px);position:relative;
     display:flex;flex-direction:column;color:#f2f2f4;box-shadow:0 22px 34px -22px rgba(0,0,0,.75);cursor:pointer}
-  .wcard::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px);pointer-events:none}
+  .wcard::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px);pointer-events:none}
   .wcard .wt{display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:16px;position:relative;z-index:1}
   .wcard .wt svg{width:22px;height:22px;opacity:.85}
   .wcard .ws{font-size:11px;letter-spacing:.2em;opacity:.7;margin-top:auto;position:relative;z-index:1}
@@ -1183,6 +1183,22 @@
     background:linear-gradient(90deg,transparent,#c9a14a,transparent) no-repeat;background-size:40% 100%;animation:syncbar 1s linear infinite}
   @keyframes syncbar{from{background-position:-40% 0}to{background-position:140% 0}}
   button,a,.kli,.item,.kapp,[onclick]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  /* v0.21 Tata letak HP sempit (≤380px) & huruf sistem besar: kartu tumbuh mengikuti isi, tidak terpotong */
+  .grow{min-width:0}
+  .wcard .ws{margin-top:clamp(10px,4vw,18px)!important}
+  .wcard .wv{font-size:clamp(23px,7.4vw,28px)}
+  .wcard .wb{gap:10px;padding-top:2px}.wcard .wb>span{min-width:0;line-height:1.3}
+  .svcard .btn.sm{flex-shrink:0}.svcard .sv-v{white-space:nowrap;font-size:clamp(18px,5.4vw,20px)}
+  .svcard>.row{flex-wrap:wrap}
+  .wealth{flex-wrap:wrap;row-gap:12px}.wealth>div:first-child{min-width:0}.wealth .r{margin-left:auto}
+  .wealth b{white-space:nowrap;font-size:clamp(18px,5.4vw,20px)}
+  @media (max-width:400px){.svcard>.row>.btn.sm{flex:1 1 100%;margin-top:2px}}
+  #root:has(#fab) .view{padding-bottom:calc(var(--nav-h) + 40px + 74px + env(safe-area-inset-bottom,0px))}
+  .cal-badge{height:auto;min-height:42px;padding:3px 0}
+  @media (max-width:380px){
+    .wcard .wn{font-size:12px;letter-spacing:.26em;margin-top:8px}
+    .wcard .wb b{font-size:15px}
+  }
 </style>
 </head>
 <body>
@@ -1781,7 +1797,7 @@ async function viewPengaturan(){
     <div class="card"><h3>AKUN</h3><div class="muted">${esc(S.user.email||'')}</div><div class="faint" style="margin-top:4px">Terhubung sebagai <b>${esc(nick(S.member))}</b> · ${esc(ROLE_LABEL[S.member.role]||'')}</div>
       <button class="btn danger" style="margin-top:12px" onclick="logout()">${svg('logout',{size:18})} Keluar akun</button>
       <button class="btn ghost" style="margin-top:8px" onclick="leaveFamily()">Keluar dari keluarga ini</button></div>
-    <p class="faint" style="text-align:center">Home-space v0.18</p>`;
+    <p class="faint" style="text-align:center">Home-space v${APP_VERSION}${isNative?'':' · web'}</p>`;
   el('view').querySelectorAll('.seg[data-seg="theme"] button').forEach(b=>b.onclick=()=>setTheme(b.dataset.v));
 }
 window.setPin=()=>sheet('Atur PIN unduh',`<div class="faint" style="margin-bottom:10px">Buat PIN ${PIN_LEN} digit yang dibagikan ke anak.</div>${pinBoxHTML('sp')}<button class="btn" id="sp-ok" style="margin-top:14px">Simpan PIN</button>`,
