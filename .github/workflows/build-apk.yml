@@ -23,6 +23,25 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      # Pastikan file native & skrip ikut terunggah ke repo (folder tersembunyi/terlewat sering jadi penyebab fitur tidak jalan)
+      - name: Periksa kelengkapan file
+        run: |
+          miss=0
+          for f in scripts/configure-android.mjs scripts/icon-transparent.mjs \
+                   native/android/java/MainActivity.java native/android/java/ParentalControlPlugin.java \
+                   native/android/java/HsChannels.java native/android/java/HsMessagingService.java \
+                   native/android/java/SosAlarm.java native/android/java/SosStopReceiver.java native/android/java/HsAdminReceiver.java native/android/java/HsProtect.java native/android/res/xml/hs_device_admin.xml \
+                   native/android/java/GuardCore.java native/android/java/GuardService.java \
+                   native/android/res/raw/hs_chat.wav native/android/res/drawable/ic_stat_icon.xml \
+                   native/android/res/xml/hs_shortcuts.xml www/lib/qrcode.min.js www/lib/jsqr.min.js \
+                   assets/icon-foreground.png assets/icon-background.png capacitor.config.json; do
+            if [ ! -f "$f" ]; then echo "::error::File hilang di repo: $f"; miss=1; fi
+          done
+          grep -q "HsAdminReceiver" scripts/configure-android.mjs || { echo "::error::scripts/configure-android.mjs masih versi lama"; miss=1; }
+          grep -q 'NATIVE_VERSION = "0.19"' native/android/java/HsChannels.java 2>/dev/null || { echo "::error::Folder native/ belum versi 0.19"; miss=1; }
+          if [ $miss = 1 ]; then echo "Unggah ulang file di atas dari zip Home-space terbaru."; exit 1; fi
+          echo "Semua file lengkap ✓"
+
       - name: Install dependencies
         run: npm install
 
@@ -68,13 +87,16 @@ jobs:
       - name: Configure Android permissions
         env:
           DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
-          APP_VERSION_NAME: '0.16'
+          APP_VERSION_NAME: '0.21'
           APP_VERSION_CODE: ${{ github.run_number }}
         run: node scripts/configure-android.mjs
 
-      # Ikon penuh: assets/icon-foreground.png (logo besar) + icon-background.png (putih)
-      - name: Generate app icon (logo Kasih & Setia, ukuran penuh)
-        run: npx @capacitor/assets generate --android --iconBackgroundColor '#0a1532' --iconBackgroundColorDark '#0a1532' --splashBackgroundColor '#0a1532' --splashBackgroundColorDark '#0a1532'
+      # Ikon: logo keluarga ukuran penuh dengan latar transparan (assets/icon-foreground.png + icon-background.png transparan)
+      - name: Generate app icon & splash (logo Kasih & Setia)
+        run: npx @capacitor/assets generate --android --splashBackgroundColor '#0a1532' --splashBackgroundColorDark '#0a1532'
+
+      - name: Make icon background transparent
+        run: node scripts/icon-transparent.mjs
 
       - name: Sync Capacitor
         run: npx cap sync android
